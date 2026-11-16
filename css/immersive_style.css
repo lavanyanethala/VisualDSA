@@ -1,0 +1,242 @@
+/* =========================================================================
+   VisualDSA Immersive - immersive_style.css
+   Modern Motion Design, Dark Showroom Aesthetics & High-Fashion Editorial Typography
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --font-display: 'Cinzel', serif;
+  --font-lead: 'Cormorant Garamond', Georgia, serif;
+  --font-arch: 'Syne', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-bg-base: #030712;
+  --color-bg-surface: rgba(11, 19, 38, 0.88);
+  --color-accent-cyan: #00f2fe;
+  --color-accent-blue: #38bdf8;
+  --color-accent-emerald: #10b981;
+  --color-accent-amber: #f59e0b;
+  --color-accent-rose: #f43f5e;
+  --color-accent-purple: #c084fc;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: var(--color-bg-base);
+  color: #f8fafc;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  cursor: default;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(3, 7, 18, 0.8);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 242, 254, 0.4);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+/* High-Fashion Editorial Typography */
+.editorial-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.editorial-quote {
+  font-family: var(--font-lead);
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.6;
+  color: #f1f5f9;
+}
+
+.editorial-roman {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.editorial-body {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #cbd5e1;
+}
+
+.editorial-mono-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Elastic Magnetic Cursor */
+.dsa-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: #00f2fe;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.15s ease, height 0.15s ease, background-color 0.2s ease;
+}
+
+.dsa-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid rgba(0, 242, 254, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform-origin: center center;
+  will-change: transform, left, top;
+}
+
+.dsa-cursor-ring.active {
+  width: 48px;
+  height: 48px;
+  border-color: #00f2fe;
+  background: rgba(0, 242, 254, 0.08);
+}
+
+/* Glass Surface Panels */
+.glass-panel {
+  background: var(--color-bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 20px;
+}
+
+.glass-panel-glow {
+  background: var(--color-bg-surface);
+  border: 1px solid rgba(0, 242, 254, 0.25);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 242, 254, 0.12);
+  backdrop-filter: blur(28px);
+  border-radius: 24px;
+}
+
+/* HUD Tech Corners */
+.hud-corner-tl, .hud-corner-tr, .hud-corner-bl, .hud-corner-br {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  opacity: 0.75;
+}
+.hud-corner-tl { top: 8px; left: 8px; border-top: 2px solid; border-left: 2px solid; }
+.hud-corner-tr { top: 8px; right: 8px; border-top: 2px solid; border-right: 2px solid; }
+.hud-corner-bl { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; }
+.hud-corner-br { bottom: 8px; right: 8px; border-bottom: 2px solid; border-right: 2px solid; }
+
+/* 3D Physical Bar Pillars */
+.bar-pillar {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s ease, background 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform, height;
+}
+
+/* Photographic Media Card with Zoom & Vignette */
+.card-media-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #030712;
+}
+
+.card-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+  filter: brightness(0.88) contrast(1.1);
+}
+
+.card-media-wrapper:hover .card-media-img {
+  transform: scale(1.07);
+  filter: brightness(1.02) contrast(1.15);
+}
+
+.card-media-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(3, 7, 18, 0.1) 0%, rgba(11, 19, 38, 0.88) 100%);
+  pointer-events: none;
+}
+
+/* Keyframe Animations */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+.animate-float {
+  animation: floatSlow 4s infinite ease-in-out;
+}
+
+/* Side-by-Side Visualization + Code Layout */
+.visualizer-code-grid {
+  display: grid;
+  grid-template-columns: 1.28fr 0.72fr;
+  gap: 16px;
+  margin-bottom: 14px;
+  align-items: stretch;
+}
+
+@media (max-width: 960px) {
+  .visualizer-code-grid {
+    grid-template-columns: 1fr;
+  }
+}
