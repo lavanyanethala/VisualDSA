@@ -14,7 +14,7 @@ export function SectionInputModal({
   currentTarget = null,
   categoryId = '',
   algorithmId = '',
-  accent = '#00f2fe'
+  accent = '#5B3FD6'
 }) {
   const isSearching = categoryId === 'searching' || algorithmId.includes('search');
   const isInserting = algorithmId.includes('insert') || algorithmId.includes('push');
@@ -125,8 +125,8 @@ export function SectionInputModal({
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(3, 7, 18, 0.78)',
-        backdropFilter: 'blur(12px)',
+        background: 'rgba(27, 22, 48, 0.35)',
+        backdropFilter: 'blur(8px)',
         zIndex: 1000,
         display: 'flex',
         alignItems: 'center',
@@ -141,10 +141,10 @@ export function SectionInputModal({
         style={{
           width: '100%',
           maxWidth: '540px',
-          background: 'rgba(15, 23, 42, 0.98)',
-          border: `1.5px solid ${accent}55`,
-          borderRadius: '14px',
-          boxShadow: `0 24px 60px rgba(0, 0, 0, 0.8), 0 0 30px ${accent}22`,
+          background: '#FFFFFF',
+          border: '1px solid #E2DDE8',
+          borderRadius: '24px',
+          boxShadow: '0 24px 50px rgba(27, 22, 48, 0.18)',
           padding: '24px',
           boxSizing: 'border-box',
           display: 'flex',
@@ -160,18 +160,16 @@ export function SectionInputModal({
               width: '8px',
               height: '8px',
               borderRadius: '50%',
-              background: accent,
-              boxShadow: `0 0 10px ${accent}`
+              background: '#5B3FD6'
             }} />
             <h3 style={{
               margin: 0,
-              fontFamily: "'JetBrains Mono', monospace",
-              fontSize: '13px',
-              fontWeight: 800,
-              color: '#ffffff',
-              letterSpacing: '0.8px'
+              fontFamily: "'Bricolage Grotesque', sans-serif",
+              fontSize: '16px',
+              fontWeight: 700,
+              color: '#1B1630'
             }}>
-              INPUT & TARGET CONFIGURATION
+              Custom Input
             </h3>
           </div>
 
@@ -181,12 +179,17 @@ export function SectionInputModal({
               onClose();
             }}
             style={{
-              background: 'transparent',
-              border: 'none',
-              color: '#94a3b8',
-              fontSize: '16px',
+              background: '#F6F4F1',
+              border: '1px solid #E2DDE8',
+              borderRadius: '50%',
+              width: '28px',
+              height: '28px',
+              color: '#5C566E',
+              fontSize: '13px',
               cursor: 'pointer',
-              padding: '4px'
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
             }}
           >
             ✕
@@ -196,12 +199,12 @@ export function SectionInputModal({
         {/* Array Elements Field */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
           <label style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '11px',
-            color: '#cbd5e1',
-            fontWeight: 700
+            fontFamily: "'DM Sans', sans-serif",
+            fontSize: '12px',
+            color: '#4A4460',
+            fontWeight: 600
           }}>
-            1. DATASET / ARRAY ELEMENTS (Comma Separated, 3 to 20 integers):
+            Array elements (3 to 20 integers, comma-separated):
           </label>
           <input
             type="text"
@@ -210,11 +213,11 @@ export function SectionInputModal({
             placeholder="e.g. 45, 12, 85, 32, 89, 39, 69, 22"
             style={{
               width: '100%',
-              background: 'rgba(3, 7, 18, 0.85)',
-              border: '1.5px solid rgba(255, 255, 255, 0.18)',
-              borderRadius: '8px',
-              padding: '8px 12px',
-              color: '#f8fafc',
+              background: '#F6F4F1',
+              border: '1px solid #E2DDE8',
+              borderRadius: '14px',
+              padding: '10px 14px',
+              color: '#1B1630',
               fontSize: '13px',
               fontFamily: "'JetBrains Mono', monospace",
               outline: 'none',
@@ -236,14 +239,14 @@ export function SectionInputModal({
                 type="button"
                 onClick={() => applyPreset(p.key)}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.12)',
-                  borderRadius: '6px',
-                  padding: '3px 8px',
-                  color: '#cbd5e1',
-                  fontSize: '10px',
-                  fontFamily: "'JetBrains Mono', monospace",
-                  fontWeight: 700,
+                  background: '#EFEAF8',
+                  border: '1px solid #E2DDE8',
+                  borderRadius: '999px',
+                  padding: '4px 10px',
+                  color: '#1B1630',
+                  fontSize: '11px',
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontWeight: 600,
                   cursor: 'pointer'
                 }}
               >
@@ -257,12 +260,12 @@ export function SectionInputModal({
         {(isSearching || isInserting) && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             <label style={{
-              fontFamily: "'JetBrains Mono', monospace",
-              fontSize: '11px',
-              color: accent,
-              fontWeight: 800
+              fontFamily: "'DM Sans', sans-serif",
+              fontSize: '12px',
+              color: '#5B3FD6',
+              fontWeight: 700
             }}>
-              2. {isSearching ? 'SEARCH TARGET VALUE' : 'VALUE TO INSERT'}:
+              {isSearching ? 'Search target:' : 'Value to insert:'}
             </label>
             <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
               <input
@@ -272,11 +275,11 @@ export function SectionInputModal({
                 placeholder="Enter value"
                 style={{
                   width: '130px',
-                  background: 'rgba(3, 7, 18, 0.85)',
-                  border: `1.5px solid ${accent}`,
-                  borderRadius: '8px',
+                  background: '#F6F4F1',
+                  border: '1.5px solid #5B3FD6',
+                  borderRadius: '14px',
                   padding: '8px 12px',
-                  color: accent,
+                  color: '#1B1630',
                   fontSize: '15px',
                   fontWeight: 800,
                   fontFamily: "'JetBrains Mono', monospace",
@@ -292,13 +295,13 @@ export function SectionInputModal({
                     type="button"
                     onClick={() => setTargetPreset('first')}
                     style={{
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid rgba(255, 255, 255, 0.1)',
-                      borderRadius: '5px',
-                      padding: '3px 7px',
-                      color: '#94a3b8',
-                      fontSize: '10px',
-                      fontFamily: "'JetBrains Mono', monospace",
+                      background: '#FFFFFF',
+                      border: '1px solid #E2DDE8',
+                      borderRadius: '999px',
+                      padding: '4px 9px',
+                      color: '#4A4460',
+                      fontSize: '10.5px',
+                      fontFamily: "'DM Sans', sans-serif",
                       cursor: 'pointer'
                     }}
                   >
@@ -308,13 +311,13 @@ export function SectionInputModal({
                     type="button"
                     onClick={() => setTargetPreset('mid')}
                     style={{
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid rgba(255, 255, 255, 0.1)',
-                      borderRadius: '5px',
-                      padding: '3px 7px',
-                      color: '#94a3b8',
-                      fontSize: '10px',
-                      fontFamily: "'JetBrains Mono', monospace",
+                      background: '#FFFFFF',
+                      border: '1px solid #E2DDE8',
+                      borderRadius: '999px',
+                      padding: '4px 9px',
+                      color: '#4A4460',
+                      fontSize: '10.5px',
+                      fontFamily: "'DM Sans', sans-serif",
                       cursor: 'pointer'
                     }}
                   >
@@ -324,13 +327,13 @@ export function SectionInputModal({
                     type="button"
                     onClick={() => setTargetPreset('absent')}
                     style={{
-                      background: 'rgba(244, 63, 94, 0.1)',
-                      border: '1px solid rgba(244, 63, 94, 0.3)',
-                      borderRadius: '5px',
-                      padding: '3px 7px',
-                      color: '#f43f5e',
-                      fontSize: '10px',
-                      fontFamily: "'JetBrains Mono', monospace",
+                      background: '#FBE9E6',
+                      border: '1px solid #F4C7C0',
+                      borderRadius: '999px',
+                      padding: '4px 9px',
+                      color: '#9A3324',
+                      fontSize: '10.5px',
+                      fontFamily: "'DM Sans', sans-serif",
                       cursor: 'pointer'
                     }}
                   >
@@ -345,13 +348,13 @@ export function SectionInputModal({
         {/* Error Notification */}
         {error && (
           <div style={{
-            background: 'rgba(244, 63, 94, 0.12)',
-            border: '1px solid #f43f5e',
-            borderRadius: '6px',
-            padding: '6px 10px',
-            color: '#f43f5e',
-            fontSize: '11px',
-            fontFamily: "'JetBrains Mono', monospace"
+            background: '#FBE9E6',
+            border: '1px solid #9A3324',
+            borderRadius: '10px',
+            padding: '8px 12px',
+            color: '#9A3324',
+            fontSize: '11.5px',
+            fontFamily: "'DM Sans', sans-serif"
           }}>
             ⚠ {error}
           </div>
@@ -363,15 +366,15 @@ export function SectionInputModal({
             type="button"
             onClick={onClose}
             style={{
-              background: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-              borderRadius: '8px',
-              padding: '8px 16px',
-              color: '#cbd5e1',
-              fontSize: '11.5px',
-              fontWeight: 700,
+              background: '#FFFFFF',
+              border: '1px solid #E2DDE8',
+              borderRadius: '999px',
+              padding: '8px 18px',
+              color: '#1B1630',
+              fontSize: '12px',
+              fontWeight: 600,
               cursor: 'pointer',
-              fontFamily: "'Plus Jakarta Sans', sans-serif"
+              fontFamily: "'DM Sans', sans-serif"
             }}
           >
             Cancel
@@ -381,19 +384,18 @@ export function SectionInputModal({
             type="button"
             onClick={handleSubmit}
             style={{
-              background: `linear-gradient(135deg, ${accent}, #00b4d8)`,
+              background: '#1B1630',
               border: 'none',
-              borderRadius: '8px',
-              padding: '8px 20px',
-              color: '#030712',
-              fontSize: '11.5px',
-              fontWeight: 900,
+              borderRadius: '999px',
+              padding: '8px 22px',
+              color: '#FFFFFF',
+              fontSize: '12px',
+              fontWeight: 600,
               cursor: 'pointer',
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
-              boxShadow: `0 0 16px ${accent}66`
+              fontFamily: "'DM Sans', sans-serif"
             }}
           >
-            Apply & Visualize ➔
+            Apply
           </button>
         </div>
       </div>

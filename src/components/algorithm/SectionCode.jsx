@@ -6,7 +6,7 @@
 // =========================================================================
 import React, { useEffect, useRef } from 'react';
 
-export function SectionCode({ code = '', activeLine = 1, accent = '#00f2fe' }) {
+export function SectionCode({ code = '', activeLine = 1, accent = '#5B3FD6' }) {
   const containerRef = useRef(null);
   const lines = code.split('\n');
 
@@ -19,12 +19,12 @@ export function SectionCode({ code = '', activeLine = 1, accent = '#00f2fe' }) {
     }
   }, [activeLine]);
 
-  // Syntax highlighting helper for Python
+  // Syntax highlighting helper for Python (Orlenne Ink & Violet Theme)
   const formatSyntax = (lineStr) => {
     if (!lineStr) return ' ';
 
     if (lineStr.trim().startsWith('#')) {
-      return <span style={{ color: '#64748b', fontStyle: 'italic' }}>{lineStr}</span>;
+      return <span style={{ color: '#8A829F', fontStyle: 'italic' }}>{lineStr}</span>;
     }
 
     const tokens = lineStr.split(/(\bdef\b|\bclass\b|\breturn\b|\bif\b|\belif\b|\belse\b|\bwhile\b|\bfor\b|\bin\b|\brange\b|\blen\b|\bTrue\b|\bFalse\b|\bNone\b|\bbreak\b|\bcontinue\b|\bimport\b|\bfrom\b|[0-9]+|"[^"]*"|'[^']*'|[+\-*/%=<>!&|]+|[(),:\[\]{}])/g);
@@ -32,21 +32,21 @@ export function SectionCode({ code = '', activeLine = 1, accent = '#00f2fe' }) {
     return tokens.map((tok, idx) => {
       if (!tok) return null;
       if (['def', 'class', 'return', 'if', 'elif', 'else', 'while', 'for', 'in', 'break', 'continue'].includes(tok)) {
-        return <span key={idx} style={{ color: '#f43f5e', fontWeight: 700 }}>{tok}</span>;
+        return <span key={idx} style={{ color: '#9A3324', fontWeight: 700 }}>{tok}</span>;
       }
       if (['range', 'len', 'True', 'False', 'None'].includes(tok)) {
-        return <span key={idx} style={{ color: '#38bdf8', fontWeight: 600 }}>{tok}</span>;
+        return <span key={idx} style={{ color: '#5B3FD6', fontWeight: 600 }}>{tok}</span>;
       }
       if (/^\d+$/.test(tok)) {
-        return <span key={idx} style={{ color: '#fbbf24' }}>{tok}</span>;
+        return <span key={idx} style={{ color: '#B45309' }}>{tok}</span>;
       }
       if ((tok.startsWith('"') && tok.endsWith('"')) || (tok.startsWith("'") && tok.endsWith("'"))) {
-        return <span key={idx} style={{ color: '#34d399' }}>{tok}</span>;
+        return <span key={idx} style={{ color: '#22A06B' }}>{tok}</span>;
       }
       if (/^[+\-*/%=<>!&|]+$/.test(tok)) {
-        return <span key={idx} style={{ color: '#c084fc' }}>{tok}</span>;
+        return <span key={idx} style={{ color: '#5B3FD6' }}>{tok}</span>;
       }
-      return <span key={idx} style={{ color: '#e2e8f0' }}>{tok}</span>;
+      return <span key={idx} style={{ color: '#1B1630' }}>{tok}</span>;
     });
   };
 
@@ -61,6 +61,9 @@ export function SectionCode({ code = '', activeLine = 1, accent = '#00f2fe' }) {
         display: 'flex',
         flexDirection: 'column',
         overflow: 'hidden',
+        background: '#FFFFFF',
+        border: '1px solid #E2DDE8',
+        borderRadius: '18px',
         boxSizing: 'border-box'
       }}
     >
@@ -70,34 +73,33 @@ export function SectionCode({ code = '', activeLine = 1, accent = '#00f2fe' }) {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          padding: '8px 14px',
-          background: 'rgba(255, 255, 255, 0.03)',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+          padding: '9px 16px',
+          background: '#F6F4F1',
+          borderBottom: '1px solid #E2DDE8',
           flexShrink: 0
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#ef4444' }} />
-          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#f59e0b' }} />
-          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10b981' }} />
           <span style={{
-            marginLeft: '6px',
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '11px',
-            fontWeight: 800,
-            color: accent
+            fontFamily: "'Bricolage Grotesque', sans-serif",
+            fontSize: '12.5px',
+            fontWeight: 700,
+            color: '#1B1630'
           }}>
-            SECTION F // PYTHON CODE
+            Python Code
           </span>
         </div>
 
         <span style={{
           fontFamily: "'JetBrains Mono', monospace",
           fontSize: '10.5px',
-          color: accent,
-          fontWeight: 800
+          color: '#5B3FD6',
+          background: '#EFEAF8',
+          padding: '2px 9px',
+          borderRadius: '999px',
+          fontWeight: 700
         }}>
-          LINE: {activeLine}
+          Line {activeLine}
         </span>
       </div>
 
@@ -108,10 +110,11 @@ export function SectionCode({ code = '', activeLine = 1, accent = '#00f2fe' }) {
         style={{
           padding: '8px 0',
           fontFamily: "'JetBrains Mono', monospace",
-          fontSize: '13.5px',
-          lineHeight: '23px',
+          fontSize: '12.5px',
+          lineHeight: '22px',
           flex: '1',
-          overflowY: 'auto'
+          overflowY: 'auto',
+          overflowX: 'auto'
         }}
       >
         {lines.map((line, idx) => {
@@ -126,10 +129,10 @@ export function SectionCode({ code = '', activeLine = 1, accent = '#00f2fe' }) {
                 display: 'flex',
                 alignItems: 'center',
                 padding: '2px 14px',
-                background: isActive ? `${accent}1f` : 'transparent',
-                borderLeft: isActive ? `3.5px solid ${accent}` : '3.5px solid transparent',
-                transition: 'background 0.1s ease',
-                position: 'relative'
+                minWidth: 'max-content',
+                background: isActive ? '#EFEAF8' : 'transparent',
+                borderLeft: isActive ? '3.5px solid #5B3FD6' : '3.5px solid transparent',
+                transition: 'background 0.1s ease'
               }}
             >
               <span
@@ -137,7 +140,7 @@ export function SectionCode({ code = '', activeLine = 1, accent = '#00f2fe' }) {
                   width: '28px',
                   textAlign: 'right',
                   marginRight: '12px',
-                  color: isActive ? accent : '#64748b',
+                  color: isActive ? '#5B3FD6' : '#8A829F',
                   fontWeight: isActive ? 800 : 500,
                   userSelect: 'none',
                   flexShrink: 0,
@@ -147,28 +150,9 @@ export function SectionCode({ code = '', activeLine = 1, accent = '#00f2fe' }) {
                 {lineNum}
               </span>
 
-              <pre style={{ margin: 0, whiteSpace: 'pre', flex: '1', overflowX: 'hidden' }}>
+              <pre style={{ margin: 0, whiteSpace: 'pre' }}>
                 {formatSyntax(line)}
               </pre>
-
-              {isActive && (
-                <span
-                  style={{
-                    position: 'absolute',
-                    right: '12px',
-                    fontFamily: "'JetBrains Mono', monospace",
-                    fontSize: '9px',
-                    fontWeight: 900,
-                    color: accent,
-                    background: `${accent}25`,
-                    border: `1px solid ${accent}66`,
-                    padding: '1px 6px',
-                    borderRadius: '4px'
-                  }}
-                >
-                  EXEC
-                </span>
-              )}
             </div>
           );
         })}

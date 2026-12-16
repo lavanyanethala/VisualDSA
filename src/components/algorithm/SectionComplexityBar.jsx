@@ -6,7 +6,7 @@
 // =========================================================================
 import React, { useState } from 'react';
 
-export function SectionComplexityBar({ complexity, properties, accent = '#00f2fe', isCompleted = false, totalSteps = 0 }) {
+export function SectionComplexityBar({ complexity, properties, accent = '#5B3FD6', isCompleted = false, totalSteps = 0 }) {
   const [expandedReason, setExpandedReason] = useState(null); // 'best' | 'average' | 'worst' | 'space' | null
 
   if (!complexity) return null;
@@ -17,12 +17,12 @@ export function SectionComplexityBar({ complexity, properties, accent = '#00f2fe
       style={{
         width: '100%',
         minHeight: '85px',
-        padding: '8px 12px',
+        padding: '8px 14px',
         boxSizing: 'border-box',
-        borderRadius: '10px',
-        background: isCompleted ? 'rgba(6, 78, 59, 0.25)' : 'rgba(3, 7, 18, 0.92)',
-        border: isCompleted ? '1.5px solid #10b981' : '1px solid rgba(255, 255, 255, 0.1)',
-        boxShadow: isCompleted ? '0 0 24px rgba(16, 185, 129, 0.25)' : 'none',
+        borderRadius: '18px',
+        background: isCompleted ? '#E9F7F0' : '#FFFFFF',
+        border: isCompleted ? '1.5px solid #22A06B' : '1px solid #E2DDE8',
+        boxShadow: isCompleted ? '0 6px 20px rgba(34, 160, 107, 0.14)' : '0 4px 16px rgba(27, 22, 48, 0.04)',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
@@ -38,7 +38,7 @@ export function SectionComplexityBar({ complexity, properties, accent = '#00f2fe
         justifyContent: 'space-between',
         flexWrap: 'wrap',
         gap: '6px',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+        borderBottom: '1px solid #F6F4F1',
         paddingBottom: '4px'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -47,17 +47,15 @@ export function SectionComplexityBar({ complexity, properties, accent = '#00f2fe
             width: '6px',
             height: '6px',
             borderRadius: '50%',
-            background: isCompleted ? '#10b981' : accent,
-            boxShadow: `0 0 8px ${isCompleted ? '#10b981' : accent}`
+            background: isCompleted ? '#22A06B' : '#5B3FD6'
           }} />
           <span style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '9.5px',
-            fontWeight: 800,
-            color: isCompleted ? '#6ee7b7' : '#cbd5e1',
-            letterSpacing: '0.6px'
+            fontFamily: "'Bricolage Grotesque', sans-serif",
+            fontSize: '12px',
+            fontWeight: 700,
+            color: isCompleted ? '#187E53' : '#1B1630'
           }}>
-            {isCompleted ? '✓ ASYMPTOTIC COMPLEXITY // BOUNDS VERIFIED' : 'ASYMPTOTIC COMPLEXITY ANALYSIS'}
+            {isCompleted ? '✓ Time & Space Complexity (Complete)' : 'Time & Space Complexity'}
           </span>
         </div>
 
@@ -66,12 +64,13 @@ export function SectionComplexityBar({ complexity, properties, accent = '#00f2fe
           {properties?.stable !== undefined && (
             <span style={{
               fontFamily: "'JetBrains Mono', monospace",
-              fontSize: '8px',
-              padding: '1px 5px',
-              borderRadius: '3px',
-              background: properties.stable ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-              color: properties.stable ? '#6ee7b7' : '#fca5a5',
-              border: `1px solid ${properties.stable ? '#10b981' : '#ef4444'}44`
+              fontSize: '8.5px',
+              fontWeight: 700,
+              padding: '2px 7px',
+              borderRadius: '999px',
+              background: properties.stable ? '#E9F7F0' : '#FBE9E6',
+              color: properties.stable ? '#187E53' : '#9A3324',
+              border: `1px solid ${properties.stable ? '#A7E3C4' : '#F4C7C0'}`
             }}>
               {properties.stable ? 'STABLE' : 'UNSTABLE'}
             </span>
@@ -79,12 +78,13 @@ export function SectionComplexityBar({ complexity, properties, accent = '#00f2fe
           {properties?.inPlace !== undefined && (
             <span style={{
               fontFamily: "'JetBrains Mono', monospace",
-              fontSize: '8px',
-              padding: '1px 5px',
-              borderRadius: '3px',
-              background: properties.inPlace ? 'rgba(56, 189, 248, 0.15)' : 'rgba(168, 85, 247, 0.15)',
-              color: properties.inPlace ? '#7dd3fc' : '#d8b4fe',
-              border: `1px solid ${properties.inPlace ? '#38bdf8' : '#a855f7'}44`
+              fontSize: '8.5px',
+              fontWeight: 700,
+              padding: '2px 7px',
+              borderRadius: '999px',
+              background: properties.inPlace ? '#EFEAF8' : '#FFE1D0',
+              color: properties.inPlace ? '#5B3FD6' : '#9A3324',
+              border: '1px solid #E2DDE8'
             }}>
               {properties.inPlace ? 'IN-PLACE' : 'OUT-OF-PLACE'}
             </span>
@@ -103,18 +103,18 @@ export function SectionComplexityBar({ complexity, properties, accent = '#00f2fe
         <div
           onClick={() => setExpandedReason(expandedReason === 'best' ? null : 'best')}
           style={{
-            background: 'rgba(255, 255, 255, 0.03)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
-            borderRadius: '6px',
-            padding: '3px 8px',
+            background: '#F6F4F1',
+            border: '1px solid #E2DDE8',
+            borderRadius: '10px',
+            padding: '4px 8px',
             cursor: 'pointer',
             textAlign: 'center',
             transition: 'all 0.15s ease'
           }}
           title="Click to view explanation"
         >
-          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', color: '#94a3b8' }}>BEST TIME</div>
-          <strong style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '13px', color: '#10b981' }}>
+          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', color: '#5C566E', fontWeight: 700 }}>BEST TIME</div>
+          <strong style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '13px', color: '#22A06B' }}>
             {complexity.best}
           </strong>
         </div>
@@ -123,18 +123,18 @@ export function SectionComplexityBar({ complexity, properties, accent = '#00f2fe
         <div
           onClick={() => setExpandedReason(expandedReason === 'average' ? null : 'average')}
           style={{
-            background: 'rgba(255, 255, 255, 0.03)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
-            borderRadius: '6px',
-            padding: '3px 8px',
+            background: '#F6F4F1',
+            border: '1px solid #E2DDE8',
+            borderRadius: '10px',
+            padding: '4px 8px',
             cursor: 'pointer',
             textAlign: 'center',
             transition: 'all 0.15s ease'
           }}
           title="Click to view explanation"
         >
-          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', color: '#94a3b8' }}>AVERAGE TIME</div>
-          <strong style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '13px', color: '#f59e0b' }}>
+          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', color: '#5C566E', fontWeight: 700 }}>AVERAGE TIME</div>
+          <strong style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '13px', color: '#B45309' }}>
             {complexity.average}
           </strong>
         </div>
@@ -143,18 +143,18 @@ export function SectionComplexityBar({ complexity, properties, accent = '#00f2fe
         <div
           onClick={() => setExpandedReason(expandedReason === 'worst' ? null : 'worst')}
           style={{
-            background: 'rgba(255, 255, 255, 0.03)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
-            borderRadius: '6px',
-            padding: '3px 8px',
+            background: '#F6F4F1',
+            border: '1px solid #E2DDE8',
+            borderRadius: '10px',
+            padding: '4px 8px',
             cursor: 'pointer',
             textAlign: 'center',
             transition: 'all 0.15s ease'
           }}
           title="Click to view explanation"
         >
-          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', color: '#94a3b8' }}>WORST TIME</div>
-          <strong style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '13px', color: '#f43f5e' }}>
+          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', color: '#5C566E', fontWeight: 700 }}>WORST TIME</div>
+          <strong style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '13px', color: '#9A3324' }}>
             {complexity.worst}
           </strong>
         </div>
@@ -163,18 +163,18 @@ export function SectionComplexityBar({ complexity, properties, accent = '#00f2fe
         <div
           onClick={() => setExpandedReason(expandedReason === 'space' ? null : 'space')}
           style={{
-            background: 'rgba(255, 255, 255, 0.03)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
-            borderRadius: '6px',
-            padding: '3px 8px',
+            background: '#F6F4F1',
+            border: '1px solid #E2DDE8',
+            borderRadius: '10px',
+            padding: '4px 8px',
             cursor: 'pointer',
             textAlign: 'center',
             transition: 'all 0.15s ease'
           }}
           title="Click to view explanation"
         >
-          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', color: '#94a3b8' }}>AUX SPACE</div>
-          <strong style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '13px', color: '#38bdf8' }}>
+          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', color: '#5C566E', fontWeight: 700 }}>AUX SPACE</div>
+          <strong style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '13px', color: '#5B3FD6' }}>
             {complexity.space}
           </strong>
         </div>
@@ -185,20 +185,20 @@ export function SectionComplexityBar({ complexity, properties, accent = '#00f2fe
         <div style={{
           marginTop: '6px',
           padding: '6px 10px',
-          background: 'rgba(15, 23, 42, 0.95)',
-          border: `1px solid ${accent}55`,
-          borderRadius: '6px',
-          fontFamily: "'Plus Jakarta Sans', sans-serif",
-          fontSize: '11px',
-          color: '#cbd5e1',
-          lineHeight: '1.4',
+          background: '#EFEAF8',
+          border: '1px solid #C9C3D6',
+          borderRadius: '10px',
+          fontFamily: "'DM Sans', sans-serif",
+          fontSize: '11.5px',
+          color: '#1B1630',
+          lineHeight: '1.45',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           animation: 'fadeIn 0.2s ease'
         }}>
           <span>
-            <strong style={{ color: accent, textTransform: 'uppercase' }}>{expandedReason}: </strong>
+            <strong style={{ color: '#5B3FD6', textTransform: 'uppercase' }}>{expandedReason}: </strong>
             {expandedReason === 'best' ? complexity.bestReason : expandedReason === 'average' ? complexity.avgReason : expandedReason === 'worst' ? complexity.worstReason : complexity.spaceReason}
           </span>
           <button
@@ -206,7 +206,7 @@ export function SectionComplexityBar({ complexity, properties, accent = '#00f2fe
             style={{
               background: 'transparent',
               border: 'none',
-              color: '#94a3b8',
+              color: '#5C566E',
               cursor: 'pointer',
               fontSize: '12px',
               padding: '0 4px'

@@ -5,9 +5,9 @@
 // =========================================================================
 import React, { useEffect, useRef } from 'react';
 
-export function SectionConsole({ step, accent = '#00f2fe' }) {
+export function SectionConsole({ step, accent = '#5B3FD6' }) {
   const terminalRef = useRef(null);
-  const logs = step?.consoleOutput || (step?.outputLine ? [step.outputLine] : ['> Initializing runtime interpreter...']);
+  const logs = step?.consoleOutput || (step?.outputLine ? [step.outputLine] : ['Ready. Press Play or Next to trace steps.']);
   const variables = step?.variables || {};
   const varEntries = Object.entries(variables);
 
@@ -23,15 +23,16 @@ export function SectionConsole({ step, accent = '#00f2fe' }) {
       className="glass-panel"
       style={{
         width: '100%',
-        height: '110px',
+        height: '102px',
+        flexShrink: 0,
         display: 'flex',
         flexDirection: 'column',
-        padding: '8px 12px',
+        padding: '8px 14px',
         boxSizing: 'border-box',
         overflow: 'hidden',
-        background: 'rgba(3, 7, 18, 0.92)',
-        border: '1px solid rgba(255, 255, 255, 0.12)',
-        borderRadius: '10px'
+        background: '#FFFFFF',
+        border: '1px solid #E2DDE8',
+        borderRadius: '18px'
       }}
     >
       {/* Console Header Bar */}
@@ -40,7 +41,7 @@ export function SectionConsole({ step, accent = '#00f2fe' }) {
         alignItems: 'center',
         justifyContent: 'space-between',
         paddingBottom: '5px',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+        borderBottom: '1px solid #F6F4F1',
         flexShrink: 0
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -49,17 +50,15 @@ export function SectionConsole({ step, accent = '#00f2fe' }) {
             width: '7px',
             height: '7px',
             borderRadius: '50%',
-            background: accent,
-            boxShadow: `0 0 8px ${accent}`
+            background: '#5B3FD6'
           }} />
           <span style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '11px',
-            fontWeight: 800,
-            color: '#cbd5e1',
-            letterSpacing: '0.6px'
+            fontFamily: "'Bricolage Grotesque', sans-serif",
+            fontSize: '12.5px',
+            fontWeight: 700,
+            color: '#1B1630'
           }}>
-            EXECUTION CONSOLE // LINE-BY-LINE OUTPUT
+            Step Trace & Variables
           </span>
         </div>
 
@@ -68,14 +67,14 @@ export function SectionConsole({ step, accent = '#00f2fe' }) {
           <span style={{
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: '10px',
-            color: accent,
-            background: 'rgba(255, 255, 255, 0.05)',
-            border: `1px solid ${accent}55`,
-            borderRadius: '4px',
-            padding: '1px 7px',
-            fontWeight: 800
+            color: '#5B3FD6',
+            background: '#EFEAF8',
+            border: '1px solid #E2DDE8',
+            borderRadius: '999px',
+            padding: '1px 9px',
+            fontWeight: 700
           }}>
-            ● EXECUTING LINE {step.activeLine}
+            Line {step.activeLine}
           </span>
         )}
       </div>
@@ -104,8 +103,8 @@ export function SectionConsole({ step, accent = '#00f2fe' }) {
             <span style={{
               fontFamily: "'JetBrains Mono', monospace",
               fontSize: '10px',
-              color: '#94a3b8',
-              fontWeight: 800,
+              color: '#8A829F',
+              fontWeight: 700,
               whiteSpace: 'nowrap'
             }}>
               VARS:
@@ -117,17 +116,17 @@ export function SectionConsole({ step, accent = '#00f2fe' }) {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '4px',
-                  background: 'rgba(255, 255, 255, 0.04)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
-                  borderRadius: '4px',
-                  padding: '2px 7px',
+                  background: '#F6F4F1',
+                  border: '1px solid #E2DDE8',
+                  borderRadius: '999px',
+                  padding: '2px 8px',
                   fontFamily: "'JetBrains Mono', monospace",
                   fontSize: '10px',
                   whiteSpace: 'nowrap'
                 }}
               >
-                <span style={{ color: '#94a3b8' }}>{k}=</span>
-                <strong style={{ color: '#f8fafc' }}>{String(v)}</strong>
+                <span style={{ color: '#5C566E' }}>{k}=</span>
+                <strong style={{ color: '#1B1630' }}>{String(v)}</strong>
               </div>
             ))}
           </div>
@@ -143,7 +142,7 @@ export function SectionConsole({ step, accent = '#00f2fe' }) {
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: '11.5px',
             lineHeight: '1.5',
-            color: '#e2e8f0',
+            color: '#4A4460',
             display: 'flex',
             flexDirection: 'column',
             gap: '3px',
@@ -156,9 +155,9 @@ export function SectionConsole({ step, accent = '#00f2fe' }) {
             const isSwap = line.includes('Swapped');
             const isFound = line.includes('Found target') || line.includes('TRUE (MATCH)') || line.includes('MATCH');
 
-            let textColor = isLast ? '#ffffff' : '#94a3b8';
-            if (isFlipped || isSwap) textColor = '#f43f5e';
-            if (isFound) textColor = '#10b981';
+            let textColor = isLast ? '#1B1630' : '#5C566E';
+            if (isFlipped || isSwap) textColor = '#9A3324';
+            if (isFound) textColor = '#22A06B';
 
             return (
               <div
@@ -171,7 +170,7 @@ export function SectionConsole({ step, accent = '#00f2fe' }) {
                   fontWeight: isLast ? 700 : 500
                 }}
               >
-                <span style={{ color: accent, userSelect: 'none', fontSize: '11px' }}>❯</span>
+                <span style={{ color: '#5B3FD6', userSelect: 'none', fontSize: '11px' }}>❯</span>
                 <span style={{ wordBreak: 'break-word' }}>{line.replace(/^>\s*/, '')}</span>
               </div>
             );

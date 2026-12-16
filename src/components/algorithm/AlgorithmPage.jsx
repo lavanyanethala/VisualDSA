@@ -1,12 +1,6 @@
 // =========================================================================
-// VisualDSA Immersive - AlgorithmPage.jsx
-// Dedicated Individual Algorithm Experience (Sections A through G)
-// Flow:
-// 1. Center Animated Intro Sequence ("What is it?", "How does it work?", "Where to use?")
-// 2. Transition by moving lines to LEFT TOP (compact docked summary)
-// 3. Side-by-Side Zero-Scroll Studio:
-//    Left: Visualizer + Real-time Execution Console + Controls + Complexity Bar at bottom
-//    Right: Python Code Editor with active line execution
+// VisualDSA - AlgorithmPage.jsx
+// Interactive Algorithm Visualization, Trace, Complexity & Python Code
 // =========================================================================
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { DSA_CATEGORIES } from '../../data/categories.js';
@@ -16,7 +10,6 @@ import { generateStepsForAlgorithm } from '../../algorithms/universalStepGenerat
 import { AnimationEngine } from '../../engine/AnimationEngine.js';
 import { SoundEngine } from '../../engine/SoundEngine.js';
 
-import { AlgorithmIntroStory } from './AlgorithmIntroStory.jsx';
 import { SectionVisualizer } from './SectionVisualizer.jsx';
 import { SectionConsole } from './SectionConsole.jsx';
 import { SectionControls } from './SectionControls.jsx';
@@ -43,9 +36,8 @@ export function AlgorithmPage({
   const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState(450);
 
-  // Flow State: Animated Center Intro vs Studio Mode
-  const [showIntro, setShowIntro] = useState(true);
-  const [activeIntroTab, setActiveIntroTab] = useState(null); // 'what' | 'how' | 'where' | null
+  // Optional Study Notes drawer (non-blocking)
+  const [showNotes, setShowNotes] = useState(false);
 
   const engineRef = useRef(null);
   const studioContainerRef = useRef(null);
@@ -67,10 +59,9 @@ export function AlgorithmPage({
     || PYTHON_SNIPPETS[algorithmId]
     || PYTHON_SNIPPETS['bubble-sort'];
 
-  // Whenever algorithm changes, show the animated intro briefing and reset custom target
+  // Reset notes toggle and custom target whenever algorithm changes
   useEffect(() => {
-    setShowIntro(true);
-    setActiveIntroTab(null);
+    setShowNotes(false);
     setCustomTarget(null);
   }, [algorithm.id]);
 
@@ -165,15 +156,13 @@ export function AlgorithmPage({
     return () => window.removeEventListener('keydown', handleKey);
   }, []);
 
-  const whatText = algorithm.summary
-    || 'A foundational computational technique engineered to process, order, or traverse data structures with provable asymptotic efficiency.';
+  const keyNotes = [
+    pythonSnippet?.properties?.adaptiveReason,
+    pythonSnippet?.properties?.stableReason,
+    pythonSnippet?.properties?.inPlaceReason
+  ].filter(Boolean);
 
-  const howText = pythonSnippet?.properties?.adaptiveReason
-    ? `Operates deterministically through systematic operations: ${pythonSnippet.properties.adaptiveReason}. It inspects states, updates memory conduits, and enforces data structure invariants with mathematical rigor.`
-    : `Executes through structured iterative passes. It systematically inspects memory elements, evaluates ordering predicates, and mutates pointers or node positions until the target state is reached.`;
-
-  const whereText = (pythonSnippet?.useCases || []).join(' • ')
-    || 'Core foundational algorithm for technical systems, operating systems, and memory optimizations.';
+  const useCases = pythonSnippet?.useCases || [];
 
   return (
     <div
@@ -182,7 +171,7 @@ export function AlgorithmPage({
         width: '100vw',
         height: '100vh',
         overflow: 'hidden',
-        padding: '76px 18px 8px 18px',
+        padding: '74px 18px 8px 18px',
         boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
@@ -190,17 +179,7 @@ export function AlgorithmPage({
         userSelect: isDragging ? 'none' : 'auto'
       }}
     >
-      {/* 1. CENTER ANIMATED INTRO STORY (IF ACTIVE) */}
-      {showIntro && (
-        <AlgorithmIntroStory
-          algorithm={algorithm}
-          category={category}
-          pythonSnippet={pythonSnippet}
-          onProceed={() => setShowIntro(false)}
-        />
-      )}
-
-      {/* 2. DOCKED TOP BAR: LEFT TOP CONTAINS THE MOVED INTRO LINES + BACK BUTTON */}
+      {/* TOP BAR: NAVIGATION, NOTES & INPUT */}
       <div style={{
         display: 'flex',
         alignItems: 'center',
@@ -210,7 +189,6 @@ export function AlgorithmPage({
         marginBottom: '6px',
         flexShrink: 0
       }}>
-        {/* LEFT TOP DOCKED BRIEFING (MOVED FROM CENTER TO LEFT TOP AS REQUESTED) */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
           <button
             onClick={() => {
@@ -221,152 +199,86 @@ export function AlgorithmPage({
               display: 'flex',
               alignItems: 'center',
               gap: '5px',
-              background: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-              borderRadius: '7px',
-              padding: '4px 10px',
-              color: '#cbd5e1',
-              fontSize: '11px',
-              fontWeight: 700,
+              background: '#FFFFFF',
+              border: '1px solid #E2DDE8',
+              borderRadius: '999px',
+              padding: '5px 12px',
+              color: '#1B1630',
+              fontSize: '11.5px',
+              fontWeight: 600,
               cursor: 'pointer',
-              fontFamily: "'Plus Jakarta Sans', sans-serif"
+              fontFamily: "'DM Sans', sans-serif"
             }}
           >
             <span>← {category.title}</span>
           </button>
 
-          {/* Algorithm Name Stamp */}
+          {/* Algorithm Name */}
           <div style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '6px',
-            background: 'rgba(255, 255, 255, 0.04)',
-            border: `1px solid ${category.accentColor}44`,
-            borderRadius: '7px',
-            padding: '3px 9px'
+            gap: '7px',
+            background: '#FFFFFF',
+            border: '1px solid #E2DDE8',
+            borderRadius: '999px',
+            padding: '5px 12px'
           }}>
-            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: category.accentColor }} />
+            <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#5B3FD6' }} />
             <strong style={{
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
-              fontSize: '11.5px',
-              color: '#ffffff'
+              fontFamily: "'Bricolage Grotesque', sans-serif",
+              fontSize: '13px',
+              fontWeight: 700,
+              color: '#1B1630'
             }}>
               {algorithm.name}
             </strong>
           </div>
 
-          {/* DOCKED INTRO PILLS (WHAT / HOW / WHERE / REPLAY) */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <button
-              onClick={() => {
-                SoundEngine.instance.playClick();
-                setActiveIntroTab(activeIntroTab === 'what' ? null : 'what');
-              }}
-              style={{
-                background: activeIntroTab === 'what' ? category.accentColor : 'rgba(255, 255, 255, 0.04)',
-                border: `1px solid ${activeIntroTab === 'what' ? category.accentColor : 'rgba(255, 255, 255, 0.1)'}`,
-                color: activeIntroTab === 'what' ? '#030712' : '#cbd5e1',
-                padding: '3px 8px',
-                borderRadius: '6px',
-                fontSize: '10px',
-                fontWeight: 700,
-                fontFamily: "'JetBrains Mono', monospace",
-                cursor: 'pointer'
-              }}
-            >
-              ℹ What
-            </button>
+          {/* Study Notes Toggle */}
+          <button
+            onClick={() => {
+              SoundEngine.instance.playClick();
+              setShowNotes(prev => !prev);
+            }}
+            style={{
+              background: showNotes ? '#1B1630' : '#EFEAF8',
+              border: `1px solid ${showNotes ? '#1B1630' : '#E2DDE8'}`,
+              color: showNotes ? '#FFFFFF' : '#1B1630',
+              padding: '5px 12px',
+              borderRadius: '999px',
+              fontSize: '11.5px',
+              fontWeight: 600,
+              fontFamily: "'DM Sans', sans-serif",
+              cursor: 'pointer'
+            }}
+          >
+            {showNotes ? 'Hide Notes' : 'Study Notes'}
+          </button>
 
-            <button
-              onClick={() => {
-                SoundEngine.instance.playClick();
-                setActiveIntroTab(activeIntroTab === 'how' ? null : 'how');
-              }}
-              style={{
-                background: activeIntroTab === 'how' ? category.accentColor : 'rgba(255, 255, 255, 0.04)',
-                border: `1px solid ${activeIntroTab === 'how' ? category.accentColor : 'rgba(255, 255, 255, 0.1)'}`,
-                color: activeIntroTab === 'how' ? '#030712' : '#cbd5e1',
-                padding: '3px 8px',
-                borderRadius: '6px',
-                fontSize: '10px',
-                fontWeight: 700,
-                fontFamily: "'JetBrains Mono', monospace",
-                cursor: 'pointer'
-              }}
-            >
-              ⚙ How
-            </button>
-
-            <button
-              onClick={() => {
-                SoundEngine.instance.playClick();
-                setActiveIntroTab(activeIntroTab === 'where' ? null : 'where');
-              }}
-              style={{
-                background: activeIntroTab === 'where' ? category.accentColor : 'rgba(255, 255, 255, 0.04)',
-                border: `1px solid ${activeIntroTab === 'where' ? category.accentColor : 'rgba(255, 255, 255, 0.1)'}`,
-                color: activeIntroTab === 'where' ? '#030712' : '#cbd5e1',
-                padding: '3px 8px',
-                borderRadius: '6px',
-                fontSize: '10px',
-                fontWeight: 700,
-                fontFamily: "'JetBrains Mono', monospace",
-                cursor: 'pointer'
-              }}
-            >
-              🚀 Where
-            </button>
-
-            <button
-              onClick={() => {
-                SoundEngine.instance.playClick();
-                setShowIntro(true);
-              }}
-              title="Replay Center Animated Intro Story"
-              style={{
-                background: 'rgba(255, 255, 255, 0.04)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                color: '#94a3b8',
-                padding: '3px 8px',
-                borderRadius: '6px',
-                fontSize: '10px',
-                fontWeight: 700,
-                fontFamily: "'JetBrains Mono', monospace",
-                cursor: 'pointer'
-              }}
-            >
-              ↺ Story
-            </button>
-
-            {/* Custom Input & Target Modal Trigger Button */}
-            <button
-              onClick={() => {
-                SoundEngine.instance.playClick();
-                setShowInputModal(true);
-              }}
-              title="Customize input array or search/insert targets"
-              style={{
-                background: 'rgba(255, 255, 255, 0.05)',
-                border: `1px solid ${category.accentColor}77`,
-                color: category.accentColor,
-                padding: '3px 9px',
-                borderRadius: '6px',
-                fontSize: '10px',
-                fontWeight: 800,
-                fontFamily: "'JetBrains Mono', monospace",
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px'
-              }}
-            >
-              <span>⚙</span>
-              <span>Input Data {category.id === 'searching' && customTarget !== null ? `(${customTarget})` : ''}</span>
-            </button>
-          </div>
+          {/* Custom Input & Target Modal Trigger */}
+          <button
+            onClick={() => {
+              SoundEngine.instance.playClick();
+              setShowInputModal(true);
+            }}
+            title="Edit input array or search target"
+            style={{
+              background: '#FFE1D0',
+              border: '1px solid #E2DDE8',
+              color: '#1B1630',
+              padding: '5px 12px',
+              borderRadius: '999px',
+              fontSize: '11.5px',
+              fontWeight: 600,
+              fontFamily: "'DM Sans', sans-serif",
+              cursor: 'pointer'
+            }}
+          >
+            Input Data{category.id === 'searching' && customTarget !== null ? ` (${customTarget})` : ''}
+          </button>
         </div>
 
-        {/* RIGHT TOP SESSION ALGORITHMS SWITCHER STRIP */}
+        {/* Sibling Algorithm Switcher */}
         <div
           className="custom-scrollbar"
           style={{
@@ -387,16 +299,16 @@ export function AlgorithmPage({
                   if (onSelectAlgorithm) onSelectAlgorithm(a.id);
                 }}
                 style={{
-                  background: isActive ? category.accentColor : 'rgba(255, 255, 255, 0.04)',
-                  border: isActive ? `1px solid ${category.accentColor}` : '1px solid rgba(255, 255, 255, 0.08)',
+                  background: isActive ? '#1B1630' : '#FFFFFF',
+                  border: isActive ? '1px solid #1B1630' : '1px solid #E2DDE8',
                   borderRadius: '999px',
-                  padding: '3px 9px',
-                  color: isActive ? '#030712' : '#cbd5e1',
-                  fontSize: '9.5px',
-                  fontWeight: isActive ? 800 : 600,
+                  padding: '4px 12px',
+                  color: isActive ? '#FFFFFF' : '#4A4460',
+                  fontSize: '11px',
+                  fontWeight: isActive ? 600 : 500,
                   cursor: 'pointer',
                   whiteSpace: 'nowrap',
-                  fontFamily: "'Plus Jakarta Sans', sans-serif"
+                  fontFamily: "'DM Sans', sans-serif"
                 }}
               >
                 {a.name}
@@ -406,37 +318,62 @@ export function AlgorithmPage({
         </div>
       </div>
 
-      {/* DOCKED BRIEFING POPOVER (IF ANY PILL CLICKED) */}
-      {activeIntroTab && (
+      {/* STUDY NOTES DRAWER (ONLY WHEN TOGGLED) */}
+      {showNotes && (
         <div style={{
-          background: 'rgba(15, 23, 42, 0.98)',
-          border: `1.5px solid ${category.accentColor}`,
-          borderRadius: '8px',
-          padding: '8px 14px',
+          background: '#FFFFFF',
+          border: '1px solid #E2DDE8',
+          borderRadius: '18px',
+          padding: '12px 16px',
           marginBottom: '6px',
           display: 'flex',
-          alignItems: 'center',
+          alignItems: 'flex-start',
           justifyContent: 'space-between',
-          gap: '12px',
-          animation: 'fadeIn 0.2s ease',
+          gap: '14px',
+          boxShadow: '0 8px 24px rgba(27, 22, 48, 0.06)',
           flexShrink: 0
         }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', fontSize: '12px', color: '#e2e8f0', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-            <strong style={{ color: category.accentColor, fontFamily: "'JetBrains Mono', monospace", textTransform: 'uppercase' }}>
-              {activeIntroTab === 'what' ? '01 // What is it?' : activeIntroTab === 'how' ? '02 // How does it work?' : '03 // Where to use?'}
-            </strong>
-            <span>
-              {activeIntroTab === 'what' ? whatText : activeIntroTab === 'how' ? howText : whereText}
-            </span>
+          <div style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '4px',
+            fontSize: '12.5px',
+            lineHeight: '1.5',
+            color: '#1B1630',
+            fontFamily: "'DM Sans', sans-serif"
+          }}>
+            <div>
+              <strong style={{ color: '#5B3FD6' }}>Idea: </strong>
+              <span>{algorithm.summary}</span>
+            </div>
+            {keyNotes.length > 0 && (
+              <div>
+                <strong style={{ color: '#1B1630' }}>Properties: </strong>
+                <span style={{ color: '#5C566E' }}>{keyNotes.join(' ')}</span>
+              </div>
+            )}
+            {useCases.length > 0 && (
+              <div>
+                <strong style={{ color: '#22A06B' }}>Use Cases: </strong>
+                <span style={{ color: '#5C566E' }}>{useCases.join(' · ')}</span>
+              </div>
+            )}
           </div>
           <button
-            onClick={() => setActiveIntroTab(null)}
+            onClick={() => setShowNotes(false)}
             style={{
-              background: 'transparent',
-              border: 'none',
-              color: '#94a3b8',
+              background: '#F6F4F1',
+              border: '1px solid #E2DDE8',
+              borderRadius: '50%',
+              width: '24px',
+              height: '24px',
+              color: '#5C566E',
               cursor: 'pointer',
-              fontSize: '13px'
+              fontSize: '11px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0
             }}
           >
             ✕
@@ -537,8 +474,8 @@ export function AlgorithmPage({
             width: '4px',
             height: '48px',
             borderRadius: '999px',
-            background: isDragging ? category.accentColor : 'rgba(255, 255, 255, 0.25)',
-            boxShadow: isDragging ? `0 0 14px ${category.accentColor}` : 'none',
+            background: isDragging ? '#5B3FD6' : '#C9C3D6',
+            boxShadow: isDragging ? '0 0 10px rgba(91, 63, 214, 0.35)' : 'none',
             transition: 'all 0.15s ease'
           }} />
         </div>

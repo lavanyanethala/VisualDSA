@@ -8,7 +8,7 @@ import sys
 import os
 
 def verify():
-    path = r"D:\Nandini\Work Space\VisualDSA_Immersive\index.html"
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
     if not os.path.exists(path):
         print(f"ERROR: {path} does not exist!")
         sys.exit(1)
@@ -49,16 +49,11 @@ def verify():
         "HeroSection",
         "CategoryShowroom",
         "AlgorithmCollection",
-        "AlgorithmIntroStory",
-        "SectionIntro",
         "SectionVisualizer",
         "SectionConsole",
-        "SectionInput",
         "SectionControls",
-        "SectionExplainer",
         "SectionComplexityBar",
         "SectionCode",
-        "SectionComplexity",
         "SectionInputModal",
         "AlgorithmPage",
         "App"

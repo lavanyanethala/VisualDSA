@@ -77,34 +77,48 @@ function LinkedListVisualizer({ step, algorithmId, accent }) {
           const isHead = (pointers.head === idx || (idx === 0 && !isNewHead)) && !isReversal;
           const isTail = idx === items.length - 1 && !isReversal;
 
-          let nodeBg = 'rgba(15, 23, 42, 0.9)';
-          let borderColor = 'rgba(192, 132, 252, 0.4)';
-          let glow = 'none';
+          let nodeBg = '#FFFFFF';
+          let borderColor = '#C9C3D6';
+          let glow = '0 4px 12px rgba(27, 22, 48, 0.05)';
+          let nodeTextColor = '#1B1630';
+          let subTextColor = '#8A829F';
 
           if (isNewHead) {
-            nodeBg = 'rgba(6, 78, 59, 0.95)';
-            borderColor = '#10b981';
-            glow = '0 0 22px #10b981';
+            nodeBg = '#22A06B';
+            borderColor = '#187E53';
+            glow = '0 4px 14px rgba(34, 160, 107, 0.28)';
+            nodeTextColor = '#FFFFFF';
+            subTextColor = '#E9F7F0';
           } else if (isSwapping || pointers.reversed === idx) {
-            nodeBg = '#881337';
-            borderColor = '#f43f5e';
-            glow = '0 0 20px #f43f5e';
+            nodeBg = '#9A3324';
+            borderColor = '#7C261A';
+            glow = '0 4px 14px rgba(154, 51, 36, 0.28)';
+            nodeTextColor = '#FFFFFF';
+            subTextColor = '#FBE9E6';
           } else if (isCurr) {
-            nodeBg = '#451a03';
-            borderColor = '#f59e0b';
-            glow = '0 0 18px #f59e0b';
+            nodeBg = '#B45309';
+            borderColor = '#92400E';
+            glow = '0 4px 14px rgba(180, 83, 9, 0.28)';
+            nodeTextColor = '#FFFFFF';
+            subTextColor = '#FFF1C4';
           } else if (isPrev) {
-            nodeBg = '#2e1065';
-            borderColor = '#c084fc';
-            glow = '0 0 18px #c084fc';
+            nodeBg = '#5B3FD6';
+            borderColor = '#462BB8';
+            glow = '0 4px 14px rgba(91, 63, 214, 0.28)';
+            nodeTextColor = '#FFFFFF';
+            subTextColor = '#EFEAF8';
           } else if (isNext) {
-            nodeBg = '#0c4a6e';
-            borderColor = '#38bdf8';
-            glow = '0 0 18px #38bdf8';
+            nodeBg = '#1B1630';
+            borderColor = '#1B1630';
+            glow = '0 4px 14px rgba(27, 22, 48, 0.28)';
+            nodeTextColor = '#FFFFFF';
+            subTextColor = '#B8A9FF';
           } else if (isComparing || activeList.includes(idx)) {
-            nodeBg = '#0f2942';
-            borderColor = accent;
-            glow = `0 0 18px ${accent}`;
+            nodeBg = '#5B3FD6';
+            borderColor = '#5B3FD6';
+            glow = '0 4px 14px rgba(91, 63, 214, 0.25)';
+            nodeTextColor = '#FFFFFF';
+            subTextColor = '#EFEAF8';
           }
 
           // Check the link between idx and idx + 1
@@ -133,24 +147,23 @@ function LinkedListVisualizer({ step, algorithmId, accent }) {
                 }}>
                   {isNewHead && (
                     <span style={{
-                      background: '#10b981',
-                      border: '1px solid #6ee7b7',
-                      color: '#030712',
+                      background: '#22A06B',
+                      border: '1px solid #187E53',
+                      color: '#FFFFFF',
                       fontSize: '8.5px',
                       fontWeight: 900,
                       fontFamily: "'JetBrains Mono', monospace",
                       padding: '1px 5px',
-                      borderRadius: '4px',
-                      boxShadow: '0 0 10px #10b981'
+                      borderRadius: '4px'
                     }}>
-                      ✦ NEW HEAD
+                      NEW HEAD
                     </span>
                   )}
                   {isHead && (
                     <span style={{
-                      background: 'rgba(3, 7, 18, 0.95)',
-                      border: `1px solid ${accent}`,
-                      color: accent,
+                      background: '#FFFFFF',
+                      border: '1px solid #5B3FD6',
+                      color: '#5B3FD6',
                       fontSize: '8.5px',
                       fontWeight: 900,
                       fontFamily: "'JetBrains Mono', monospace",
@@ -162,54 +175,51 @@ function LinkedListVisualizer({ step, algorithmId, accent }) {
                   )}
                   {isPrev && (
                     <span style={{
-                      background: '#c084fc',
-                      border: '1px solid #e9d5ff',
-                      color: '#030712',
+                      background: '#5B3FD6',
+                      border: '1px solid #462BB8',
+                      color: '#FFFFFF',
                       fontSize: '8.5px',
                       fontWeight: 900,
                       fontFamily: "'JetBrains Mono', monospace",
                       padding: '1px 5px',
-                      borderRadius: '4px',
-                      boxShadow: '0 0 10px rgba(192, 132, 252, 0.6)'
+                      borderRadius: '4px'
                     }}>
                       PREV
                     </span>
                   )}
                   {isCurr && (
                     <span style={{
-                      background: '#f59e0b',
-                      border: '1px solid #fef3c7',
-                      color: '#030712',
+                      background: '#B45309',
+                      border: '1px solid #92400E',
+                      color: '#FFFFFF',
                       fontSize: '8.5px',
                       fontWeight: 900,
                       fontFamily: "'JetBrains Mono', monospace",
                       padding: '1px 5px',
-                      borderRadius: '4px',
-                      boxShadow: '0 0 10px rgba(245, 158, 11, 0.6)'
+                      borderRadius: '4px'
                     }}>
                       CURR
                     </span>
                   )}
                   {isNext && (
                     <span style={{
-                      background: '#38bdf8',
-                      border: '1px solid #bae6fd',
-                      color: '#030712',
+                      background: '#1B1630',
+                      border: '1px solid #1B1630',
+                      color: '#FFFFFF',
                       fontSize: '8.5px',
                       fontWeight: 900,
                       fontFamily: "'JetBrains Mono', monospace",
                       padding: '1px 5px',
-                      borderRadius: '4px',
-                      boxShadow: '0 0 10px rgba(56, 189, 248, 0.6)'
+                      borderRadius: '4px'
                     }}>
                       NEXT
                     </span>
                   )}
                   {isTail && (
                     <span style={{
-                      background: 'rgba(3, 7, 18, 0.95)',
-                      border: '1px solid #64748b',
-                      color: '#cbd5e1',
+                      background: '#F6F4F1',
+                      border: '1px solid #C9C3D6',
+                      color: '#5C566E',
                       fontSize: '8.5px',
                       fontWeight: 900,
                       fontFamily: "'JetBrains Mono', monospace",
@@ -241,14 +251,14 @@ function LinkedListVisualizer({ step, algorithmId, accent }) {
                     fontFamily: "'JetBrains Mono', monospace",
                     fontSize: '14.5px',
                     fontWeight: 900,
-                    color: '#f8fafc'
+                    color: nodeTextColor
                   }}>
                     {val}
                   </span>
                   <span style={{
                     fontFamily: "'JetBrains Mono', monospace",
                     fontSize: '7.5px',
-                    color: '#94a3b8'
+                    color: subTextColor
                   }}>
                     ptr
                   </span>
@@ -261,7 +271,7 @@ function LinkedListVisualizer({ step, algorithmId, accent }) {
                   marginTop: '5px',
                   fontFamily: "'JetBrains Mono', monospace",
                   fontSize: '9px',
-                  color: isCurr ? '#f59e0b' : isPrev ? '#c084fc' : '#64748b'
+                  color: isCurr ? '#B45309' : isPrev ? '#5B3FD6' : '#8A829F'
                 }}>
                   Node[{idx}]
                 </span>
@@ -282,7 +292,7 @@ function LinkedListVisualizer({ step, algorithmId, accent }) {
                       <span style={{
                         fontSize: '7px',
                         fontFamily: "'JetBrains Mono', monospace",
-                        color: '#f43f5e',
+                        color: '#9A3324',
                         fontWeight: 900,
                         letterSpacing: '0.4px',
                         marginBottom: '1px'
@@ -290,8 +300,8 @@ function LinkedListVisualizer({ step, algorithmId, accent }) {
                         ◄ REVERSED
                       </span>
                       <svg width="44" height="24" viewBox="0 0 44 24" fill="none">
-                        <line x1="42" y1="12" x2="8" y2="12" stroke="#f43f5e" strokeWidth="2.8" />
-                        <polygon points="8,7 1,12 8,17" fill="#f43f5e" />
+                        <line x1="42" y1="12" x2="8" y2="12" stroke="#9A3324" strokeWidth="2.8" />
+                        <polygon points="8,7 1,12 8,17" fill="#9A3324" />
                       </svg>
                     </>
                   ) : (
@@ -301,7 +311,7 @@ function LinkedListVisualizer({ step, algorithmId, accent }) {
                         <span style={{
                           fontSize: '7px',
                           fontFamily: "'JetBrains Mono', monospace",
-                          color: '#64748b',
+                          color: '#8A829F',
                           fontWeight: 700,
                           marginBottom: '1px'
                         }}>
@@ -309,12 +319,12 @@ function LinkedListVisualizer({ step, algorithmId, accent }) {
                         </span>
                       )}
                       <svg width="44" height="24" viewBox="0 0 44 24" fill="none">
-                        <line x1="2" y1="12" x2="36" y2="12" stroke={accent} strokeWidth="2.5" />
-                        <polygon points="36,7 43,12 36,17" fill={accent} />
+                        <line x1="2" y1="12" x2="36" y2="12" stroke="#1B1630" strokeWidth="2.2" />
+                        <polygon points="36,7 43,12 36,17" fill="#1B1630" />
                         {isDoubly && (
                           <>
-                            <line x1="42" y1="18" x2="10" y2="18" stroke="#ec4899" strokeWidth="1.8" />
-                            <polygon points="10,14 3,18 10,22" fill="#ec4899" />
+                            <line x1="42" y1="18" x2="10" y2="18" stroke="#5B3FD6" strokeWidth="1.8" />
+                            <polygon points="10,14 3,18 10,22" fill="#5B3FD6" />
                           </>
                         )}
                       </svg>
@@ -421,7 +431,7 @@ function TreeVisualizer({ step, accent, variant = 'tree' }) {
               y1={`${p1.y}%`}
               x2={`${p2.x}%`}
               y2={`${p2.y}%`}
-              stroke={isTraversed ? accent : 'rgba(255, 255, 255, 0.18)'}
+              stroke={isTraversed ? '#5B3FD6' : '#C9C3D6'}
               strokeWidth={isTraversed ? '2.5' : '1.5'}
               strokeDasharray={isTraversed ? 'none' : '3 3'}
               style={{ transition: 'all 0.3s ease' }}
@@ -458,14 +468,14 @@ function TreeVisualizer({ step, accent, variant = 'tree' }) {
                 position: 'absolute',
                 bottom: '100%',
                 marginBottom: '4px',
-                background: 'rgba(3, 7, 18, 0.95)',
-                border: `1px solid ${accent}`,
-                color: accent,
+                background: '#FFFFFF',
+                border: '1px solid #5B3FD6',
+                color: '#5B3FD6',
                 fontSize: '8.5px',
                 fontWeight: 900,
                 fontFamily: "'JetBrains Mono', monospace",
                 padding: '1px 5px',
-                borderRadius: '3px',
+                borderRadius: '999px',
                 whiteSpace: 'nowrap'
               }}>
                 VISITING
@@ -478,16 +488,16 @@ function TreeVisualizer({ step, accent, variant = 'tree' }) {
               height: isRoot ? '44px' : '38px',
               borderRadius: '50%',
               background: isActive
-                ? `linear-gradient(135deg, ${accent}dd, #0284c7)`
+                ? '#5B3FD6'
                 : isRoot
-                ? (isHeap ? 'rgba(120, 53, 15, 0.95)' : 'rgba(6, 78, 59, 0.9)')
-                : 'rgba(15, 23, 42, 0.95)',
-              border: `2px solid ${isActive ? '#ffffff' : isRoot ? (isHeap ? '#f59e0b' : '#10b981') : 'rgba(255, 255, 255, 0.25)'}`,
-              boxShadow: isActive ? `0 0 20px ${accent}` : isRoot ? (isHeap ? '0 0 14px #f59e0b' : '0 0 12px #10b981') : '0 4px 10px rgba(0,0,0,0.5)',
+                ? (isHeap ? '#B45309' : '#22A06B')
+                : '#FFFFFF',
+              border: `2px solid ${isActive ? '#462BB8' : isRoot ? (isHeap ? '#92400E' : '#187E53') : '#C9C3D6'}`,
+              boxShadow: isActive ? '0 4px 16px rgba(91, 63, 214, 0.3)' : '0 2px 8px rgba(27, 22, 48, 0.08)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#ffffff',
+              color: (isActive || isRoot) ? '#FFFFFF' : '#1B1630',
               fontFamily: "'JetBrains Mono', monospace",
               fontSize: isRoot ? '14px' : '12px',
               fontWeight: 900
@@ -500,7 +510,7 @@ function TreeVisualizer({ step, accent, variant = 'tree' }) {
               marginTop: '2px',
               fontSize: '8px',
               fontFamily: "'JetBrains Mono', monospace",
-              color: isRoot ? (isHeap ? '#f59e0b' : '#10b981') : '#64748b',
+              color: isRoot ? (isHeap ? '#B45309' : '#22A06B') : '#8A829F',
               fontWeight: 700
             }}>
               {nodePos.label}
@@ -509,24 +519,22 @@ function TreeVisualizer({ step, accent, variant = 'tree' }) {
         );
       })}
 
-      {/* Informative Footer */}
-      <div style={{
-        position: 'absolute',
-        bottom: '4px',
-        left: 0,
-        right: 0,
-        textAlign: 'center',
-        fontFamily: "'JetBrains Mono', monospace",
-        fontSize: '9px',
-        color: '#94a3b8',
-        pointerEvents: 'none'
-      }}>
-        {isHeap
-          ? 'HEAP INVARIANT // PARENT ≥ CHILDREN EVERYWHERE'
-          : isRecursion
-          ? 'RECURSIVE DECISION TREE // DEPTH & BACKTRACK UNWINDING'
-          : 'HIERARCHICAL TREE // ROOT APEX, INTERNAL & TERMINAL LEAF NODES'}
-      </div>
+      {/* Informative Footer (Heap property only) */}
+      {isHeap && (
+        <div style={{
+          position: 'absolute',
+          bottom: '4px',
+          left: 0,
+          right: 0,
+          textAlign: 'center',
+          fontFamily: "'JetBrains Mono', monospace",
+          fontSize: '9px',
+          color: '#5C566E',
+          pointerEvents: 'none'
+        }}>
+          Heap property: parent ≥ children (Max-Heap) or parent ≤ children (Min-Heap)
+        </div>
+      )}
     </div>
   );
 }
@@ -597,10 +605,9 @@ function GraphVisualizer({ step, accent }) {
                 y1={`${v1.y}%`}
                 x2={`${v2.x}%`}
                 y2={`${v2.y}%`}
-                stroke={isEdgeTraversing ? '#f59e0b' : isBothVisited ? '#10b98188' : 'rgba(255, 255, 255, 0.15)'}
-                strokeWidth={isEdgeTraversing ? '3.5' : isBothVisited ? '2' : '1.5'}
+                stroke={isEdgeTraversing ? '#B45309' : isBothVisited ? '#22A06B' : '#C9C3D6'}
+                strokeWidth={isEdgeTraversing ? '3.5' : isBothVisited ? '2.2' : '1.6'}
                 style={{
-                  filter: isEdgeTraversing ? 'drop-shadow(0 0 8px #f59e0b)' : 'none',
                   transition: 'all 0.2s ease'
                 }}
               />
@@ -608,7 +615,7 @@ function GraphVisualizer({ step, accent }) {
               <text
                 x={`${midX}%`}
                 y={`${midY}%`}
-                fill={isEdgeTraversing ? '#f59e0b' : '#94a3b8'}
+                fill={isEdgeTraversing ? '#B45309' : '#5C566E'}
                 fontSize="10"
                 fontFamily="'JetBrains Mono', monospace"
                 fontWeight="800"
@@ -632,16 +639,16 @@ function GraphVisualizer({ step, accent }) {
         gap: '4px',
         zIndex: 30,
         pointerEvents: 'none',
-        background: 'rgba(3, 7, 18, 0.85)',
-        border: '1px solid rgba(255, 255, 255, 0.1)',
-        borderRadius: '8px',
+        background: 'rgba(255, 255, 255, 0.94)',
+        border: '1px solid #E2DDE8',
+        borderRadius: '12px',
         padding: '6px 12px',
         backdropFilter: 'blur(8px)'
       }}>
         {queue.length > 0 && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '10.5px', fontFamily: "'JetBrains Mono', monospace" }}>
-            <span style={{ color: '#38bdf8', fontWeight: 800 }}>QUEUE (FIFO):</span>
-            <span style={{ color: '#f8fafc', fontWeight: 700 }}>
+            <span style={{ color: '#5B3FD6', fontWeight: 800 }}>QUEUE (FIFO):</span>
+            <span style={{ color: '#1B1630', fontWeight: 700 }}>
               [{queue.map(id => typeof id === 'number' ? vertices[id]?.name : id).join(', ')}]
             </span>
           </div>
@@ -649,8 +656,8 @@ function GraphVisualizer({ step, accent }) {
 
         {stack.length > 0 && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '10.5px', fontFamily: "'JetBrains Mono', monospace" }}>
-            <span style={{ color: '#f43f5e', fontWeight: 800 }}>CALL STACK:</span>
-            <span style={{ color: '#f8fafc', fontWeight: 700 }}>
+            <span style={{ color: '#9A3324', fontWeight: 800 }}>CALL STACK:</span>
+            <span style={{ color: '#1B1630', fontWeight: 700 }}>
               [{stack.map(id => typeof id === 'number' ? vertices[id]?.name : id).join(' ➔ ')}]
             </span>
           </div>
@@ -658,8 +665,8 @@ function GraphVisualizer({ step, accent }) {
 
         {order.length > 0 && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '10.5px', fontFamily: "'JetBrains Mono', monospace" }}>
-            <span style={{ color: '#10b981', fontWeight: 800 }}>TRAVERSAL:</span>
-            <span style={{ color: '#f8fafc', fontWeight: 700 }}>
+            <span style={{ color: '#22A06B', fontWeight: 800 }}>TRAVERSAL:</span>
+            <span style={{ color: '#1B1630', fontWeight: 700 }}>
               [{order.map(id => typeof id === 'number' ? vertices[id]?.name : id).join(' ➔ ')}]
             </span>
           </div>
@@ -695,15 +702,14 @@ function GraphVisualizer({ step, accent }) {
                 position: 'absolute',
                 bottom: '100%',
                 marginBottom: '4px',
-                background: '#f59e0b',
-                color: '#030712',
+                background: '#B45309',
+                color: '#FFFFFF',
                 fontSize: '9px',
                 fontWeight: 900,
                 fontFamily: "'JetBrains Mono', monospace",
                 padding: '1px 6px',
-                borderRadius: '4px',
-                whiteSpace: 'nowrap',
-                boxShadow: '0 0 10px rgba(245, 158, 11, 0.6)'
+                borderRadius: '999px',
+                whiteSpace: 'nowrap'
               }}>
                 ACTIVE VERTEX
               </span>
@@ -713,13 +719,13 @@ function GraphVisualizer({ step, accent }) {
                 position: 'absolute',
                 bottom: '100%',
                 marginBottom: '4px',
-                background: '#38bdf8',
-                color: '#030712',
+                background: '#5B3FD6',
+                color: '#FFFFFF',
                 fontSize: '9px',
                 fontWeight: 900,
                 fontFamily: "'JetBrains Mono', monospace",
                 padding: '1px 6px',
-                borderRadius: '4px',
+                borderRadius: '999px',
                 whiteSpace: 'nowrap'
               }}>
                 NEIGHBOR
@@ -732,24 +738,24 @@ function GraphVisualizer({ step, accent }) {
               height: '46px',
               borderRadius: '50%',
               background: isCurrent
-                ? 'linear-gradient(135deg, #f59e0b, #d97706)'
+                ? '#B45309'
                 : isNeighbor
-                ? 'linear-gradient(135deg, #0284c7, #0369a1)'
+                ? '#5B3FD6'
                 : isVisited
-                ? 'rgba(6, 78, 59, 0.95)'
-                : 'rgba(15, 23, 42, 0.95)',
-              border: `2px solid ${isCurrent ? '#fef3c7' : isNeighbor ? '#7dd3fc' : isVisited ? '#10b981' : 'rgba(255, 255, 255, 0.2)'}`,
-              boxShadow: isCurrent ? '0 0 24px #f59e0b' : isVisited ? '0 0 12px #10b981' : 'none',
+                ? '#22A06B'
+                : '#FFFFFF',
+              border: `2px solid ${isCurrent ? '#92400E' : isNeighbor ? '#462BB8' : isVisited ? '#187E53' : '#C9C3D6'}`,
+              boxShadow: isCurrent ? '0 4px 16px rgba(180, 83, 9, 0.32)' : isVisited ? '0 4px 12px rgba(34, 160, 107, 0.24)' : '0 2px 8px rgba(27, 22, 48, 0.08)',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#ffffff',
+              color: (isCurrent || isNeighbor || isVisited) ? '#FFFFFF' : '#1B1630',
               fontFamily: "'JetBrains Mono', monospace",
               cursor: 'pointer'
             }}>
               <span style={{ fontSize: '15px', fontWeight: 900 }}>{v.name}</span>
-              <span style={{ fontSize: '9px', color: isVisited ? '#a7f3d0' : '#94a3b8', fontWeight: 700 }}>
+              <span style={{ fontSize: '9px', color: (isCurrent || isNeighbor || isVisited) ? '#F6F4F1' : '#5C566E', fontWeight: 700 }}>
                 {distVal !== null ? `d:${distVal === Infinity ? '∞' : distVal}` : inDegVal !== null ? `in:${inDegVal}` : isVisited ? '✓' : `[${items[v.id] || 0}]`}
               </span>
             </div>
@@ -784,11 +790,11 @@ function StackQueueVisualizer({ step, algorithmId, accent }) {
           position: 'relative',
           width: '180px',
           height: '210px',
-          borderLeft: '3px solid #f43f5e',
-          borderRight: '3px solid #f43f5e',
-          borderBottom: '4px solid #f43f5e',
-          borderRadius: '0 0 12px 12px',
-          background: 'rgba(244, 63, 94, 0.04)',
+          borderLeft: '3px solid #1B1630',
+          borderRight: '3px solid #1B1630',
+          borderBottom: '4px solid #1B1630',
+          borderRadius: '0 0 14px 14px',
+          background: '#F6F4F1',
           display: 'flex',
           flexDirection: 'column-reverse',
           alignItems: 'center',
@@ -804,21 +810,21 @@ function StackQueueVisualizer({ step, algorithmId, accent }) {
                   width: '100%',
                   height: '32px',
                   borderRadius: '8px',
-                  background: isTop ? 'linear-gradient(135deg, #f43f5e, #be123c)' : 'rgba(15, 23, 42, 0.95)',
-                  border: `1.5px solid ${isTop ? '#fda4af' : 'rgba(255, 255, 255, 0.15)'}`,
-                  boxShadow: isTop ? '0 0 16px rgba(244, 63, 94, 0.6)' : 'none',
+                  background: isTop ? '#9A3324' : '#FFFFFF',
+                  border: `1.5px solid ${isTop ? '#7C261A' : '#E2DDE8'}`,
+                  boxShadow: isTop ? '0 4px 12px rgba(154, 51, 36, 0.24)' : '0 1px 4px rgba(27, 22, 48, 0.05)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   padding: '0 12px',
                   fontFamily: "'JetBrains Mono', monospace",
-                  color: '#ffffff',
+                  color: isTop ? '#FFFFFF' : '#1B1630',
                   fontSize: '12px',
                   fontWeight: 800
                 }}
               >
                 <span>Item [{val}]</span>
-                <span style={{ fontSize: '9px', color: isTop ? '#ffe4e6' : '#64748b' }}>
+                <span style={{ fontSize: '9px', color: isTop ? '#FBE9E6' : '#8A829F' }}>
                   {isTop ? '◄ TOP (PEEK)' : `Slot ${idx}`}
                 </span>
               </div>
@@ -829,10 +835,10 @@ function StackQueueVisualizer({ step, algorithmId, accent }) {
           marginTop: '8px',
           fontFamily: "'JetBrains Mono', monospace",
           fontSize: '10px',
-          color: '#f43f5e',
-          fontWeight: 800
+          color: '#9A3324',
+          fontWeight: 700
         }}>
-          LIFO VERTICAL CONTAINER: PUSH / POP AT TOP
+          Stack (LIFO): Push and Pop from top
         </span>
       </div>
     );
@@ -855,14 +861,14 @@ function StackQueueVisualizer({ step, algorithmId, accent }) {
         alignItems: 'center',
         gap: '8px',
         padding: '16px 20px',
-        background: 'rgba(245, 158, 11, 0.04)',
-        borderTop: '2px dashed #f59e0b',
-        borderBottom: '2px dashed #f59e0b',
-        borderRadius: '8px',
+        background: '#F6F4F1',
+        borderTop: '2px dashed #C9C3D6',
+        borderBottom: '2px dashed #C9C3D6',
+        borderRadius: '14px',
         width: '90%',
         justifyContent: 'center'
       }}>
-        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '9px', color: '#f43f5e', fontWeight: 800 }}>
+        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '9px', color: '#9A3324', fontWeight: 800 }}>
           FRONT ➔
         </span>
 
@@ -876,13 +882,13 @@ function StackQueueVisualizer({ step, algorithmId, accent }) {
                 width: '46px',
                 height: '46px',
                 borderRadius: '50%',
-                background: isFront ? '#f43f5e' : isRear ? '#10b981' : 'rgba(15, 23, 42, 0.95)',
-                border: '2px solid rgba(255, 255, 255, 0.2)',
-                boxShadow: isFront || isRear ? '0 0 14px rgba(245, 158, 11, 0.5)' : 'none',
+                background: isFront ? '#9A3324' : isRear ? '#22A06B' : '#FFFFFF',
+                border: `2px solid ${isFront ? '#7C261A' : isRear ? '#187E53' : '#C9C3D6'}`,
+                boxShadow: isFront || isRear ? '0 4px 12px rgba(27, 22, 48, 0.14)' : '0 1px 4px rgba(27, 22, 48, 0.05)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#ffffff',
+                color: (isFront || isRear) ? '#FFFFFF' : '#1B1630',
                 fontFamily: "'JetBrains Mono', monospace",
                 fontSize: '13px',
                 fontWeight: 900
@@ -893,7 +899,7 @@ function StackQueueVisualizer({ step, algorithmId, accent }) {
           );
         })}
 
-        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '9px', color: '#10b981', fontWeight: 800 }}>
+        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '9px', color: '#22A06B', fontWeight: 800 }}>
           ➔ REAR
         </span>
       </div>
@@ -901,10 +907,10 @@ function StackQueueVisualizer({ step, algorithmId, accent }) {
         marginTop: '10px',
         fontFamily: "'JetBrains Mono', monospace",
         fontSize: '10px',
-        color: '#f59e0b',
-        fontWeight: 800
+        color: '#5C566E',
+        fontWeight: 700
       }}>
-        FIFO QUEUE: ENQUEUE REAR ➔ DEQUEUE FRONT
+        Queue (FIFO): Enqueue at rear, Dequeue at front
       </span>
     </div>
   );
@@ -950,81 +956,80 @@ function SearchingVisualizer({ step, accent }) {
         gap: '12px',
         flexWrap: 'wrap',
         justifyContent: 'center',
-        background: 'rgba(3, 7, 18, 0.85)',
-        border: '1px solid rgba(255, 255, 255, 0.12)',
+        background: '#F6F4F1',
+        border: '1px solid #E2DDE8',
         padding: '6px 16px',
-        borderRadius: '10px',
-        backdropFilter: 'blur(8px)',
+        borderRadius: '999px',
         zIndex: 20
       }}>
         {/* Target Badge */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10.5px', color: '#94a3b8', fontWeight: 800 }}>
+          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10.5px', color: '#5C566E', fontWeight: 700 }}>
             TARGET:
           </span>
           <span style={{
-            background: 'rgba(0, 242, 254, 0.15)',
-            border: `1px solid ${accent}`,
-            color: accent,
+            background: '#EFEAF8',
+            border: '1px solid #C9C3D6',
+            color: '#5B3FD6',
             fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '15px',
+            fontSize: '14px',
             fontWeight: 900,
-            padding: '2px 8px',
-            borderRadius: '6px'
+            padding: '2px 9px',
+            borderRadius: '999px'
           }}>
             {target}
           </span>
         </div>
 
-        {/* Current Probing Element Badge */}
+        {/* Current Checking Element Badge */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10.5px', color: '#94a3b8', fontWeight: 800 }}>
-            PROBING SLOT:
+          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10.5px', color: '#5C566E', fontWeight: 700 }}>
+            CHECKING:
           </span>
           <span style={{
-            background: probedIndex >= 0 ? 'rgba(245, 158, 11, 0.18)' : 'rgba(255, 255, 255, 0.05)',
-            border: probedIndex >= 0 ? '1px solid #f59e0b' : '1px solid rgba(255, 255, 255, 0.1)',
-            color: probedIndex >= 0 ? '#f59e0b' : '#64748b',
+            background: probedIndex >= 0 ? '#FFF1C4' : '#FFFFFF',
+            border: probedIndex >= 0 ? '1px solid #B45309' : '1px solid #E2DDE8',
+            color: probedIndex >= 0 ? '#92400E' : '#8A829F',
             fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '13.5px',
+            fontSize: '13px',
             fontWeight: 800,
-            padding: '2px 8px',
-            borderRadius: '6px'
+            padding: '2px 9px',
+            borderRadius: '999px'
           }}>
             {probedIndex >= 0 ? `arr[${probedIndex}] = ${currentVal}` : 'Idle'}
           </span>
         </div>
 
-        {/* Real-time Predicate Comparison Status */}
+        {/* Comparison Status */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10.5px', color: '#94a3b8', fontWeight: 800 }}>
-            EVALUATION:
+          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10.5px', color: '#5C566E', fontWeight: 700 }}>
+            STATUS:
           </span>
           <span style={{
             background: foundAt !== null
-              ? 'rgba(16, 185, 129, 0.2)'
+              ? '#E9F7F0'
               : pointers.notFound
-              ? 'rgba(244, 63, 94, 0.2)'
-              : 'rgba(255, 255, 255, 0.05)',
+              ? '#FBE9E6'
+              : '#FFFFFF',
             border: foundAt !== null
-              ? '1px solid #10b981'
+              ? '1px solid #22A06B'
               : pointers.notFound
-              ? '1px solid #f43f5e'
-              : '1px solid rgba(255, 255, 255, 0.1)',
-            color: foundAt !== null ? '#10b981' : pointers.notFound ? '#f43f5e' : '#e2e8f0',
+              ? '1px solid #9A3324'
+              : '1px solid #E2DDE8',
+            color: foundAt !== null ? '#187E53' : pointers.notFound ? '#9A3324' : '#1B1630',
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: '11px',
             fontWeight: 800,
-            padding: '3px 8px',
-            borderRadius: '6px'
+            padding: '3px 9px',
+            borderRadius: '999px'
           }}>
             {foundAt !== null
-              ? `✦ MATCH! arr[${foundAt}] == ${target}`
+              ? `Found at index ${foundAt} (arr[${foundAt}] == ${target})`
               : pointers.notFound
-              ? '✕ TARGET NOT FOUND (-1)'
+              ? 'Not found (-1)'
               : probedIndex >= 0
               ? `${currentVal} == ${target} ? ${currentVal === target ? 'TRUE' : 'FALSE'}`
-              : 'Scanning memory...'}
+              : 'Ready'}
           </span>
         </div>
       </div>
@@ -1046,21 +1051,26 @@ function SearchingVisualizer({ step, accent }) {
           const isEliminated = !isLinear && (idx < low || idx > high);
           const isPastLinear = isLinear && idx < (pointers.i ?? -1) && !isMatch;
 
-          let cellBg = 'rgba(15, 23, 42, 0.95)';
-          let cellBorder = 'rgba(255, 255, 255, 0.2)';
-          let cellGlow = 'none';
+          let cellBg = '#FFFFFF';
+          let cellBorder = '#C9C3D6';
+          let cellGlow = '0 2px 6px rgba(27, 22, 48, 0.06)';
+          let cellTextColor = '#1B1630';
 
           if (isMatch) {
-            cellBg = '#10b981';
-            cellBorder = '#6ee7b7';
-            cellGlow = '0 0 24px #10b981';
+            cellBg = '#22A06B';
+            cellBorder = '#187E53';
+            cellGlow = '0 4px 14px rgba(34, 160, 107, 0.32)';
+            cellTextColor = '#FFFFFF';
           } else if (isProbed) {
-            cellBg = 'linear-gradient(135deg, #f59e0b, #d97706)';
-            cellBorder = '#fef3c7';
-            cellGlow = '0 0 24px #f59e0b';
+            cellBg = '#B45309';
+            cellBorder = '#92400E';
+            cellGlow = '0 4px 14px rgba(180, 83, 9, 0.32)';
+            cellTextColor = '#FFFFFF';
           } else if (isEliminated) {
-            cellBg = 'rgba(3, 7, 18, 0.6)';
-            cellBorder = 'rgba(255, 255, 255, 0.08)';
+            cellBg = '#F6F4F1';
+            cellBorder = '#E2DDE8';
+            cellGlow = 'none';
+            cellTextColor = '#8A829F';
           }
 
           return (
@@ -1077,40 +1087,38 @@ function SearchingVisualizer({ step, accent }) {
               <div style={{ height: '20px', display: 'flex', alignItems: 'center', marginBottom: '6px' }}>
                 {isMatch ? (
                   <span style={{
-                    color: '#030712',
-                    background: '#10b981',
+                    color: '#FFFFFF',
+                    background: '#22A06B',
                     fontSize: '9.5px',
                     fontWeight: 900,
                     fontFamily: "'JetBrains Mono', monospace",
                     padding: '1px 6px',
-                    borderRadius: '4px',
-                    boxShadow: '0 0 10px #10b981'
+                    borderRadius: '999px'
                   }}>
-                    ✦ MATCH
+                    MATCH
                   </span>
                 ) : isProbed ? (
                   <span style={{
-                    color: '#030712',
-                    background: '#f59e0b',
+                    color: '#FFFFFF',
+                    background: '#B45309',
                     fontSize: '9.5px',
                     fontWeight: 900,
                     fontFamily: "'JetBrains Mono', monospace",
                     padding: '1px 6px',
-                    borderRadius: '4px',
-                    boxShadow: '0 0 10px #f59e0b'
+                    borderRadius: '999px'
                   }}>
-                    {isLinear ? 'PROBING' : 'MID'}
+                    {isLinear ? 'CHECK' : 'MID'}
                   </span>
                 ) : isLow && isHigh ? (
-                  <span style={{ color: '#38bdf8', fontSize: '9px', fontWeight: 900, fontFamily: 'monospace' }}>
+                  <span style={{ color: '#5B3FD6', fontSize: '9px', fontWeight: 900, fontFamily: 'monospace' }}>
                     LOW=HIGH
                   </span>
                 ) : isLow ? (
-                  <span style={{ color: '#38bdf8', fontSize: '9px', fontWeight: 900, fontFamily: 'monospace' }}>
+                  <span style={{ color: '#5B3FD6', fontSize: '9px', fontWeight: 900, fontFamily: 'monospace' }}>
                     LOW
                   </span>
                 ) : isHigh ? (
-                  <span style={{ color: '#ec4899', fontSize: '9px', fontWeight: 900, fontFamily: 'monospace' }}>
+                  <span style={{ color: '#9A3324', fontSize: '9px', fontWeight: 900, fontFamily: 'monospace' }}>
                     HIGH
                   </span>
                 ) : null}
@@ -1124,15 +1132,15 @@ function SearchingVisualizer({ step, accent }) {
                 background: cellBg,
                 border: `2px solid ${cellBorder}`,
                 boxShadow: cellGlow,
-                opacity: isEliminated ? 0.22 : isPastLinear ? 0.6 : 1,
+                opacity: isEliminated ? 0.55 : isPastLinear ? 0.65 : 1,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#ffffff',
+                color: cellTextColor,
                 fontFamily: "'JetBrains Mono', monospace",
                 fontSize: '16px',
                 fontWeight: 900,
-                transform: isProbed || isMatch ? 'scale(1.22)' : 'scale(1)',
+                transform: isProbed || isMatch ? 'scale(1.18)' : 'scale(1)',
                 transition: 'all 0.22s cubic-bezier(0.16, 1, 0.3, 1)'
               }}>
                 {val}
@@ -1143,7 +1151,7 @@ function SearchingVisualizer({ step, accent }) {
                 <span style={{
                   fontFamily: "'JetBrains Mono', monospace",
                   fontSize: '10px',
-                  color: isProbed ? '#f59e0b' : isMatch ? '#10b981' : '#64748b',
+                  color: isProbed ? '#B45309' : isMatch ? '#22A06B' : '#8A829F',
                   fontWeight: isProbed || isMatch ? 800 : 500
                 }}>
                   [{idx}]
@@ -1153,7 +1161,7 @@ function SearchingVisualizer({ step, accent }) {
                   <span style={{
                     fontSize: '8.5px',
                     fontFamily: "'JetBrains Mono', monospace",
-                    color: '#f43f5e',
+                    color: '#9A3324',
                     fontWeight: 700
                   }}>
                     ≠ {target}
@@ -1201,42 +1209,42 @@ function SortingVisualizer({ step, accent }) {
         const isSorted = sortedList.includes(idx);
         const isActive = activeList.includes(idx);
 
-        let pillarBg = 'linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%)';
-        let borderColor = 'rgba(255, 255, 255, 0.12)';
+        let pillarBg = 'linear-gradient(180deg, #EFEAF8 0%, #E4DEEA 100%)';
+        let borderColor = '#C9C3D6';
         let glowColor = 'transparent';
-        let textColor = '#cbd5e1';
-        let capBg = 'rgba(71, 85, 105, 0.8)';
+        let textColor = '#1B1630';
+        let capBg = '#C9C3D6';
 
         if (isSwapping) {
-          pillarBg = 'linear-gradient(180deg, #f43f5e 0%, #be123c 100%)';
-          borderColor = '#fda4af';
-          glowColor = 'rgba(244, 63, 94, 0.65)';
-          textColor = '#ffffff';
-          capBg = '#ffe4e6';
+          pillarBg = 'linear-gradient(180deg, #B84A39 0%, #9A3324 100%)';
+          borderColor = '#7C261A';
+          glowColor = 'rgba(154, 51, 36, 0.25)';
+          textColor = '#FFFFFF';
+          capBg = '#FBE9E6';
         } else if (isComparing) {
-          pillarBg = 'linear-gradient(180deg, #f59e0b 0%, #b45309 100%)';
-          borderColor = '#fcd34d';
-          glowColor = 'rgba(245, 158, 11, 0.6)';
-          textColor = '#ffffff';
-          capBg = '#fef3c7';
+          pillarBg = 'linear-gradient(180deg, #D97706 0%, #B45309 100%)';
+          borderColor = '#92400E';
+          glowColor = 'rgba(180, 83, 9, 0.24)';
+          textColor = '#FFFFFF';
+          capBg = '#FFF1C4';
         } else if (isSorted) {
-          pillarBg = 'linear-gradient(180deg, #10b981 0%, #047857 100%)';
-          borderColor = '#6ee7b7';
-          glowColor = 'rgba(16, 185, 129, 0.45)';
-          textColor = '#ffffff';
-          capBg = '#d1fae5';
+          pillarBg = 'linear-gradient(180deg, #28B479 0%, #22A06B 100%)';
+          borderColor = '#187E53';
+          glowColor = 'rgba(34, 160, 107, 0.24)';
+          textColor = '#FFFFFF';
+          capBg = '#E9F7F0';
         } else if (isActive) {
-          pillarBg = 'linear-gradient(180deg, #38bdf8 0%, #0284c7 100%)';
-          borderColor = '#7dd3fc';
-          glowColor = 'rgba(56, 189, 248, 0.5)';
-          textColor = '#ffffff';
-          capBg = '#e0f2fe';
+          pillarBg = 'linear-gradient(180deg, #6E54E0 0%, #5B3FD6 100%)';
+          borderColor = '#462BB8';
+          glowColor = 'rgba(91, 63, 214, 0.25)';
+          textColor = '#FFFFFF';
+          capBg = '#EFEAF8';
         }
 
         const tags = [];
-        if (pointers.j === idx) tags.push({ label: 'j', color: '#f59e0b' });
-        if (pointers['j+1'] === idx) tags.push({ label: 'j+1', color: '#ec4899' });
-        if (pointers.finalized === idx) tags.push({ label: 'SORTED', color: '#10b981' });
+        if (pointers.j === idx) tags.push({ label: 'j', color: '#B45309' });
+        if (pointers['j+1'] === idx) tags.push({ label: 'j+1', color: '#9A3324' });
+        if (pointers.finalized === idx) tags.push({ label: 'SORTED', color: '#22A06B' });
 
         const leftPos = idx * slotPercent;
         const barWidth = Math.max(16, slotPercent * 0.76);
@@ -1251,7 +1259,7 @@ function SortingVisualizer({ step, accent }) {
               width: `${barWidth}%`,
               bottom: '26px',
               height: `${heightPercent}%`,
-              transform: isSwapping ? 'translateY(-12px) scale(1.04)' : 'translateY(0) scale(1)',
+              transform: isSwapping ? 'translateY(-10px) scale(1.03)' : 'translateY(0) scale(1)',
               zIndex: isSwapping ? 30 : isComparing ? 20 : isSorted ? 15 : 10,
               display: 'flex',
               flexDirection: 'column',
@@ -1260,7 +1268,7 @@ function SortingVisualizer({ step, accent }) {
               borderRadius: '6px 6px 3px 3px',
               border: `1px solid ${borderColor}`,
               background: pillarBg,
-              boxShadow: glowColor !== 'transparent' ? `0 0 16px ${glowColor}, 0 6px 20px rgba(0,0,0,0.6)` : '0 3px 10px rgba(0,0,0,0.4)',
+              boxShadow: glowColor !== 'transparent' ? `0 4px 12px ${glowColor}` : '0 2px 6px rgba(15, 23, 42, 0.08)',
               padding: '3px 2px 2px 2px',
               boxSizing: 'border-box'
             }}
@@ -1283,10 +1291,10 @@ function SortingVisualizer({ step, accent }) {
                   <div
                     key={tIdx}
                     style={{
-                      background: 'rgba(3, 7, 18, 0.94)',
+                      background: '#ffffff',
                       border: `1px solid ${t.color}`,
                       color: t.color,
-                      boxShadow: `0 0 8px ${t.color}66`,
+                      boxShadow: '0 2px 6px rgba(15, 23, 42, 0.1)',
                       borderRadius: '3px',
                       padding: '1px 4px',
                       fontSize: '8.5px',
@@ -1328,7 +1336,7 @@ function SortingVisualizer({ step, accent }) {
               marginTop: '4px',
               fontFamily: "'JetBrains Mono', monospace",
               fontSize: total > 15 ? '8.5px' : '9.5px',
-              color: isComparing || isSwapping ? accent : '#64748b',
+              color: isComparing || isSwapping ? '#5B3FD6' : '#8A829F',
               fontWeight: isComparing || isSwapping ? 800 : 500,
               userSelect: 'none'
             }}>
@@ -1366,16 +1374,16 @@ function HashTableVisualizer({ step, accent }) {
         display: 'flex',
         alignItems: 'center',
         gap: '12px',
-        background: 'rgba(236, 72, 153, 0.08)',
-        border: '1px solid rgba(236, 72, 153, 0.25)',
+        background: '#EFEAF8',
+        border: '1px solid #E2DDE8',
         padding: '4px 14px',
-        borderRadius: '8px'
+        borderRadius: '999px'
       }}>
-        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: '#cbd5e1' }}>
-          HASH FUNCTION: <strong style={{ color: '#ec4899' }}>h(key) = key % 8</strong>
+        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: '#4A4460' }}>
+          HASH FUNCTION: <strong style={{ color: '#5B3FD6' }}>h(key) = key % 8</strong>
         </span>
         {activeBucket !== -1 && (
-          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: '#10b981' }}>
+          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: '#22A06B', fontWeight: 700 }}>
             ➔ BUCKET [{activeBucket}]
           </span>
         )}
@@ -1408,7 +1416,7 @@ function HashTableVisualizer({ step, accent }) {
               <span style={{
                 fontFamily: "'JetBrains Mono', monospace",
                 fontSize: '9.5px',
-                color: isActive ? accent : '#64748b',
+                color: isActive ? '#5B3FD6' : '#8A829F',
                 fontWeight: 800
               }}>
                 [{idx}]
@@ -1418,10 +1426,10 @@ function HashTableVisualizer({ step, accent }) {
               <div style={{
                 width: '48px',
                 height: '70px',
-                borderRadius: '8px',
-                border: `2px solid ${isActive ? accent : hasVal ? '#ec4899' : 'rgba(255, 255, 255, 0.12)'}`,
-                background: isActive ? 'rgba(236, 72, 153, 0.15)' : 'rgba(15, 23, 42, 0.95)',
-                boxShadow: isActive ? `0 0 18px ${accent}` : 'none',
+                borderRadius: '12px',
+                border: `2px solid ${isActive ? '#5B3FD6' : hasVal ? '#1B1630' : '#E2DDE8'}`,
+                background: isActive ? '#EFEAF8' : '#FFFFFF',
+                boxShadow: isActive ? '0 4px 14px rgba(91, 63, 214, 0.2)' : '0 2px 6px rgba(27, 22, 48, 0.04)',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
@@ -1437,11 +1445,11 @@ function HashTableVisualizer({ step, accent }) {
                       width: '32px',
                       height: '32px',
                       borderRadius: '50%',
-                      background: 'linear-gradient(135deg, #ec4899, #be185d)',
+                      background: '#1B1630',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: '#ffffff',
+                      color: '#FFFFFF',
                       fontFamily: "'JetBrains Mono', monospace",
                       fontSize: '11px',
                       fontWeight: 900
@@ -1451,7 +1459,8 @@ function HashTableVisualizer({ step, accent }) {
                     <span style={{
                       fontSize: '7.5px',
                       fontFamily: "'JetBrains Mono', monospace",
-                      color: '#cbd5e1'
+                      color: '#5C566E',
+                      fontWeight: 700
                     }}>
                       SLOT
                     </span>
@@ -1460,7 +1469,7 @@ function HashTableVisualizer({ step, accent }) {
                   <span style={{
                     fontSize: '8px',
                     fontFamily: "'JetBrains Mono', monospace",
-                    color: '#475569'
+                    color: '#8A829F'
                   }}>
                     EMPTY
                   </span>
@@ -1470,22 +1479,14 @@ function HashTableVisualizer({ step, accent }) {
           );
         })}
       </div>
-      <span style={{
-        marginTop: '12px',
-        fontFamily: "'JetBrains Mono', monospace",
-        fontSize: '9.5px',
-        color: '#94a3b8'
-      }}>
-        O(1) CONSTANT TIME DIRECT ADDRESSING // BUCKET RESOLUTION
-      </span>
     </div>
   );
 }
 
 // -------------------------------------------------------------
-// 8. DYNAMIC PROGRAMMING VISUALIZER (Memoization Table)
+// 8. DYNAMIC PROGRAMMING VISUALIZER (DP Table)
 // -------------------------------------------------------------
-function DPTableVisualizer({ step, accent }) {
+function DPTableVisualizer({ step, algorithmId, accent }) {
   const items = step.state || [];
   const pointers = step.pointers || {};
   const activeIdx = pointers.i ?? (step.highlights?.active?.[0] ?? -1);
@@ -1503,21 +1504,23 @@ function DPTableVisualizer({ step, accent }) {
       justifyContent: 'center',
       padding: '16px'
     }}>
-      {/* Subproblem Banner */}
-      <div style={{
-        marginBottom: '16px',
-        display: 'flex',
-        alignItems: 'center',
-        gap: '12px',
-        background: 'rgba(20, 184, 166, 0.08)',
-        border: '1px solid rgba(20, 184, 166, 0.25)',
-        padding: '4px 14px',
-        borderRadius: '8px'
-      }}>
-        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: '#cbd5e1' }}>
-          STATE RECURRENCE: <strong style={{ color: '#14b8a6' }}>dp[i] = dp[i-1] + dp[i-2]</strong>
-        </span>
-      </div>
+      {/* Recurrence Banner (Fibonacci only) */}
+      {algorithmId === 'dp-fibonacci' && (
+        <div style={{
+          marginBottom: '16px',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '12px',
+          background: '#EFEAF8',
+          border: '1px solid #E2DDE8',
+          padding: '4px 14px',
+          borderRadius: '999px'
+        }}>
+          <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: '#4A4460' }}>
+            Recurrence: <strong style={{ color: '#5B3FD6' }}>dp[i] = dp[i-1] + dp[i-2]</strong>
+          </span>
+        </div>
+      )}
 
       {/* 1D DP Memoization Tape */}
       <div style={{
@@ -1547,7 +1550,7 @@ function DPTableVisualizer({ step, accent }) {
               <span style={{
                 fontFamily: "'JetBrains Mono', monospace",
                 fontSize: '9px',
-                color: isActive ? accent : isDep ? '#f59e0b' : '#64748b',
+                color: isActive ? '#5B3FD6' : isDep ? '#B45309' : '#8A829F',
                 fontWeight: 800
               }}>
                 {isActive ? 'CURRENT' : isDep ? 'DEP' : `dp[${idx}]`}
@@ -1557,14 +1560,14 @@ function DPTableVisualizer({ step, accent }) {
               <div style={{
                 width: '46px',
                 height: '46px',
-                borderRadius: '8px',
-                border: `2px solid ${isActive ? accent : isDep ? '#f59e0b' : isCalculated ? '#14b8a6' : 'rgba(255, 255, 255, 0.1)'}`,
-                background: isActive ? 'linear-gradient(135deg, #14b8a6, #0f766e)' : isDep ? 'rgba(245, 158, 11, 0.15)' : 'rgba(15, 23, 42, 0.95)',
-                boxShadow: isActive ? `0 0 18px ${accent}` : 'none',
+                borderRadius: '12px',
+                border: `2px solid ${isActive ? '#5B3FD6' : isDep ? '#B45309' : isCalculated ? '#22A06B' : '#E2DDE8'}`,
+                background: isActive ? '#5B3FD6' : isDep ? '#FFF1C4' : isCalculated ? '#E9F7F0' : '#FFFFFF',
+                boxShadow: isActive ? '0 4px 14px rgba(91, 63, 214, 0.25)' : '0 1px 4px rgba(27, 22, 48, 0.05)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#ffffff',
+                color: isActive ? '#FFFFFF' : isDep ? '#92400E' : '#1B1630',
                 fontFamily: "'JetBrains Mono', monospace",
                 fontSize: '13px',
                 fontWeight: 900,
@@ -1577,15 +1580,6 @@ function DPTableVisualizer({ step, accent }) {
           );
         })}
       </div>
-
-      <span style={{
-        marginTop: '12px',
-        fontFamily: "'JetBrains Mono', monospace",
-        fontSize: '9.5px',
-        color: '#94a3b8'
-      }}>
-        OPTIMAL SUBSTRUCTURE CACHE // AVOIDS EXPONENTIAL RECOMPUTATION
-      </span>
     </div>
   );
 }
@@ -1597,7 +1591,7 @@ export function SectionVisualizer({
   step,
   categoryId = 'sorting',
   algorithmId = 'bubble-sort',
-  accent = '#00f2fe'
+  accent = '#4f46e5'
 }) {
   if (!step || !Array.isArray(step.state)) return null;
 
@@ -1615,16 +1609,16 @@ export function SectionVisualizer({
   const isHashing = cat === 'hashing' || algo.includes('hash');
   const isDP = cat === 'dynamic-programming' || algo.includes('dp') || algo.includes('knapsack') || algo.includes('subsequence') || algo.includes('coin');
 
-  let title = '3D ARRAY PILLARS';
-  if (isLinkedList) title = 'LINKED LIST CONDUIT';
-  else if (isTree) title = 'HIERARCHICAL TREE';
-  else if (isHeap) title = 'HEAP PRIORITY TREE';
-  else if (isRecursion) title = 'RECURSION DECISION TREE';
-  else if (isGraph) title = 'TOPOLOGY GRAPH';
-  else if (isStackOrQueue) title = 'LIFO / FIFO CANISTER';
-  else if (isSearching) title = 'SEARCH INTERVAL TAPE';
-  else if (isHashing) title = 'HASH TABLE BUCKETS';
-  else if (isDP) title = 'DP MEMOIZATION TABLE';
+  let title = 'Array';
+  if (isLinkedList) title = 'Linked List';
+  else if (isTree) title = 'Binary Tree';
+  else if (isHeap) title = 'Heap';
+  else if (isRecursion) title = 'Recursion Tree';
+  else if (isGraph) title = 'Graph';
+  else if (isStackOrQueue) title = 'Stack & Queue';
+  else if (isSearching) title = 'Search Array';
+  else if (isHashing) title = 'Hash Table';
+  else if (isDP) title = 'DP Table';
 
   return (
     <div
@@ -1632,53 +1626,53 @@ export function SectionVisualizer({
       style={{
         position: 'relative',
         width: '100%',
-        minHeight: '230px',
-        flex: '1 1 250px',
+        minHeight: '165px',
+        flex: '1 1 180px',
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-end',
         padding: '12px 16px 20px 16px',
+        background: '#FFFFFF',
+        border: '1px solid #E2DDE8',
+        borderRadius: '20px',
         boxSizing: 'border-box',
         overflow: 'hidden'
       }}
     >
-      {/* HUD Corner Tech Accents */}
-      <div className="hud-corner-tl" style={{ borderColor: accent }} />
-      <div className="hud-corner-tr" style={{ borderColor: accent }} />
-      <div className="hud-corner-bl" style={{ borderColor: accent }} />
-      <div className="hud-corner-br" style={{ borderColor: accent }} />
-
-      {/* Top HUD State Banner */}
+      {/* Top State Banner */}
       <div
         style={{
           position: 'absolute',
-          top: '10px',
+          top: '12px',
           left: '16px',
           right: '16px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          fontFamily: "'JetBrains Mono', monospace",
-          fontSize: '10.5px',
+          fontFamily: "'Bricolage Grotesque', sans-serif",
+          fontSize: '13px',
           zIndex: 20
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <span style={{ color: accent, fontWeight: 800 }}>
-            ✦ SECTION B // {title}
+          <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#5B3FD6' }} />
+          <span style={{ color: '#1B1630', fontWeight: 700 }}>
+            {title}
           </span>
         </div>
 
         {step.pointers?.i !== undefined && (
           <div style={{
-            background: 'rgba(255, 255, 255, 0.05)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            padding: '2px 8px',
-            borderRadius: '6px',
-            color: '#cbd5e1'
+            background: '#F6F4F1',
+            border: '1px solid #E2DDE8',
+            padding: '2px 10px',
+            borderRadius: '999px',
+            color: '#5C566E',
+            fontFamily: "'JetBrains Mono', monospace",
+            fontSize: '10.5px'
           }}>
-            CYCLE: <strong style={{ color: accent }}>#{step.pointers.i + 1}</strong>
+            Pass <strong style={{ color: '#5B3FD6' }}>#{step.pointers.i + 1}</strong>
           </div>
         )}
       </div>
@@ -1701,7 +1695,7 @@ export function SectionVisualizer({
       ) : isHashing ? (
         <HashTableVisualizer step={step} accent={accent} />
       ) : isDP ? (
-        <DPTableVisualizer step={step} accent={accent} />
+        <DPTableVisualizer step={step} algorithmId={algo} accent={accent} />
       ) : (
         <SortingVisualizer step={step} accent={accent} />
       )}

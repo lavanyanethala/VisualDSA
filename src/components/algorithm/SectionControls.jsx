@@ -20,7 +20,7 @@ export function SectionControls({
   onChangeSpeed,
   onGenerateNewInput,
   onSeekStep,
-  accent = '#00f2fe'
+  accent = '#5B3FD6'
 }) {
   const progressPercent = totalSteps > 1 ? (currentStep / (totalSteps - 1)) * 100 : 0;
 
@@ -28,11 +28,14 @@ export function SectionControls({
     <div
       className="glass-panel"
       style={{
-        padding: '6px 14px',
+        padding: '8px 14px',
         margin: '0',
         display: 'flex',
         flexDirection: 'column',
         gap: '6px',
+        background: '#FFFFFF',
+        border: '1px solid #E2DDE8',
+        borderRadius: '18px',
         flexShrink: 0
       }}
     >
@@ -41,15 +44,15 @@ export function SectionControls({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        fontFamily: "'JetBrains Mono', monospace",
-        fontSize: '10.5px'
+        fontFamily: "'DM Sans', sans-serif",
+        fontSize: '12px'
       }}>
-        <span style={{ color: accent, fontWeight: 800 }}>
-          SECTION D // ANIMATION CONTROLS
+        <span style={{ color: '#1B1630', fontWeight: 700, fontFamily: "'Bricolage Grotesque', sans-serif" }}>
+          Controls
         </span>
 
-        <span style={{ color: '#94a3b8' }}>
-          STEP <strong style={{ color: '#f8fafc' }}>{currentStep + 1}</strong> / <strong style={{ color: '#f8fafc' }}>{totalSteps}</strong> ({Math.round(progressPercent)}%)
+        <span style={{ color: '#5C566E', fontFamily: "'JetBrains Mono', monospace", fontSize: '11px' }}>
+          Step <strong style={{ color: '#1B1630' }}>{currentStep + 1}</strong> / <strong style={{ color: '#1B1630' }}>{totalSteps}</strong> ({Math.round(progressPercent)}%)
         </span>
       </div>
 
@@ -67,7 +70,7 @@ export function SectionControls({
           position: 'relative',
           width: '100%',
           height: '5px',
-          background: 'rgba(255, 255, 255, 0.1)',
+          background: '#EFEAF8',
           borderRadius: '999px',
           cursor: 'pointer',
           overflow: 'hidden'
@@ -80,7 +83,7 @@ export function SectionControls({
             top: 0,
             bottom: 0,
             width: `${progressPercent}%`,
-            background: `linear-gradient(90deg, ${accent}, #10b981)`,
+            background: 'linear-gradient(90deg, #5B3FD6, #22A06B)',
             borderRadius: '999px',
             transition: 'width 0.12s linear'
           }}
@@ -96,7 +99,7 @@ export function SectionControls({
         gap: '10px'
       }}>
         {/* Playback Button Group */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
           {/* Reset */}
           <button
             onClick={() => {
@@ -105,13 +108,13 @@ export function SectionControls({
             }}
             title="Reset (Key: R)"
             style={{
-              background: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
-              borderRadius: '7px',
-              padding: '6px 10px',
-              color: '#cbd5e1',
+              background: '#FFFFFF',
+              border: '1px solid #E2DDE8',
+              borderRadius: '999px',
+              padding: '5px 10px',
+              color: '#1B1630',
               fontSize: '11px',
-              fontWeight: 700,
+              fontWeight: 600,
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -130,20 +133,20 @@ export function SectionControls({
             }}
             title="Previous Step (Key: Left Arrow)"
             style={{
-              background: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
-              borderRadius: '7px',
-              padding: '6px 10px',
-              color: '#cbd5e1',
+              background: '#FFFFFF',
+              border: '1px solid #E2DDE8',
+              borderRadius: '999px',
+              padding: '5px 10px',
+              color: '#1B1630',
               fontSize: '11px',
-              fontWeight: 700,
+              fontWeight: 600,
               cursor: 'pointer'
             }}
           >
             ◀ Prev
           </button>
 
-          {/* Play / Pause Primary Action */}
+          {/* Play / Pause Primary Orlenne Pill Action */}
           <button
             onClick={() => {
               SoundEngine.instance.playClick();
@@ -155,20 +158,18 @@ export function SectionControls({
             }}
             title="Play / Pause (Key: Spacebar)"
             style={{
-              background: isPlaying
-                ? 'linear-gradient(135deg, #f59e0b, #d97706)'
-                : `linear-gradient(135deg, ${accent}, #00b4d8)`,
+              background: isPlaying ? '#9A3324' : '#1B1630',
               border: 'none',
-              borderRadius: '7px',
-              padding: '6px 16px',
-              color: '#030712',
-              fontSize: '11px',
-              fontWeight: 900,
+              borderRadius: '999px',
+              padding: '5px 15px',
+              color: '#FFFFFF',
+              fontSize: '11.5px',
+              fontWeight: 600,
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
-              boxShadow: isPlaying ? '0 0 16px rgba(245, 158, 11, 0.5)' : `0 0 16px ${accent}66`
+              boxShadow: '0 4px 12px rgba(27, 22, 48, 0.16)'
             }}
           >
             <span>{isPlaying ? '⏸' : '▶'}</span>
@@ -183,13 +184,13 @@ export function SectionControls({
             }}
             title="Next Step (Key: Right Arrow)"
             style={{
-              background: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
-              borderRadius: '7px',
-              padding: '6px 10px',
-              color: '#cbd5e1',
+              background: '#FFFFFF',
+              border: '1px solid #E2DDE8',
+              borderRadius: '999px',
+              padding: '5px 10px',
+              color: '#1B1630',
               fontSize: '11px',
-              fontWeight: 700,
+              fontWeight: 600,
               cursor: 'pointer'
             }}
           >
@@ -198,22 +199,22 @@ export function SectionControls({
         </div>
 
         {/* Speed Controls & Randomize Group */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
           {/* Adjustable Speed Slider & Presets (0.1x to 2.0x) */}
           <div style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '6px',
-            background: 'rgba(255, 255, 255, 0.04)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            borderRadius: '7px',
+            gap: '5px',
+            background: '#F6F4F1',
+            border: '1px solid #E2DDE8',
+            borderRadius: '999px',
             padding: '2px 8px'
           }}>
             <span style={{
               fontFamily: "'JetBrains Mono', monospace",
               fontSize: '10px',
-              color: '#94a3b8',
-              fontWeight: 800
+              color: '#5C566E',
+              fontWeight: 700
             }}>
               SPEED:
             </span>
@@ -222,8 +223,8 @@ export function SectionControls({
             <span style={{
               fontFamily: "'JetBrains Mono', monospace",
               fontSize: '11px',
-              color: accent,
-              fontWeight: 900,
+              color: '#5B3FD6',
+              fontWeight: 800,
               minWidth: '32px'
             }}>
               {(Math.round((500 / speed) * 10) / 10).toFixed(1)}x
@@ -242,8 +243,8 @@ export function SectionControls({
                 onChangeSpeed(delayMs);
               }}
               style={{
-                width: '74px',
-                accentColor: accent,
+                width: '70px',
+                accentColor: '#5B3FD6',
                 cursor: 'pointer'
               }}
               title="Adjust speed smoothly between 0.1x and 2.0x"
@@ -267,13 +268,13 @@ export function SectionControls({
                     onChangeSpeed(s.ms);
                   }}
                   style={{
-                    background: active ? accent : 'transparent',
+                    background: active ? '#1B1630' : 'transparent',
                     border: 'none',
-                    borderRadius: '4px',
-                    padding: '2px 5px',
-                    color: active ? '#030712' : '#cbd5e1',
+                    borderRadius: '999px',
+                    padding: '2px 6px',
+                    color: active ? '#FFFFFF' : '#4A4460',
                     fontSize: '10px',
-                    fontWeight: 800,
+                    fontWeight: 700,
                     cursor: 'pointer',
                     fontFamily: "'JetBrains Mono', monospace"
                   }}
@@ -291,20 +292,19 @@ export function SectionControls({
               onGenerateNewInput();
             }}
             style={{
-              background: 'rgba(255, 255, 255, 0.06)',
-              border: `1px solid ${accent}55`,
-              borderRadius: '7px',
-              padding: '5px 12px',
-              color: accent,
-              fontSize: '11px',
-              fontWeight: 800,
+              background: '#EFEAF8',
+              border: '1px solid #E2DDE8',
+              borderRadius: '999px',
+              padding: '5px 11px',
+              color: '#1B1630',
+              fontSize: '11.5px',
+              fontWeight: 600,
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               gap: '5px'
             }}
           >
-            <span>✦</span>
             <span>New Array</span>
           </button>
         </div>

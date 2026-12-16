@@ -19,8 +19,7 @@ export function App() {
   const [selectedCategoryId, setSelectedCategoryId] = useState('sorting');
   const [selectedAlgorithmId, setSelectedAlgorithmId] = useState('bubble-sort');
 
-  // Elastic Cursor Physics
-  const cursorDotRef = useRef(null);
+  // VisualDSA Algorithmic Diamond Cursor Reticle Physics
   const cursorRingRef = useRef(null);
   const mousePos = useRef({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
   const ringPos = useRef({ x: window.innerWidth / 2, y: window.innerHeight / 2, vx: 0, vy: 0 });
@@ -33,13 +32,23 @@ export function App() {
     const handleMouseMove = (e) => {
       mousePos.current.x = e.clientX;
       mousePos.current.y = e.clientY;
-      if (cursorDotRef.current) {
-        cursorDotRef.current.style.left = `${e.clientX}px`;
-        cursorDotRef.current.style.top = `${e.clientY}px`;
+      if (cursorRingRef.current) {
+        cursorRingRef.current.classList.add('visible');
+        const isInteractive = Boolean(
+          e.target && e.target.closest && e.target.closest('button, a, [role="button"], select, summary, [style*="cursor: pointer"], [style*="cursor:pointer"]')
+        );
+        cursorRingRef.current.classList.toggle('active', isInteractive);
+      }
+    };
+
+    const handleMouseLeave = () => {
+      if (cursorRingRef.current) {
+        cursorRingRef.current.classList.remove('visible', 'active');
       }
     };
 
     window.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('mouseleave', handleMouseLeave);
 
     const updateCursor = () => {
       const ring = ringPos.current;
@@ -48,22 +57,21 @@ export function App() {
       const dy = target.y - ring.y;
       const speed = Math.sqrt(dx * dx + dy * dy);
 
-      ring.vx += dx * 0.14;
-      ring.vy += dy * 0.14;
+      ring.vx += dx * 0.16;
+      ring.vy += dy * 0.16;
       ring.vx *= 0.72;
       ring.vy *= 0.72;
       ring.x += ring.vx;
       ring.y += ring.vy;
 
       if (cursorRingRef.current) {
-        const angle = Math.atan2(dy, dx);
-        const stretch = Math.min(0.35, speed * 0.005);
-        const scaleX = 1 + stretch;
-        const scaleY = 1 - stretch * 0.4;
+        const tiltDeg = Math.max(-18, Math.min(18, dx * 0.18));
+        const stretch = Math.min(0.18, speed * 0.003);
+        const scale = 1 + stretch;
 
         cursorRingRef.current.style.left = `${ring.x}px`;
         cursorRingRef.current.style.top = `${ring.y}px`;
-        cursorRingRef.current.style.transform = `translate(-50%, -50%) rotate(${angle}rad) scale(${scaleX}, ${scaleY})`;
+        cursorRingRef.current.style.transform = `translate(-50%, -50%) rotate(${45 + tiltDeg}deg) scale(${scale})`;
       }
 
       animId = requestAnimationFrame(updateCursor);
@@ -73,6 +81,7 @@ export function App() {
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseleave', handleMouseLeave);
       cancelAnimationFrame(animId);
     };
   }, []);
@@ -84,21 +93,16 @@ export function App() {
         width: '100vw',
         height: '100vh',
         overflow: 'hidden',
-        background: '#030712',
-        color: '#f8fafc',
-        fontFamily: "'Plus Jakarta Sans', sans-serif"
+        background: viewMode === 'home' ? '#FFFFFF' : '#F6F4F1',
+        color: '#1B1630',
+        fontFamily: "'DM Sans', sans-serif"
       }}
     >
-      {/* Elastic Cursor Elements */}
+      {/* VisualDSA Algorithmic Diamond Cursor Reticle */}
       <div
         ref={cursorRingRef}
         className="dsa-cursor-ring"
-        style={{ borderColor: currentCategory.accentColor }}
-      />
-      <div
-        ref={cursorDotRef}
-        className="dsa-cursor-dot"
-        style={{ backgroundColor: currentCategory.accentColor }}
+        style={{ borderColor: `${currentCategory.accentColor}55` }}
       />
 
       {/* Interactive 3D Background */}
@@ -124,6 +128,11 @@ export function App() {
           onSelectCategory={(catId) => {
             setSelectedCategoryId(catId);
             setViewMode('collection');
+          }}
+          onSelectAlgorithm={(catId, algoId) => {
+            setSelectedCategoryId(catId);
+            setSelectedAlgorithmId(algoId);
+            setViewMode('algorithm');
           }}
         />
       )}

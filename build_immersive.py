@@ -6,7 +6,7 @@ Assembles all modules into standalone index.html and preview.html.
 import os
 import re
 
-BASE_DIR = r"D:\Nandini\Work Space\VisualDSA_Immersive"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SRC_DIR = os.path.join(BASE_DIR, "src")
 CSS_PATH = os.path.join(BASE_DIR, "css", "immersive_style.css")
 OUT_INDEX = os.path.join(BASE_DIR, "index.html")
@@ -53,16 +53,11 @@ def main():
         "components/home/HeroSection.jsx",
         "components/exploration/CategoryShowroom.jsx",
         "components/collection/AlgorithmCollection.jsx",
-        "components/algorithm/AlgorithmIntroStory.jsx",
-        "components/algorithm/SectionIntro.jsx",
         "components/algorithm/SectionVisualizer.jsx",
         "components/algorithm/SectionConsole.jsx",
-        "components/algorithm/SectionInput.jsx",
         "components/algorithm/SectionControls.jsx",
-        "components/algorithm/SectionExplainer.jsx",
         "components/algorithm/SectionComplexityBar.jsx",
         "components/algorithm/SectionCode.jsx",
-        "components/algorithm/SectionComplexity.jsx",
         "components/algorithm/SectionInputModal.jsx",
         "components/algorithm/AlgorithmPage.jsx",
         "App.jsx"
@@ -82,7 +77,7 @@ def main():
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VisualDSA Immersive | Interactive Data Structures & Algorithms</title>
+  <title>VisualDSA | Interactive Data Structures & Algorithms</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -90,7 +85,8 @@ def main():
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231B1630'/%3E%3Cpath d='M9 10L16 22L23 10' stroke='%23B8A9FF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='9' cy='10' r='3' fill='%23FFE1D0'/%3E%3Ccircle cx='23' cy='10' r='3' fill='%2322A06B'/%3E%3Ccircle cx='16' cy='22' r='3.2' fill='%23FFFFFF'/%3E%3C/svg%3E">
 
   <!-- React 18 & Babel Standalone -->
   <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
@@ -141,12 +137,12 @@ def main():
     }})();
   </script>
 </head>
-<body style="background:#030712; color:#f8fafc; overflow:hidden;" class="select-none">
+<body style="background:#FFFFFF; color:#1B1630; overflow:hidden;" class="select-none">
   <div id="root">
     <!-- Initial Loading State -->
-    <div style="height: 100vh; width: 100vw; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #030712; color: #00f2fe; font-family: 'JetBrains Mono', monospace;">
-      <div style="width: 50px; height: 50px; border: 2px solid rgba(0, 242, 254, 0.2); border-top-color: #00f2fe; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
-      <div style="font-weight: 700; letter-spacing: 1.2px; font-size: 13px;">INITIALIZING VISUALDSA IMMERSIVE SHOWROOM...</div>
+    <div style="height: 100vh; width: 100vw; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #FFFFFF; color: #1B1630; font-family: 'DM Sans', sans-serif;">
+      <div style="width: 44px; height: 44px; border: 2px solid #E2DDE8; border-top-color: #5B3FD6; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+      <div style="font-weight: 700; letter-spacing: 0.4px; font-size: 13px;">Loading VisualDSA...</div>
       <style>
         @keyframes spin {{ to {{ transform: rotate(360deg); }} }}
       </style>
@@ -176,30 +172,30 @@ def main():
             <div style={{{{
               width: '100vw',
               height: '100vh',
-              background: '#030712',
-              color: '#f8fafc',
+              background: '#F6F4F1',
+              color: '#1B1630',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
               padding: '24px',
-              fontFamily: "'Plus Jakarta Sans', sans-serif"
+              fontFamily: "'DM Sans', sans-serif"
             }}}}>
               <div style={{{{
-                background: 'rgba(15, 23, 42, 0.95)',
-                border: '1px solid rgba(244, 63, 94, 0.4)',
-                borderRadius: '16px',
+                background: '#FFFFFF',
+                border: '1px solid #E2DDE8',
+                borderRadius: '24px',
                 padding: '36px',
                 maxWidth: '680px',
                 width: '100%',
                 textAlign: 'center',
-                boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)'
+                boxShadow: '0 20px 40px rgba(27, 22, 48, 0.08)'
               }}}}>
                 <div style={{{{ fontSize: '32px', marginBottom: '14px' }}}}>⚠️</div>
-                <h2 style={{{{ fontSize: '20px', fontWeight: 800, color: '#f43f5e', marginBottom: '10px' }}}}>
+                <h2 style={{{{ fontSize: '20px', fontWeight: 700, fontFamily: "'Bricolage Grotesque', sans-serif", color: '#9A3324', marginBottom: '10px' }}}}>
                   VisualDSA Runtime Recovery
                 </h2>
-                <p style={{{{ color: '#cbd5e1', fontSize: '14px', lineHeight: '1.6', marginBottom: '24px' }}}}>
+                <p style={{{{ color: '#5C566E', fontSize: '14px', lineHeight: '1.6', marginBottom: '24px' }}}}>
                   {{this.state.error?.message || 'A runtime condition occurred. You can restore your session immediately.'}}
                 </p>
                 <div style={{{{ display: 'flex', gap: '12px', justifyContent: 'center' }}}}>
@@ -209,12 +205,12 @@ def main():
                       window.location.reload();
                     }}}}
                     style={{{{
-                      background: 'linear-gradient(135deg, #00f2fe, #38bdf8)',
-                      color: '#030712',
+                      background: '#1B1630',
+                      color: '#FFFFFF',
                       border: 'none',
                       padding: '10px 24px',
-                      borderRadius: '8px',
-                      fontWeight: 800,
+                      borderRadius: '999px',
+                      fontWeight: 700,
                       fontSize: '13px',
                       cursor: 'pointer'
                     }}}}

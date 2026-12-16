@@ -1,8 +1,8 @@
 // =========================================================================
-// VisualDSA Immersive - NavigationHeader.jsx
-// Minimalist Glass Header with Breadcrumbs, Pleasant Acoustics & Navigation
+// VisualDSA - NavigationHeader.jsx
+// Clean Navigation Header with Breadcrumbs & Fullscreen Toggle
 // =========================================================================
-import React, { useState } from 'react';
+import React from 'react';
 import { SoundEngine } from '../../engine/SoundEngine.js';
 
 export function NavigationHeader({
@@ -13,14 +13,6 @@ export function NavigationHeader({
   onNavigateExploration,
   onNavigateCollection
 }) {
-  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
-
-  const handleToggleMusic = () => {
-    SoundEngine.instance.playClick();
-    const playing = SoundEngine.instance.toggleMusic();
-    setIsMusicPlaying(playing);
-  };
-
   const handleToggleFullscreen = () => {
     SoundEngine.instance.playClick();
     if (!document.fullscreenElement) {
@@ -43,14 +35,14 @@ export function NavigationHeader({
         alignItems: 'center',
         justifyContent: 'space-between',
         zIndex: 100,
-        background: 'linear-gradient(180deg, rgba(3, 7, 18, 0.95) 0%, rgba(3, 7, 18, 0.7) 70%, transparent 100%)',
+        background: 'rgba(255, 255, 255, 0.92)',
         backdropFilter: 'blur(16px)',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.06)'
+        borderBottom: '1px solid #E2DDE8'
       }}
     >
       {/* Brand & Dynamic Breadcrumbs */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-        {/* Brand Icon */}
+        {/* DSA Node-Graph V Icon + Syne Brand Wordmark */}
         <div
           onClick={() => {
             SoundEngine.instance.playClick();
@@ -67,73 +59,64 @@ export function NavigationHeader({
             style={{
               width: '32px',
               height: '32px',
-              borderRadius: '8px',
-              background: 'radial-gradient(circle at center, rgba(0, 242, 254, 0.25) 0%, rgba(3, 7, 18, 0.9) 100%)',
-              border: '1px solid rgba(0, 242, 254, 0.4)',
+              borderRadius: '10px',
+              background: 'linear-gradient(135deg, #1B1630 0%, #2D2256 100%)',
+              border: '1px solid #3E3173',
+              boxShadow: '0 4px 12px rgba(27, 22, 48, 0.18)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#00f2fe',
-              fontWeight: 900,
-              fontFamily: "'JetBrains Mono', monospace",
-              fontSize: '15px',
-              boxShadow: '0 0 15px rgba(0, 242, 254, 0.35)'
+              flexShrink: 0
             }}
           >
-            V
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              {/* Connected Graph/Tree Edges forming a V */}
+              <path
+                d="M6.5 7.5L12 17L17.5 7.5"
+                stroke="#B8A9FF"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M6.5 7.5H17.5"
+                stroke="rgba(255, 255, 255, 0.25)"
+                strokeWidth="1.2"
+                strokeDasharray="2 2"
+              />
+              {/* Algorithmic Nodes */}
+              <circle cx="6.5" cy="7.5" r="2.7" fill="#FFE1D0" />
+              <circle cx="17.5" cy="7.5" r="2.7" fill="#22A06B" />
+              <circle cx="12" cy="17" r="3" fill="#FFFFFF" stroke="#5B3FD6" strokeWidth="1.3" />
+            </svg>
           </div>
 
           <span
             style={{
-              fontSize: '17px',
-              fontWeight: 900,
-              letterSpacing: '-0.3px',
-              color: '#f8fafc',
-              fontFamily: "'Plus Jakarta Sans', sans-serif"
+              fontSize: '20px',
+              fontWeight: 700,
+              letterSpacing: '-0.6px',
+              lineHeight: 1,
+              color: '#1B1630',
+              fontFamily: "'Space Grotesk', sans-serif"
             }}
           >
-            Visual<span style={{ color: '#00f2fe' }}>DSA</span>
+            Visual<span style={{ color: '#5B3FD6' }}>DSA</span>
           </span>
         </div>
 
-        {/* Quick Explore DSA Button */}
-        <button
-          onClick={() => {
-            SoundEngine.instance.playClick();
-            onNavigateExploration();
-          }}
-          style={{
-            background: viewMode === 'exploration' ? 'rgba(0, 242, 254, 0.15)' : 'rgba(255, 255, 255, 0.04)',
-            border: viewMode === 'exploration' ? '1px solid rgba(0, 242, 254, 0.4)' : '1px solid rgba(255, 255, 255, 0.08)',
-            borderRadius: '6px',
-            color: viewMode === 'exploration' ? '#00f2fe' : '#cbd5e1',
-            padding: '4px 10px',
-            fontSize: '11px',
-            fontFamily: "'Plus Jakarta Sans', sans-serif",
-            fontWeight: 700,
-            cursor: 'pointer',
-            transition: 'all 0.15s ease'
-          }}
-        >
-          ✦ Explore DSA
-        </button>
-
         {/* Dynamic Breadcrumb Path */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          fontFamily: "'JetBrains Mono', monospace",
-          fontSize: '11px',
-          color: '#64748b'
-        }}>
-          <span>/</span>
+        {viewMode !== 'home' && (
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            fontFamily: "'DM Sans', sans-serif",
+            fontSize: '12.5px',
+            color: '#8A829F'
+          }}>
+            <span>/</span>
 
-          {viewMode === 'home' && (
-            <span style={{ color: '#94a3b8' }}>showroom</span>
-          )}
-
-          {viewMode !== 'home' && (
             <button
               onClick={() => {
                 SoundEngine.instance.playClick();
@@ -142,89 +125,65 @@ export function NavigationHeader({
               style={{
                 background: 'transparent',
                 border: 'none',
-                color: viewMode === 'exploration' ? '#00f2fe' : '#94a3b8',
+                color: viewMode === 'exploration' ? '#5B3FD6' : '#5C566E',
                 cursor: 'pointer',
                 fontFamily: 'inherit',
                 fontSize: 'inherit',
-                fontWeight: viewMode === 'exploration' ? 700 : 500,
+                fontWeight: viewMode === 'exploration' ? 600 : 500,
                 padding: '2px 4px'
               }}
             >
-              explore
+              topics
             </button>
-          )}
 
-          {currentCategory && viewMode !== 'home' && viewMode !== 'exploration' && (
-            <>
-              <span>/</span>
-              <button
-                onClick={() => {
-                  SoundEngine.instance.playClick();
-                  onNavigateCollection(currentCategory.id);
-                }}
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  color: viewMode === 'collection' ? currentCategory.accentColor : '#94a3b8',
-                  cursor: 'pointer',
-                  fontFamily: 'inherit',
-                  fontSize: 'inherit',
-                  fontWeight: viewMode === 'collection' ? 700 : 500,
-                  padding: '2px 4px'
-                }}
-              >
-                {currentCategory.title.toLowerCase()}
-              </button>
-            </>
-          )}
+            {currentCategory && viewMode !== 'exploration' && (
+              <>
+                <span>/</span>
+                <button
+                  onClick={() => {
+                    SoundEngine.instance.playClick();
+                    onNavigateCollection(currentCategory.id);
+                  }}
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    color: viewMode === 'collection' ? '#5B3FD6' : '#5C566E',
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                    fontSize: 'inherit',
+                    fontWeight: viewMode === 'collection' ? 600 : 500,
+                    padding: '2px 4px'
+                  }}
+                >
+                  {currentCategory.title.toLowerCase()}
+                </button>
+              </>
+            )}
 
-          {currentAlgorithm && viewMode === 'algorithm' && (
-            <>
-              <span>/</span>
-              <span style={{ color: '#f8fafc', fontWeight: 700 }}>
-                {currentAlgorithm.name.toLowerCase()}
-              </span>
-            </>
-          )}
-        </div>
+            {currentAlgorithm && viewMode === 'algorithm' && (
+              <>
+                <span>/</span>
+                <span style={{ color: '#1B1630', fontWeight: 600 }}>
+                  {currentAlgorithm.name.toLowerCase()}
+                </span>
+              </>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Right Controls */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-        {/* Pleasant Ambient Music Toggle */}
-        <button
-          onClick={handleToggleMusic}
-          title={isMusicPlaying ? 'Pause Ambient Acoustic Music' : 'Play Pleasant Ambient Acoustic Music'}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-            background: isMusicPlaying ? 'rgba(16, 185, 129, 0.15)' : 'rgba(255, 255, 255, 0.04)',
-            border: isMusicPlaying ? '1px solid #10b981' : '1px solid rgba(255, 255, 255, 0.1)',
-            color: isMusicPlaying ? '#10b981' : '#94a3b8',
-            padding: '5px 12px',
-            borderRadius: '8px',
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '11px',
-            fontWeight: 700,
-            cursor: 'pointer',
-            transition: 'all 0.15s ease'
-          }}
-        >
-          <span>{isMusicPlaying ? '🎵 Music Active' : '🎵 Ambient Music'}</span>
-        </button>
-
-        {/* Fullscreen Button */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
         <button
           onClick={handleToggleFullscreen}
-          title="Toggle 100% Fullscreen View"
+          title="Toggle Fullscreen"
           style={{
-            background: 'rgba(255, 255, 255, 0.04)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            color: '#94a3b8',
-            width: '32px',
-            height: '32px',
-            borderRadius: '8px',
+            background: '#FFFFFF',
+            border: '1px solid #E2DDE8',
+            color: '#1B1630',
+            width: '34px',
+            height: '34px',
+            borderRadius: '50%',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
