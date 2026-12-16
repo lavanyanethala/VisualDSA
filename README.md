@@ -57,18 +57,6 @@
 
 ---
 
-## Run Locally
-
-Open `index.html` directly in your browser, or serve the folder with any static HTTP server:
-
-```bash
-npx serve . -l 8080
-```
-
-Then open `http://localhost:8080`.
-
----
-
 ## Credits
 
 © 2026 — Developed by **Nandini & Lavanya**
