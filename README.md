@@ -40,6 +40,7 @@
 - **Font Awesome 6** (UI icons)
 - **AOS (Animate On Scroll)** (smooth section reveal transitions)
 - **Google Fonts** (`DM Sans`, `JetBrains Mono`, `Poiret One`, `Instrument Serif`, `Fira Sans`, `Meddon`)
+- **Backend / Architecture**: **100% Client-Side (No Backend Server Required)** — all 45+ algorithm step engines (`generateStepsForAlgorithm`), `PlaybackEngine`, and Web Audio `SoundEngine` execute directly in the browser for instant zero-latency playback, with Python (`build_immersive.py`, `verify_immersive.py`) used for static bundling and verification.
 
 ---
 
