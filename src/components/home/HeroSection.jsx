@@ -81,7 +81,7 @@ export function HeroSection({ onExploreDSA, onSelectCategory }) {
               <i className="fa-solid fa-code-branch" />
             </span>
           </span>
-          Visual logic
+          Practical logic
           <br />
           that{' '}
           <span
