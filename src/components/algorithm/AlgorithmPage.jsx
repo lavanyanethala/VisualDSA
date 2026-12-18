@@ -17,6 +17,7 @@ import { SectionControls } from './SectionControls.jsx';
 import { SectionComplexityBar } from './SectionComplexityBar.jsx';
 import { SectionCode } from './SectionCode.jsx';
 import { SectionInputModal } from './SectionInputModal.jsx';
+import { LeetCodeModal } from '../common/LeetCodeModal.jsx';
 
 const DEFAULT_ARRAY = [45, 12, 85, 32, 89, 39, 69, 22];
 
@@ -39,6 +40,7 @@ export function AlgorithmPage({
 
   // Optional Study Notes drawer (non-blocking)
   const [showNotes, setShowNotes] = useState(false);
+  const [showLeetCode, setShowLeetCode] = useState(false);
   const [codeLang, setCodeLang] = useState('python');
 
   const engineRef = useRef(null);
@@ -281,6 +283,28 @@ export function AlgorithmPage({
           >
             Input Data{category.id === 'searching' && customTarget !== null ? ` (${customTarget})` : ''}
           </button>
+
+          {/* Subtopic LeetCode Problems Button */}
+          <button
+            onClick={() => {
+              SoundEngine.instance.playClick();
+              setShowLeetCode(true);
+            }}
+            title={`Practice ${algorithm.name} on LeetCode`}
+            style={{
+              background: showLeetCode ? '#1B1630' : '#FFFFFF',
+              border: '1px solid #E2DDE8',
+              color: showLeetCode ? '#FFFFFF' : '#1B1630',
+              padding: '5px 12px',
+              borderRadius: '999px',
+              fontSize: '11.5px',
+              fontWeight: 600,
+              fontFamily: "'DM Sans', sans-serif",
+              cursor: 'pointer'
+            }}
+          >
+            LeetCode
+          </button>
         </div>
 
         {/* Sibling Algorithm Switcher */}
@@ -502,12 +526,15 @@ export function AlgorithmPage({
             javaLineMap={javaSnippet?.lineMap || null}
             activeLine={currentStep?.activeLine || 1}
             accent={category.accentColor}
-            darkMode={category.id === 'sorting'}
+            darkMode={false}
             filename={category.id === 'sorting' ? `${algorithm.id.replace(/-/g, '_')}.py` : 'Python Code'}
             javaFilename={`${algorithm.id.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('')}.java`}
             language={codeLang}
             onChangeLanguage={setCodeLang}
             variables={currentStep?.variables}
+            dataArray={dataArray}
+            customTarget={customTarget}
+            algorithm={algorithm}
           />
         </div>
       </div>
@@ -517,15 +544,27 @@ export function AlgorithmPage({
         isOpen={showInputModal}
         onClose={() => setShowInputModal(false)}
         onApply={(newArr, newTarget) => {
+          engineRef.current?.pause();
           setDataArray(newArr);
           if (newTarget !== null && newTarget !== undefined) {
             setCustomTarget(newTarget);
+          } else {
+            setCustomTarget(null);
           }
         }}
         currentArray={dataArray}
         currentTarget={customTarget}
         categoryId={category.id}
         algorithmId={algorithm.id}
+        accent={category.accentColor}
+      />
+
+      {/* SUBTOPIC LEETCODE PROBLEMS MODAL */}
+      <LeetCodeModal
+        isOpen={showLeetCode}
+        onClose={() => setShowLeetCode(false)}
+        algorithmId={algorithm.id}
+        algorithmName={algorithm.name}
         accent={category.accentColor}
       />
     </div>

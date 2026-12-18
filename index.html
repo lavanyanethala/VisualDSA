@@ -3056,6 +3056,250 @@ static void backtrack(int start, int[] nums, List<List<Integer>> res) {
 };
 
 
+// --- MODULE: data/leetcodeProblems.js ---
+// =========================================================================
+// VisualDSA - leetcodeProblems.js
+// Curated LeetCode Problems Mapped Per Subtopic (algorithmId)
+// =========================================================================
+
+const LEETCODE_BY_SUBTOPIC = {
+  // Sorting
+  'bubble-sort': [
+    { id: 912, title: 'Sort an Array', difficulty: 'Medium', slug: 'sort-an-array' },
+    { id: 75, title: 'Sort Colors', difficulty: 'Medium', slug: 'sort-colors' },
+    { id: 1051, title: 'Height Checker', difficulty: 'Easy', slug: 'height-checker' }
+  ],
+  'selection-sort': [
+    { id: 912, title: 'Sort an Array', difficulty: 'Medium', slug: 'sort-an-array' },
+    { id: 215, title: 'Kth Largest Element in an Array', difficulty: 'Medium', slug: 'kth-largest-element-in-an-array' },
+    { id: 1984, title: 'Minimum Difference Between Highest and Lowest of K Scores', difficulty: 'Easy', slug: 'minimum-difference-between-highest-and-lowest-of-k-scores' }
+  ],
+  'insertion-sort': [
+    { id: 147, title: 'Insertion Sort List', difficulty: 'Medium', slug: 'insertion-sort-list' },
+    { id: 912, title: 'Sort an Array', difficulty: 'Medium', slug: 'sort-an-array' },
+    { id: 88, title: 'Merge Sorted Array', difficulty: 'Easy', slug: 'merge-sorted-array' }
+  ],
+  'merge-sort': [
+    { id: 912, title: 'Sort an Array', difficulty: 'Medium', slug: 'sort-an-array' },
+    { id: 148, title: 'Sort List', difficulty: 'Medium', slug: 'sort-list' },
+    { id: 88, title: 'Merge Sorted Array', difficulty: 'Easy', slug: 'merge-sorted-array' },
+    { id: 315, title: 'Count of Smaller Numbers After Self', difficulty: 'Hard', slug: 'count-of-smaller-numbers-after-self' }
+  ],
+  'quick-sort': [
+    { id: 215, title: 'Kth Largest Element in an Array', difficulty: 'Medium', slug: 'kth-largest-element-in-an-array' },
+    { id: 75, title: 'Sort Colors', difficulty: 'Medium', slug: 'sort-colors' },
+    { id: 973, title: 'K Closest Points to Origin', difficulty: 'Medium', slug: 'k-closest-points-to-origin' }
+  ],
+  'heap-sort': [
+    { id: 912, title: 'Sort an Array', difficulty: 'Medium', slug: 'sort-an-array' },
+    { id: 215, title: 'Kth Largest Element in an Array', difficulty: 'Medium', slug: 'kth-largest-element-in-an-array' },
+    { id: 347, title: 'Top K Frequent Elements', difficulty: 'Medium', slug: 'top-k-frequent-elements' }
+  ],
+  'count-sort': [
+    { id: 75, title: 'Sort Colors', difficulty: 'Medium', slug: 'sort-colors' },
+    { id: 1122, title: 'Relative Sort Array', difficulty: 'Easy', slug: 'relative-sort-array' },
+    { id: 274, title: 'H-Index', difficulty: 'Medium', slug: 'h-index' }
+  ],
+  'radix-sort': [
+    { id: 164, title: 'Maximum Gap', difficulty: 'Medium', slug: 'maximum-gap' },
+    { id: 2343, title: 'Query Kth Smallest Trimmed Number', difficulty: 'Medium', slug: 'query-kth-smallest-trimmed-number' }
+  ],
+  'bucket-sort': [
+    { id: 347, title: 'Top K Frequent Elements', difficulty: 'Medium', slug: 'top-k-frequent-elements' },
+    { id: 451, title: 'Sort Characters By Frequency', difficulty: 'Medium', slug: 'sort-characters-by-frequency' },
+    { id: 164, title: 'Maximum Gap', difficulty: 'Medium', slug: 'maximum-gap' }
+  ],
+
+  // Searching
+  'linear-search': [
+    { id: 1, title: 'Two Sum', difficulty: 'Easy', slug: 'two-sum' },
+    { id: 1295, title: 'Find Numbers with Even Number of Digits', difficulty: 'Easy', slug: 'find-numbers-with-even-number-of-digits' },
+    { id: 485, title: 'Max Consecutive Ones', difficulty: 'Easy', slug: 'max-consecutive-ones' }
+  ],
+  'binary-search': [
+    { id: 704, title: 'Binary Search', difficulty: 'Easy', slug: 'binary-search' },
+    { id: 35, title: 'Search Insert Position', difficulty: 'Easy', slug: 'search-insert-position' },
+    { id: 33, title: 'Search in Rotated Sorted Array', difficulty: 'Medium', slug: 'search-in-rotated-sorted-array' },
+    { id: 34, title: 'Find First and Last Position of Element', difficulty: 'Medium', slug: 'find-first-and-last-position-of-element-in-sorted-array' }
+  ],
+  'jump-search': [
+    { id: 704, title: 'Binary Search', difficulty: 'Easy', slug: 'binary-search' },
+    { id: 74, title: 'Search a 2D Matrix', difficulty: 'Medium', slug: 'search-a-2d-matrix' }
+  ],
+  'ternary-search': [
+    { id: 852, title: 'Peak Index in a Mountain Array', difficulty: 'Medium', slug: 'peak-index-in-a-mountain-array' },
+    { id: 162, title: 'Find Peak Element', difficulty: 'Medium', slug: 'find-peak-element' }
+  ],
+
+  // Linked Lists
+  'singly-linked-list': [
+    { id: 707, title: 'Design Linked List', difficulty: 'Medium', slug: 'design-linked-list' },
+    { id: 21, title: 'Merge Two Sorted Lists', difficulty: 'Easy', slug: 'merge-two-sorted-lists' },
+    { id: 19, title: 'Remove Nth Node From End of List', difficulty: 'Medium', slug: 'remove-nth-node-from-end-of-list' }
+  ],
+  'doubly-linked-list': [
+    { id: 146, title: 'LRU Cache', difficulty: 'Medium', slug: 'lru-cache' },
+    { id: 430, title: 'Flatten a Multilevel Doubly Linked List', difficulty: 'Medium', slug: 'flatten-a-multilevel-doubly-linked-list' },
+    { id: 1472, title: 'Design Browser History', difficulty: 'Medium', slug: 'design-browser-history' }
+  ],
+  'circular-linked-list': [
+    { id: 141, title: 'Linked List Cycle', difficulty: 'Easy', slug: 'linked-list-cycle' },
+    { id: 142, title: 'Linked List Cycle II', difficulty: 'Medium', slug: 'linked-list-cycle-ii' },
+    { id: 708, title: 'Insert into a Sorted Circular Linked List', difficulty: 'Medium', slug: 'insert-into-a-sorted-circular-linked-list' }
+  ],
+  'reverse-linked-list': [
+    { id: 206, title: 'Reverse Linked List', difficulty: 'Easy', slug: 'reverse-linked-list' },
+    { id: 92, title: 'Reverse Linked List II', difficulty: 'Medium', slug: 'reverse-linked-list-ii' },
+    { id: 25, title: 'Reverse Nodes in k-Group', difficulty: 'Hard', slug: 'reverse-nodes-in-k-group' }
+  ],
+
+  // Stack & Queue
+  'stack-operations': [
+    { id: 155, title: 'Min Stack', difficulty: 'Medium', slug: 'min-stack' },
+    { id: 150, title: 'Evaluate Reverse Polish Notation', difficulty: 'Medium', slug: 'evaluate-reverse-polish-notation' },
+    { id: 739, title: 'Daily Temperatures', difficulty: 'Medium', slug: 'daily-temperatures' }
+  ],
+  'valid-parentheses': [
+    { id: 20, title: 'Valid Parentheses', difficulty: 'Easy', slug: 'valid-parentheses' },
+    { id: 22, title: 'Generate Parentheses', difficulty: 'Medium', slug: 'generate-parentheses' },
+    { id: 32, title: 'Longest Valid Parentheses', difficulty: 'Hard', slug: 'longest-valid-parentheses' }
+  ],
+  'queue-operations': [
+    { id: 232, title: 'Implement Queue using Stacks', difficulty: 'Easy', slug: 'implement-queue-using-stacks' },
+    { id: 933, title: 'Number of Recent Calls', difficulty: 'Easy', slug: 'number-of-recent-calls' },
+    { id: 239, title: 'Sliding Window Maximum', difficulty: 'Hard', slug: 'sliding-window-maximum' }
+  ],
+  'circular-queue': [
+    { id: 622, title: 'Design Circular Queue', difficulty: 'Medium', slug: 'design-circular-queue' },
+    { id: 641, title: 'Design Circular Deque', difficulty: 'Medium', slug: 'design-circular-deque' }
+  ],
+
+  // Trees
+  'bst-search': [
+    { id: 700, title: 'Search in a Binary Search Tree', difficulty: 'Easy', slug: 'search-in-a-binary-search-tree' },
+    { id: 98, title: 'Validate Binary Search Tree', difficulty: 'Medium', slug: 'validate-binary-search-tree' },
+    { id: 235, title: 'Lowest Common Ancestor of a BST', difficulty: 'Medium', slug: 'lowest-common-ancestor-of-a-binary-search-tree' }
+  ],
+  'bst-insert': [
+    { id: 701, title: 'Insert into a Binary Search Tree', difficulty: 'Medium', slug: 'insert-into-a-binary-search-tree' },
+    { id: 450, title: 'Delete Node in a BST', difficulty: 'Medium', slug: 'delete-node-in-a-bst' },
+    { id: 108, title: 'Convert Sorted Array to Binary Search Tree', difficulty: 'Easy', slug: 'convert-sorted-array-to-binary-search-tree' }
+  ],
+  'tree-inorder': [
+    { id: 94, title: 'Binary Tree Inorder Traversal', difficulty: 'Easy', slug: 'binary-tree-inorder-traversal' },
+    { id: 230, title: 'Kth Smallest Element in a BST', difficulty: 'Medium', slug: 'kth-smallest-element-in-a-bst' }
+  ],
+  'tree-preorder': [
+    { id: 144, title: 'Binary Tree Preorder Traversal', difficulty: 'Easy', slug: 'binary-tree-preorder-traversal' },
+    { id: 105, title: 'Construct Binary Tree from Preorder and Inorder', difficulty: 'Medium', slug: 'construct-binary-tree-from-preorder-and-inorder-traversal' }
+  ],
+  'tree-postorder': [
+    { id: 145, title: 'Binary Tree Postorder Traversal', difficulty: 'Easy', slug: 'binary-tree-postorder-traversal' },
+    { id: 104, title: 'Maximum Depth of Binary Tree', difficulty: 'Easy', slug: 'maximum-depth-of-binary-tree' },
+    { id: 124, title: 'Binary Tree Maximum Path Sum', difficulty: 'Hard', slug: 'binary-tree-maximum-path-sum' }
+  ],
+  'invert-binary-tree': [
+    { id: 226, title: 'Invert Binary Tree', difficulty: 'Easy', slug: 'invert-binary-tree' },
+    { id: 101, title: 'Symmetric Tree', difficulty: 'Easy', slug: 'symmetric-tree' }
+  ],
+
+  // Heaps
+  'max-heap-ops': [
+    { id: 1046, title: 'Last Stone Weight', difficulty: 'Easy', slug: 'last-stone-weight' },
+    { id: 215, title: 'Kth Largest Element in an Array', difficulty: 'Medium', slug: 'kth-largest-element-in-an-array' },
+    { id: 295, title: 'Find Median from Data Stream', difficulty: 'Hard', slug: 'find-median-from-data-stream' }
+  ],
+  'min-heap-ops': [
+    { id: 703, title: 'Kth Largest Element in a Stream', difficulty: 'Easy', slug: 'kth-largest-element-in-a-stream' },
+    { id: 23, title: 'Merge k Sorted Lists', difficulty: 'Hard', slug: 'merge-k-sorted-lists' },
+    { id: 347, title: 'Top K Frequent Elements', difficulty: 'Medium', slug: 'top-k-frequent-elements' }
+  ],
+  'heap-sort-algo': [
+    { id: 912, title: 'Sort an Array', difficulty: 'Medium', slug: 'sort-an-array' },
+    { id: 973, title: 'K Closest Points to Origin', difficulty: 'Medium', slug: 'k-closest-points-to-origin' }
+  ],
+
+  // Graphs
+  'graph-bfs': [
+    { id: 200, title: 'Number of Islands', difficulty: 'Medium', slug: 'number-of-islands' },
+    { id: 994, title: 'Rotting Oranges', difficulty: 'Medium', slug: 'rotting-oranges' },
+    { id: 127, title: 'Word Ladder', difficulty: 'Hard', slug: 'word-ladder' }
+  ],
+  'graph-dfs': [
+    { id: 133, title: 'Clone Graph', difficulty: 'Medium', slug: 'clone-graph' },
+    { id: 695, title: 'Max Area of Island', difficulty: 'Medium', slug: 'max-area-of-island' },
+    { id: 417, title: 'Pacific Atlantic Water Flow', difficulty: 'Medium', slug: 'pacific-atlantic-water-flow' }
+  ],
+  'dijkstra': [
+    { id: 743, title: 'Network Delay Time', difficulty: 'Medium', slug: 'network-delay-time' },
+    { id: 787, title: 'Cheapest Flights Within K Stops', difficulty: 'Medium', slug: 'cheapest-flights-within-k-stops' },
+    { id: 1631, title: 'Path With Minimum Effort', difficulty: 'Medium', slug: 'path-with-minimum-effort' }
+  ],
+  'topological-sort': [
+    { id: 207, title: 'Course Schedule', difficulty: 'Medium', slug: 'course-schedule' },
+    { id: 210, title: 'Course Schedule II', difficulty: 'Medium', slug: 'course-schedule-ii' },
+    { id: 269, title: 'Alien Dictionary', difficulty: 'Hard', slug: 'alien-dictionary' }
+  ],
+
+  // Hashing
+  'hash-table': [
+    { id: 706, title: 'Design HashMap', difficulty: 'Easy', slug: 'design-hashmap' },
+    { id: 49, title: 'Group Anagrams', difficulty: 'Medium', slug: 'group-anagrams' }
+  ],
+  'open-addressing': [
+    { id: 705, title: 'Design HashSet', difficulty: 'Easy', slug: 'design-hashset' },
+    { id: 128, title: 'Longest Consecutive Sequence', difficulty: 'Medium', slug: 'longest-consecutive-sequence' }
+  ],
+  'two-sum-hash': [
+    { id: 1, title: 'Two Sum', difficulty: 'Easy', slug: 'two-sum' },
+    { id: 560, title: 'Subarray Sum Equals K', difficulty: 'Medium', slug: 'subarray-sum-equals-k' },
+    { id: 3, title: 'Longest Substring Without Repeating Characters', difficulty: 'Medium', slug: 'longest-substring-without-repeating-characters' }
+  ],
+
+  // Recursion & Backtracking
+  'n-queens': [
+    { id: 51, title: 'N-Queens', difficulty: 'Hard', slug: 'n-queens' },
+    { id: 52, title: 'N-Queens II', difficulty: 'Hard', slug: 'n-queens-ii' }
+  ],
+  'sudoku-solver': [
+    { id: 37, title: 'Sudoku Solver', difficulty: 'Hard', slug: 'sudoku-solver' },
+    { id: 36, title: 'Valid Sudoku', difficulty: 'Medium', slug: 'valid-sudoku' }
+  ],
+  'subset-generation': [
+    { id: 78, title: 'Subsets', difficulty: 'Medium', slug: 'subsets' },
+    { id: 90, title: 'Subsets II', difficulty: 'Medium', slug: 'subsets-ii' },
+    { id: 39, title: 'Combination Sum', difficulty: 'Medium', slug: 'combination-sum' }
+  ],
+  'permutations': [
+    { id: 46, title: 'Permutations', difficulty: 'Medium', slug: 'permutations' },
+    { id: 47, title: 'Permutations II', difficulty: 'Medium', slug: 'permutations-ii' },
+    { id: 31, title: 'Next Permutation', difficulty: 'Medium', slug: 'next-permutation' }
+  ],
+
+  // Dynamic Programming
+  'dp-fibonacci': [
+    { id: 509, title: 'Fibonacci Number', difficulty: 'Easy', slug: 'fibonacci-number' },
+    { id: 70, title: 'Climbing Stairs', difficulty: 'Easy', slug: 'climbing-stairs' },
+    { id: 746, title: 'Min Cost Climbing Stairs', difficulty: 'Easy', slug: 'min-cost-climbing-stairs' }
+  ],
+  'dp-knapsack': [
+    { id: 416, title: 'Partition Equal Subset Sum', difficulty: 'Medium', slug: 'partition-equal-subset-sum' },
+    { id: 494, title: 'Target Sum', difficulty: 'Medium', slug: 'target-sum' },
+    { id: 198, title: 'House Robber', difficulty: 'Medium', slug: 'house-robber' }
+  ],
+  'longest-common-subsequence': [
+    { id: 1143, title: 'Longest Common Subsequence', difficulty: 'Medium', slug: 'longest-common-subsequence' },
+    { id: 72, title: 'Edit Distance', difficulty: 'Medium', slug: 'edit-distance' },
+    { id: 583, title: 'Delete Operation for Two Strings', difficulty: 'Medium', slug: 'delete-operation-for-two-strings' }
+  ],
+  'coin-change-dp': [
+    { id: 322, title: 'Coin Change', difficulty: 'Medium', slug: 'coin-change' },
+    { id: 518, title: 'Coin Change II', difficulty: 'Medium', slug: 'coin-change-ii' },
+    { id: 279, title: 'Perfect Squares', difficulty: 'Medium', slug: 'perfect-squares' }
+  ]
+};
+
+
 // --- MODULE: engine/SoundEngine.js ---
 // =========================================================================
 // VisualDSA Immersive - SoundEngine.js
@@ -3942,7 +4186,7 @@ function genBubbleSort(arr) {
         highlights: { comparing: [j, j + 1], sorted: [...sortedIndices] },
         pointers: { i, j, 'j+1': j + 1 },
         variables: { n, i, j, 'arr[j]': a[j], 'arr[j+1]': a[j+1], swapped: String(swapped) },
-        activeLine: 5,
+        activeLine: 6,
         description: `Comparing [${j}] (${a[j]}) and [${j + 1}] (${a[j + 1]})`,
         subDescription: a[j] > a[j + 1] ? `${a[j]} > ${a[j + 1]} — swap required.` : `${a[j]} ≤ ${a[j + 1]} — order preserved.`,
         metrics: { comparisons, swaps, sortedPercent: Math.round((sortedIndices.length / n) * 100) },
@@ -3964,7 +4208,7 @@ function genBubbleSort(arr) {
           highlights: { swapping: [j, j + 1], sorted: [...sortedIndices] },
           pointers: { i, j, 'j+1': j + 1 },
           variables: { n, i, j, 'arr[j]': a[j], 'arr[j+1]': a[j+1], swapped: 'True' },
-          activeLine: 6,
+          activeLine: 7,
           description: `Swapped: [${a[j]}] ⇄ [${a[j + 1]}]`,
           subDescription: `Adjacent exchange completed. Heavier value bubbles rightward.`,
           metrics: { comparisons, swaps, sortedPercent: Math.round((sortedIndices.length / n) * 100) },
@@ -4007,6 +4251,20 @@ function genBubbleSort(arr) {
       break;
     }
   }
+
+  log.push(`> return [${a.join(', ')}]`);
+  steps.push({
+    state: [...a],
+    highlights: { sorted: Array.from({ length: n }, (_, k) => k) },
+    pointers: {},
+    variables: { sorted: 'True' },
+    activeLine: 11,
+    description: 'Bubble Sort Complete',
+    subDescription: `All ${n} elements sorted in ascending order.`,
+    metrics: { comparisons, swaps, sortedPercent: 100 },
+    consoleOutput: [...log],
+    outputLine: `> return [${a.join(', ')}]`
+  });
 
   return steps;
 }
@@ -8580,6 +8838,225 @@ function ConceptIllustration({ topicId = '', category = 'sorting', accent = '#13
 }
 
 
+// --- MODULE: components/common/LeetCodeModal.jsx ---
+// =========================================================================
+// VisualDSA - LeetCodeModal.jsx
+// Clean Modal Showing Curated LeetCode Problems for the Selected Subtopic
+// =========================================================================
+
+function LeetCodeModal({
+  isOpen,
+  onClose,
+  algorithmId = 'bubble-sort',
+  algorithmName = 'Bubble Sort',
+  accent = '#5B3FD6'
+}) {
+  const [filter, setFilter] = useState('All');
+
+  if (!isOpen) return null;
+
+  const problems = LEETCODE_BY_SUBTOPIC[algorithmId] || [];
+  const filtered = filter === 'All'
+    ? problems
+    : problems.filter(p => p.difficulty === filter);
+
+  const diffColors = {
+    Easy: { bg: '#ECFDF5', color: '#059669', border: '#A7F3D0' },
+    Medium: { bg: '#FFFBEB', color: '#D97706', border: '#FDE68A' },
+    Hard: { bg: '#FEF2F2', color: '#DC2626', border: '#FECACA' }
+  };
+
+  return (
+    <div
+      onClick={onClose}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 1200,
+        background: 'rgba(27, 22, 48, 0.42)',
+        backdropFilter: 'blur(6px)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '20px'
+      }}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          width: '100%',
+          maxWidth: '580px',
+          maxHeight: '80vh',
+          background: '#FFFFFF',
+          border: '1px solid #E2DDE8',
+          borderRadius: '20px',
+          boxShadow: '0 24px 60px rgba(27, 22, 48, 0.2)',
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+          fontFamily: "'DM Sans', sans-serif"
+        }}
+      >
+        {/* Header */}
+        <div
+          style={{
+            padding: '16px 20px',
+            background: '#F6F4F1',
+            borderBottom: '1px solid #E2DDE8',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '12px'
+          }}
+        >
+          <div>
+            <div style={{
+              fontSize: '10.5px',
+              fontWeight: 800,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              color: accent,
+              marginBottom: '2px'
+            }}>
+              LeetCode Problems
+            </div>
+            <h3 style={{
+              margin: 0,
+              fontSize: '18px',
+              fontWeight: 700,
+              color: '#1B1630',
+              fontFamily: "'Bricolage Grotesque', sans-serif"
+            }}>
+              {algorithmName}
+            </h3>
+          </div>
+
+          <button
+            onClick={() => {
+              SoundEngine.instance.playClick();
+              onClose();
+            }}
+            style={{
+              width: '30px',
+              height: '30px',
+              borderRadius: '999px',
+              border: '1px solid #E2DDE8',
+              background: '#FFFFFF',
+              color: '#1B1630',
+              fontSize: '13px',
+              fontWeight: 700,
+              cursor: 'pointer'
+            }}
+          >
+            ✕
+          </button>
+        </div>
+
+        {/* Difficulty Filter Pills */}
+        <div style={{
+          padding: '10px 20px',
+          borderBottom: '1px solid #F0ECF5',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          flexWrap: 'wrap'
+        }}>
+          {['All', 'Easy', 'Medium', 'Hard'].map((lvl) => {
+            const active = filter === lvl;
+            return (
+              <button
+                key={lvl}
+                onClick={() => {
+                  SoundEngine.instance.playClick();
+                  setFilter(lvl);
+                }}
+                style={{
+                  border: active ? 'none' : '1px solid #E2DDE8',
+                  borderRadius: '999px',
+                  padding: '4px 12px',
+                  fontSize: '11px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  background: active ? '#1B1630' : '#FFFFFF',
+                  color: active ? '#FFFFFF' : '#5C566E'
+                }}
+              >
+                {lvl}
+              </button>
+            );
+          })}
+          <span style={{ marginLeft: 'auto', fontSize: '11px', color: '#6B6480', fontWeight: 600 }}>
+            {filtered.length} problems
+          </span>
+        </div>
+
+        {/* Problem List */}
+        <div style={{
+          padding: '14px 20px 18px 20px',
+          overflowY: 'auto',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '8px'
+        }}>
+          {filtered.length === 0 ? (
+            <div style={{ padding: '20px', textAlign: 'center', color: '#6B6480', fontSize: '13px' }}>
+              No {filter} problems for this subtopic.
+            </div>
+          ) : filtered.map((prob) => {
+            const badge = diffColors[prob.difficulty] || diffColors.Medium;
+            return (
+              <a
+                key={prob.id}
+                href={`https://leetcode.com/problems/${prob.slug}/`}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '12px',
+                  padding: '11px 14px',
+                  borderRadius: '12px',
+                  border: '1px solid #E2DDE8',
+                  background: '#FFFFFF',
+                  textDecoration: 'none',
+                  color: '#1B1630'
+                }}
+              >
+                <div style={{ fontSize: '13px', fontWeight: 700, color: '#1B1630' }}>
+                  #{prob.id}. {prob.title}
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+                  <span style={{
+                    padding: '3px 9px',
+                    borderRadius: '999px',
+                    fontSize: '10.5px',
+                    fontWeight: 700,
+                    background: badge.bg,
+                    color: badge.color,
+                    border: `1px solid ${badge.border}`
+                  }}>
+                    {prob.difficulty}
+                  </span>
+                  <span style={{
+                    fontSize: '11.5px',
+                    fontWeight: 700,
+                    color: accent
+                  }}>
+                    Solve ↗
+                  </span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
 // --- MODULE: components/home/HeroSection.jsx ---
 // =========================================================================
 // VisualDSA - HeroSection.jsx
@@ -8616,6 +9093,7 @@ function HeroSection({ onExploreDSA, onSelectCategory }) {
     const aliasMap = {
       arrays: 'searching',
       'stacks-queues': 'stack-and-queue',
+      greedy: 'graphs',
       dp: 'dynamic-programming'
     };
     const resolved = aliasMap[catId] || catId;
@@ -8746,6 +9224,80 @@ function HeroSection({ onExploreDSA, onSelectCategory }) {
         </div>
       </section>
 
+      {/* 3. GIANT TERRACOTTA BRAND WORDMARK WITH SMOOTH TYPE/DELETE "DSA" */}
+      <section data-aos="fade-up" style={{ maxWidth: '1200px', margin: '0 auto', padding: '56px 36px 24px 36px', textAlign: 'center', overflow: 'hidden' }}>
+        <div
+          style={{
+            fontFamily: "'Fira Sans', sans-serif",
+            fontWeight: 800,
+            fontSize: 'clamp(64px, 15vw, 190px)',
+            lineHeight: 0.9,
+            letterSpacing: '-0.05em',
+            color: '#FFFFFF',
+            WebkitTextStroke: '2.5px #111111',
+            textShadow: '0 8px 24px rgba(17, 17, 17, 0.22)',
+            userSelect: 'none',
+            display: 'inline-flex',
+            alignItems: 'baseline'
+          }}
+        >
+          <span>Visual</span>
+          <span style={{ color: '#A44842', WebkitTextStroke: '0px', textShadow: 'none' }}>{'DSA'.slice(0, dsaCount)}</span>
+          <span
+            style={{
+              display: 'inline-block',
+              width: '0.025em',
+              height: '0.72em',
+              backgroundColor: '#111111',
+              marginLeft: '0.04em'
+            }}
+          />
+        </div>
+      </section>
+
+      {/* 3B. DSA LEARNING ROADMAP SECTION */}
+      <section data-aos="fade-up" style={{ width: '100%', backgroundColor: 'transparent', padding: '108px 0 36px 0' }}>
+        <div style={{ maxWidth: '1140px', margin: '0 auto', padding: '0 36px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '12px' }}>
+          <h2 style={{ fontWeight: 800, fontSize: 'clamp(40px, 4.8vw, 60px)', lineHeight: 0.95, letterSpacing: '-0.03em', color: '#111111', margin: 0 }}>
+            ROADMAP
+          </h2>
+          <p style={{ fontSize: '14.5px', color: '#52525B', lineHeight: 1.5, margin: 0, maxWidth: '460px' }}>
+            A step-by-step path for learning Python &amp; Java data structures and algorithms.
+          </p>
+        </div>
+
+        <div style={{ position: 'relative', width: '100%', height: '340px', marginTop: '44px' }}>
+          <div style={{ position: 'absolute', top: '52%', left: '2%', right: '2%', height: '1.5px', background: 'linear-gradient(90deg, transparent 0%, #111111 12%, #111111 88%, transparent 100%)' }} />
+          {[
+            { phase: 'PHASE 01', id: 'arrays', title: 'ARRAYS & LISTS', desc: 'Indexing, two pointers & sliding window.', left: '5%', above: true, dim: false },
+            { phase: 'PHASE 02', id: 'linked-lists', title: 'LINKED LISTS', desc: 'Singly, doubly & pointer reversal.', left: '18.5%', above: false, dim: false },
+            { phase: 'PHASE 03', id: 'stacks-queues', title: 'STACKS & QUEUES', desc: 'LIFO stacks, FIFO queues & deques.', left: '32%', above: true, dim: false },
+            { phase: 'PHASE 04', id: 'trees', title: 'TREES & BST', desc: 'Traversals, height & balanced search.', left: '45.5%', above: false, dim: false },
+            { phase: 'PHASE 05', id: 'graphs', title: 'GRAPHS', desc: 'BFS, DFS, Dijkstra & topological sort.', left: '59%', above: true, dim: false },
+            { phase: 'PHASE 06', id: 'greedy', title: 'GREEDY ALGORITHMS', desc: 'Local optimal choices, intervals & MST.', left: '72.5%', above: false, dim: false },
+            { phase: 'PHASE 07', id: 'dp', title: 'DYNAMIC PROG.', desc: 'Memoization & optimal substructure.', left: '86%', above: true, dim: true }
+          ].map((item) => (
+            <React.Fragment key={item.phase}>
+              <div style={{ position: 'absolute', top: '52%', left: item.left, transform: 'translate(-50%, -50%)', width: '9px', height: '9px', backgroundColor: '#A44842' }} />
+              <div
+                onClick={() => handleCategory(item.id)}
+                style={{ position: 'absolute', left: item.left, top: item.above ? '8%' : '62%', transform: 'translateX(-15%)', cursor: 'pointer', maxWidth: '165px' }}
+              >
+                <span style={{ display: 'inline-block', backgroundColor: 'transparent', border: `1px solid ${item.dim ? '#71717A' : '#111111'}`, color: item.dim ? '#71717A' : '#111111', fontSize: '10px', fontWeight: 700, letterSpacing: '0.08em', padding: '3px 8px', marginBottom: '8px' }}>
+                  {item.phase}
+                </span>
+                <div style={{ fontSize: '15.5px', fontWeight: 800, color: item.dim ? '#71717A' : '#111111', letterSpacing: '-0.02em', marginBottom: '4px', whiteSpace: 'nowrap' }}>
+                  {item.title}
+                </div>
+                <div style={{ fontSize: '12px', color: item.dim ? '#A1A1AA' : '#52525B', lineHeight: 1.35 }}>
+                  {item.desc}
+                </div>
+              </div>
+            </React.Fragment>
+          ))}
+        </div>
+      </section>
+
       {/* 2. STRATEGIC INSIGHTS SPLIT SECTION */}
       <section data-aos="fade-up" style={{ background: 'transparent', padding: '72px 36px', maxWidth: '1200px', margin: '0 auto' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px', marginBottom: '40px' }}>
@@ -8783,7 +9335,7 @@ function HeroSection({ onExploreDSA, onSelectCategory }) {
             }}
           >
             <span style={{ alignSelf: 'flex-start', backgroundColor: '#FACC15', color: '#111111', fontSize: '11.5px', fontWeight: 700, padding: '5px 12px', borderRadius: '999px' }}>
-              45+ Algorithms &middot; Python &amp; Java DSA
+              Algorithms &middot; Python &amp; Java DSA
             </span>
             <div style={{ marginTop: '16px' }}>
               <div style={{ fontSize: '24px', fontWeight: 700, letterSpacing: '-0.02em', color: '#111111', marginBottom: '6px', lineHeight: 1.2 }}>
@@ -8835,37 +9387,6 @@ function HeroSection({ onExploreDSA, onSelectCategory }) {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* 3. GIANT TERRACOTTA BRAND WORDMARK WITH SMOOTH TYPE/DELETE "DSA" */}
-      <section data-aos="fade-up" style={{ maxWidth: '1200px', margin: '0 auto', padding: '56px 36px 24px 36px', textAlign: 'center', overflow: 'hidden' }}>
-        <div
-          style={{
-            fontFamily: "'Fira Sans', sans-serif",
-            fontWeight: 800,
-            fontSize: 'clamp(64px, 15vw, 190px)',
-            lineHeight: 0.9,
-            letterSpacing: '-0.05em',
-            color: '#FFFFFF',
-            WebkitTextStroke: '2.5px #111111',
-            textShadow: '0 8px 24px rgba(17, 17, 17, 0.22)',
-            userSelect: 'none',
-            display: 'inline-flex',
-            alignItems: 'baseline'
-          }}
-        >
-          <span>Visual</span>
-          <span style={{ color: '#A44842', WebkitTextStroke: '0px', textShadow: 'none' }}>{'DSA'.slice(0, dsaCount)}</span>
-          <span
-            style={{
-              display: 'inline-block',
-              width: '0.025em',
-              height: '0.72em',
-              backgroundColor: '#111111',
-              marginLeft: '0.04em'
-            }}
-          />
         </div>
       </section>
 
@@ -8948,7 +9469,7 @@ function HeroSection({ onExploreDSA, onSelectCategory }) {
                 <span style={{ fontSize: '10.5px', color: '#6B7280' }}>Visualized</span>
                 <span style={{ fontSize: '10.5px', color: '#A44842', fontWeight: 600 }}>+10 topics</span>
               </div>
-              <div style={{ fontSize: '19px', fontWeight: 700, color: '#111111', marginBottom: '10px' }}>45+ Algos</div>
+              <div style={{ fontSize: '19px', fontWeight: 700, color: '#111111', marginBottom: '10px' }}>Algorithms</div>
               <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', height: '50px', gap: '7px' }}>
                 {[28, 46, 38, 52, 34, 48, 30].map((h, i) => (
                   <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '2px', alignItems: 'center' }}>
@@ -8960,48 +9481,6 @@ function HeroSection({ onExploreDSA, onSelectCategory }) {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* 3B. DSA LEARNING ROADMAP SECTION */}
-      <section data-aos="fade-up" style={{ width: '100%', backgroundColor: 'transparent', padding: '108px 0 36px 0' }}>
-        <div style={{ maxWidth: '1140px', margin: '0 auto', padding: '0 36px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '12px' }}>
-          <h2 style={{ fontWeight: 800, fontSize: 'clamp(40px, 4.8vw, 60px)', lineHeight: 0.95, letterSpacing: '-0.03em', color: '#111111', margin: 0 }}>
-            ROADMAP
-          </h2>
-          <p style={{ fontSize: '14.5px', color: '#52525B', lineHeight: 1.5, margin: 0, maxWidth: '460px' }}>
-            A step-by-step path for learning Python &amp; Java data structures and algorithms.
-          </p>
-        </div>
-
-        <div style={{ position: 'relative', width: '100%', height: '340px', marginTop: '44px' }}>
-          <div style={{ position: 'absolute', top: '52%', left: '2%', right: '2%', height: '1.5px', background: 'linear-gradient(90deg, transparent 0%, #111111 12%, #111111 88%, transparent 100%)' }} />
-          {[
-            { phase: 'PHASE 01', id: 'arrays', title: 'ARRAYS & LISTS', desc: 'Indexing, two pointers & sliding window.', left: '6%', above: true, dim: false },
-            { phase: 'PHASE 02', id: 'linked-lists', title: 'LINKED LISTS', desc: 'Singly, doubly & pointer reversal.', left: '22%', above: false, dim: false },
-            { phase: 'PHASE 03', id: 'stacks-queues', title: 'STACKS & QUEUES', desc: 'LIFO stacks, FIFO queues & deques.', left: '38%', above: true, dim: false },
-            { phase: 'PHASE 04', id: 'trees', title: 'TREES & BST', desc: 'Traversals, height & balanced search.', left: '54%', above: false, dim: false },
-            { phase: 'PHASE 05', id: 'graphs', title: 'GRAPHS', desc: 'BFS, DFS, Dijkstra & topological sort.', left: '70%', above: true, dim: false },
-            { phase: 'PHASE 06', id: 'dp', title: 'DYNAMIC PROG.', desc: 'Memoization & optimal substructure.', left: '86%', above: false, dim: true }
-          ].map((item) => (
-            <React.Fragment key={item.phase}>
-              <div style={{ position: 'absolute', top: '52%', left: item.left, transform: 'translate(-50%, -50%)', width: '9px', height: '9px', backgroundColor: '#A44842' }} />
-              <div
-                onClick={() => handleCategory(item.id)}
-                style={{ position: 'absolute', left: item.left, top: item.above ? '8%' : '62%', transform: 'translateX(-15%)', cursor: 'pointer', maxWidth: '165px' }}
-              >
-                <span style={{ display: 'inline-block', backgroundColor: 'transparent', border: `1px solid ${item.dim ? '#71717A' : '#111111'}`, color: item.dim ? '#71717A' : '#111111', fontSize: '10px', fontWeight: 700, letterSpacing: '0.08em', padding: '3px 8px', marginBottom: '8px' }}>
-                  {item.phase}
-                </span>
-                <div style={{ fontSize: '15.5px', fontWeight: 800, color: item.dim ? '#71717A' : '#111111', letterSpacing: '-0.02em', marginBottom: '4px', whiteSpace: 'nowrap' }}>
-                  {item.title}
-                </div>
-                <div style={{ fontSize: '12px', color: item.dim ? '#A1A1AA' : '#52525B', lineHeight: 1.35 }}>
-                  {item.desc}
-                </div>
-              </div>
-            </React.Fragment>
-          ))}
         </div>
       </section>
 
@@ -9626,7 +10105,6 @@ function AlgorithmCollection({
 // 5. Searching (Interval Bisection with LOW, MID, HIGH & Elimination Shading)
 // 6. Sorting (3D Physical Array Pillars with Comparison & Swap Arcs)
 // =========================================================================
-
 
 // ---------------------------------------------------------------------------
 // 1. LINKED LIST VISUALIZER (Real Link Reversal, Flipping Arrows & Pointer Badges)
@@ -10912,20 +11390,9 @@ function InsertionSortVisual({ step }) {
 
   return (
     <div style={{
-      width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
-      alignItems: 'center', justifyContent: 'center',
-      background: '#0F766E', borderRadius: '14px', padding: '10px 14px', boxSizing: 'border-box', gap: '8px'
+      width: '100%', flex: 1, background: '#FFFFFF',
+      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '10px', padding: '18px 10px 10px 10px'
     }}>
-      <div style={{
-        background: '#BAE6FD', color: '#1E3A8A', padding: '2px 12px',
-        fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', fontWeight: 800
-      }}>
-        Insertion Sort
-      </div>
-      <div style={{
-        width: '100%', flex: 1, background: '#000000', borderRadius: '6px',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '10px', padding: '10px'
-      }}>
         {/* Upper Lift Track */}
         <div style={{ display: 'flex', gap: '8px', height: `${tileSize + 4}px`, alignItems: 'center', justifyContent: 'center' }}>
           {items.map((_, idx) => {
@@ -10976,7 +11443,6 @@ function InsertionSortVisual({ step }) {
           })}
         </div>
       </div>
-    </div>
   );
 }
 
@@ -10988,26 +11454,15 @@ function MergeSortVisual({ step }) {
 
   return (
     <div style={{
-      width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
-      alignItems: 'center', justifyContent: 'center',
-      background: '#0F766E', borderRadius: '14px', padding: '10px 14px', boxSizing: 'border-box', gap: '6px'
+      width: '100%', flex: 1, background: '#FFFFFF',
+      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '5px', padding: '18px 8px 8px 8px'
     }}>
-      <div style={{
-        background: '#BAE6FD', color: '#1E3A8A', padding: '2px 12px',
-        fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', fontWeight: 800
-      }}>
-        Merge Sort
-      </div>
-      <div style={{
-        width: '100%', flex: 1, background: '#000000', borderRadius: '6px',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '5px', padding: '8px'
-      }}>
         {rows.map((row, rIdx) => (
           <div key={rIdx} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: row.groups.length > 4 ? '7px' : '14px' }}>
             {row.groups.map((grp, gIdx) => (
               <React.Fragment key={gIdx}>
                 {gIdx > 0 && row.slash && (
-                  <span style={{ color: '#67E8F9', fontWeight: 900, fontSize: '15px', textShadow: '0 0 10px #22D3EE', margin: '0 -3px' }}>⚡</span>
+                  <span style={{ color: '#0284C7', fontWeight: 900, fontSize: '15px', margin: '0 -3px' }}>⚡</span>
                 )}
                 <div style={{ display: 'flex', gap: '2px' }}>
                   {grp.map((val, vIdx) => (
@@ -11027,7 +11482,6 @@ function MergeSortVisual({ step }) {
           </div>
         ))}
       </div>
-    </div>
   );
 }
 
@@ -11042,27 +11496,16 @@ function QuickSortVisual({ step }) {
 
   return (
     <div style={{
-      width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
-      alignItems: 'center', justifyContent: 'center',
-      background: '#0F766E', borderRadius: '14px', padding: '10px 14px', boxSizing: 'border-box', gap: '8px'
+      width: '100%', flex: 1, background: '#FFFFFF',
+      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '18px 10px 10px 10px'
     }}>
-      <div style={{
-        background: '#BAE6FD', color: '#1E3A8A', padding: '2px 12px',
-        fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', fontWeight: 800
-      }}>
-        Quick Sort
-      </div>
-      <div style={{
-        width: '100%', flex: 1, background: '#000000', borderRadius: '6px',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '10px'
-      }}>
         {/* Lifted Pivot Track */}
         <div style={{ display: 'flex', gap: '8px', height: `${tileSize + 18}px`, alignItems: 'flex-end', justifyContent: 'center' }}>
           {items.map((val, idx) => (
             <div key={idx} style={{ width: `${tileSize}px`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px' }}>
               {pivotIdx === idx && (
                 <>
-                  <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: '#F8FAFC', fontWeight: 700 }}>pivot</span>
+                  <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: '#1B1630', fontWeight: 700 }}>pivot</span>
                   <div style={{
                     width: `${tileSize}px`, height: `${tileSize}px`, borderRadius: '2px',
                     background: '#D4A55B', color: '#111827',
@@ -11101,7 +11544,6 @@ function QuickSortVisual({ step }) {
           })}
         </div>
       </div>
-    </div>
   );
 }
 
@@ -11136,11 +11578,8 @@ function HeapSortVisual({ step }) {
   return (
     <div style={{
       width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
-      alignItems: 'center', justifyContent: 'space-between', paddingTop: '6px', paddingBottom: '4px', gap: '4px'
+      alignItems: 'center', justifyContent: 'space-between', paddingTop: '22px', paddingBottom: '4px', gap: '4px'
     }}>
-      <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', color: '#E5E7EB', fontWeight: 700 }}>
-        Heap Sort
-      </div>
 
       {/* Top Array Squares + Extracted Red Circles Directly Underneath */}
       <div style={{ display: 'flex', gap: '6px', justifyContent: 'center' }}>
@@ -11176,8 +11615,9 @@ function HeapSortVisual({ step }) {
       {/* Phase / Action Banner */}
       {(phaseBanner || actionBanner) && (
         <div style={{
-          background: actionBanner ? '#EF4444' : '#FFFFFF',
-          color: actionBanner ? '#FFFFFF' : '#000000',
+          background: actionBanner ? '#EF4444' : '#F6F4F1',
+          border: actionBanner ? 'none' : '1px solid #E2DDE8',
+          color: actionBanner ? '#FFFFFF' : '#1B1630',
           borderRadius: actionBanner ? '3px' : '999px',
           padding: '2px 12px',
           fontFamily: "'JetBrains Mono', monospace",
@@ -11193,8 +11633,8 @@ function HeapSortVisual({ step }) {
         {box && (
           <rect
             x={box.x} y={box.y} width={box.w} height={box.h} rx="10"
-            fill="none" stroke="#FFFFFF" strokeWidth="1.5"
-            style={{ filter: 'drop-shadow(0 0 6px rgba(255,255,255,0.65))' }}
+            fill="none" stroke="#5B3FD6" strokeWidth="1.5"
+            style={{ filter: 'drop-shadow(0 0 6px rgba(91,63,214,0.25))' }}
           />
         )}
         {treeNodes.map((_, idx) => {
@@ -11244,11 +11684,8 @@ function CountingSortVisual({ step }) {
   return (
     <div style={{
       width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
-      alignItems: 'center', justifyContent: 'space-between', paddingTop: '6px', paddingBottom: '6px'
+      alignItems: 'center', justifyContent: 'space-between', paddingTop: '22px', paddingBottom: '6px'
     }}>
-      <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', color: '#E5E7EB', fontWeight: 700 }}>
-        Counting Sort
-      </div>
 
       {/* Upper Row: Output (green) or Remaining Input (blue) */}
       <div style={{ display: 'flex', gap: '6px', justifyContent: 'center', minHeight: '34px', alignItems: 'center' }}>
@@ -11304,7 +11741,7 @@ function CountingSortVisual({ step }) {
                   </div>
                 ))}
               </div>
-              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10.5px', color: '#E2E8F0', fontWeight: 700 }}>{bk}</span>
+              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10.5px', color: '#1B1630', fontWeight: 700 }}>{bk}</span>
             </div>
           );
         })}
@@ -11326,11 +11763,8 @@ function RadixSortVisual({ step }) {
   return (
     <div style={{
       width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
-      alignItems: 'center', justifyContent: 'center', paddingTop: '4px', gap: '6px'
+      alignItems: 'center', justifyContent: 'center', paddingTop: '18px', gap: '6px'
     }}>
-      <div style={{ fontFamily: 'Georgia, serif', fontSize: '14px', color: '#22C55E', fontWeight: 700 }}>
-        Radix Sort
-      </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5px', alignItems: 'flex-end' }}>
         {items.map((num, rowIdx) => {
           const str = String(num);
@@ -11368,7 +11802,7 @@ function RadixSortVisual({ step }) {
         })}
       </div>
       {done && (
-        <div style={{ fontFamily: 'Georgia, serif', fontSize: '12px', color: '#FFFFFF', fontWeight: 700 }}>
+        <div style={{ fontFamily: 'Georgia, serif', fontSize: '12px', color: '#1B1630', fontWeight: 700 }}>
           O(k · n)
         </div>
       )}
@@ -11389,11 +11823,8 @@ function BucketSortVisual({ step }) {
   return (
     <div style={{
       width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
-      alignItems: 'center', justifyContent: 'space-between', paddingTop: '6px', paddingBottom: '4px'
+      alignItems: 'center', justifyContent: 'space-between', paddingTop: '22px', paddingBottom: '4px'
     }}>
-      <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', color: '#9CA3AF', fontWeight: 700 }}>
-        Bucket Sort
-      </div>
 
       {/* Top Array under thin light-blue line */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
@@ -11459,7 +11890,7 @@ function BucketSortVisual({ step }) {
                 ))}
               </div>
             </div>
-            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: '#9CA3AF', fontWeight: 700 }}>
+            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: '#4A4460', fontWeight: 700 }}>
               {bucketRanges[bIdx]}
             </span>
           </div>
@@ -11790,7 +12221,7 @@ function SortingVisualizer({ step, algorithmId = 'bubble-sort', accent }) {
               fontFamily: "'Bricolage Grotesque', sans-serif",
               fontSize: '18px',
               fontWeight: 800,
-              color: '#F8FAFC',
+              color: '#1B1630',
               letterSpacing: '0.8px'
             }}>
               {algoTitle}
@@ -11798,7 +12229,7 @@ function SortingVisualizer({ step, algorithmId = 'bubble-sort', accent }) {
             <div style={{
               fontFamily: "'DM Sans', sans-serif",
               fontSize: '12px',
-              color: '#94A3B8',
+              color: '#5C566E',
               marginTop: '2px'
             }}>
               Watch the code work.
@@ -12215,27 +12646,21 @@ function SectionVisualizer({
       style={{
         position: 'relative',
         width: '100%',
-        minHeight: isPureBlackStage ? '260px' : '165px',
-        flex: isPureBlackStage ? '1 1 260px' : '1 1 180px',
+        minHeight: '165px',
+        flex: '1 1 180px',
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-end',
-        padding: isPureBlackStage ? '10px 12px 10px 12px' : '12px 16px 20px 16px',
-        background: isPureBlackStage
-          ? '#000000'
-          : isSorting
-          ? 'radial-gradient(circle at 82% 78%, rgba(30, 58, 138, 0.22), transparent 55%), linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px), #0B0E17'
-          : '#FFFFFF',
-        backgroundSize: isSorting && !isPureBlackStage ? '100% 100%, 28px 28px, 28px 28px, 100% 100%' : undefined,
-        border: isSorting ? '1px solid #1E293B' : '1px solid #E2DDE8',
+        padding: '12px 16px 20px 16px',
+        background: '#FFFFFF',
+        border: '1px solid #E2DDE8',
         borderRadius: '20px',
         boxSizing: 'border-box',
         overflow: 'hidden'
       }}
     >
-      {/* Top State Banner (hidden on pure-black video stages which render their own video-matched title) */}
-      {!isPureBlackStage && (
+      {/* Top State Banner */}
       <div
         style={{
           position: 'absolute',
@@ -12251,27 +12676,26 @@ function SectionVisualizer({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: isSorting ? '#F43F5E' : '#5B3FD6' }} />
-          <span style={{ color: isSorting ? '#F8FAFC' : '#1B1630', fontWeight: 700 }}>
+          <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#5B3FD6' }} />
+          <span style={{ color: '#1B1630', fontWeight: 700 }}>
             {title}
           </span>
         </div>
 
         {step.pointers?.i !== undefined && (
           <div style={{
-            background: isSorting ? '#151B2B' : '#F6F4F1',
-            border: isSorting ? '1px solid #2A334D' : '1px solid #E2DDE8',
+            background: '#F6F4F1',
+            border: '1px solid #E2DDE8',
             padding: '2px 10px',
             borderRadius: '999px',
-            color: isSorting ? '#94A3B8' : '#5C566E',
+            color: '#5C566E',
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: '10.5px'
           }}>
-            Pass <strong style={{ color: isSorting ? '#60A5FA' : '#5B3FD6' }}>#{step.pointers.i + 1}</strong>
+            Pass <strong style={{ color: '#5B3FD6' }}>#{step.pointers.i + 1}</strong>
           </div>
         )}
       </div>
-      )}
 
       {/* RENDER THE EXACT APPROPRIATE DATA STRUCTURE */}
       {isLinkedList ? (
@@ -13030,6 +13454,48 @@ function SectionComplexityBar({ complexity, properties, accent = '#131A26', isCo
 // Compact Panel designed to sit beside the 3D Interactive Visualization
 // =========================================================================
 
+function buildPracticeStarter(algorithm, language, dataArray, customTarget) {
+  const fnName = (algorithm?.id || 'solve').replace(/-/g, '_');
+  const className = (algorithm?.id || 'Solution')
+    .split('-')
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+    .join('');
+  const targetArg = customTarget !== null && customTarget !== undefined;
+
+  if (language === 'java') {
+    return `// Write your own ${algorithm?.name || 'algorithm'} approach\nimport java.util.*;\n\npublic class ${className} {\n    public static int[] solve(int[] arr${targetArg ? ', int target' : ''}) {\n        // Your implementation here\n        \n        return arr;\n    }\n}`;
+  }
+  return `# Write your own ${algorithm?.name || 'algorithm'} approach\ndef ${fnName}(arr${targetArg ? ', target' : ''}):\n    # Your implementation here\n    \n    return arr\n`;
+}
+
+function evaluatePracticeLocal({ code, language, algorithm, dataArray, customTarget }) {
+  const trimmed = (code || '').trim();
+  const lines = trimmed.split('\n').filter(l => l.trim() && !l.trim().startsWith('#') && !l.trim().startsWith('//'));
+  const hasFunc = language === 'java'
+    ? /\b(public|private|static)\b[\s\S]*?\(/.test(trimmed)
+    : /\bdef\s+\w+\s*\(/.test(trimmed);
+  const hasLoop = /\b(for|while)\b/.test(trimmed);
+  const hasReturn = /\breturn\b/.test(trimmed);
+  const hasIf = /\bif\b/.test(trimmed);
+
+  const notes = [];
+  if (!hasFunc) notes.push(`• Add a function/method (${language === 'java' ? 'public static ...' : 'def ...'}).`);
+  if (lines.length <= 2) notes.push('• Add your logic inside the function body.');
+  if (!hasLoop && !hasIf) notes.push('• Consider adding a loop or conditional/recursive base case.');
+  if (!hasReturn) notes.push('• Add a `return` statement if your approach returns a value.');
+
+  return {
+    ok: notes.length === 0,
+    title: notes.length === 0
+      ? `Structure looks good for ${algorithm?.name || 'your approach'}!`
+      : `Quick Check · ${algorithm?.name || 'Practice'}`,
+    body: [
+      `Test Input: arr = ${JSON.stringify(dataArray || [])}${customTarget !== null && customTarget !== undefined ? `, target = ${customTarget}` : ''}`,
+      `Lines written: ${lines.length} (${language.toUpperCase()})`,
+      notes.length ? `Suggestions:\n${notes.join('\n')}` : '• Valid function, control flow, and return detected. Any valid approach (iterative, recursive, two-pointer, etc.) works!'
+    ].join('\n')
+  };
+}
 
 function SectionCode({
   code = '',
@@ -13042,15 +13508,94 @@ function SectionCode({
   javaFilename = 'Solution.java',
   language = 'python',
   onChangeLanguage,
-  variables = null
+  variables = null,
+  dataArray = null,
+  customTarget = null,
+  algorithm = null
 }) {
   const containerRef = useRef(null);
+  const textareaRef = useRef(null);
   const isJava = language === 'java' && Boolean(javaCode);
   const displayedCode = isJava ? javaCode : code;
   const lines = displayedCode.split('\n');
   const mappedLine = isJava
     ? (javaLineMap?.[activeLine] ?? Math.min(Math.max(1, activeLine), lines.length))
     : activeLine;
+
+  const [isPractice, setIsPractice] = useState(false);
+  const storageKey = `vdsa_practice_${algorithm?.id || 'algo'}_${language}`;
+  const [practiceCode, setPracticeCode] = useState(() => {
+    try {
+      return localStorage.getItem(storageKey) || buildPracticeStarter(algorithm, language, dataArray, customTarget);
+    } catch {
+      return buildPracticeStarter(algorithm, language, dataArray, customTarget);
+    }
+  });
+  const [checkResult, setCheckResult] = useState(null);
+  const [isCheckingAI, setIsCheckingAI] = useState(false);
+  const [showKeyBox, setShowKeyBox] = useState(false);
+  const [aiKey, setAiKey] = useState(() => {
+    try { return localStorage.getItem('vdsa_ai_key') || ''; } catch { return ''; }
+  });
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      setPracticeCode(saved || buildPracticeStarter(algorithm, language, dataArray, customTarget));
+    } catch {
+      setPracticeCode(buildPracticeStarter(algorithm, language, dataArray, customTarget));
+    }
+    setCheckResult(null);
+  }, [storageKey]);
+
+  const updatePracticeCode = (val) => {
+    setPracticeCode(val);
+    try { localStorage.setItem(storageKey, val); } catch {}
+  };
+
+  const handlePracticeKeyDown = (e) => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const el = e.target;
+      const s = el.selectionStart;
+      const end = el.selectionEnd;
+      const next = practiceCode.substring(0, s) + '    ' + practiceCode.substring(end);
+      updatePracticeCode(next);
+      requestAnimationFrame(() => {
+        if (textareaRef.current) {
+          textareaRef.current.selectionStart = textareaRef.current.selectionEnd = s + 4;
+        }
+      });
+    }
+  };
+
+  const handleCheckPractice = async () => {
+    if (!aiKey.trim()) {
+      setCheckResult(evaluatePracticeLocal({ code: practiceCode, language, algorithm, dataArray, customTarget }));
+      return;
+    }
+    setIsCheckingAI(true);
+    try {
+      const prompt = `Review this ${language} solution for ${algorithm?.name || 'DSA problem'}. Note that any valid approach is welcome. Test input: ${JSON.stringify(dataArray)}${customTarget !== null && customTarget !== undefined ? `, target=${customTarget}` : ''}. Point out correctness, bugs, and time/space complexity concisely.\n\n\`\`\`${language}\n${practiceCode}\n\`\`\``;
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(aiKey.trim())}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3, maxOutputTokens: 400 } })
+        }
+      );
+      if (!res.ok) throw new Error(`API ${res.status}`);
+      const data = await res.json();
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No feedback returned.';
+      setCheckResult({ ok: true, title: `AI Review · ${algorithm?.name || 'Practice'}`, body: text });
+    } catch (err) {
+      const local = evaluatePracticeLocal({ code: practiceCode, language, algorithm, dataArray, customTarget });
+      setCheckResult({ ...local, body: `AI fallback (${err.message}):\n${local.body}` });
+    } finally {
+      setIsCheckingAI(false);
+    }
+  };
 
   useEffect(() => {
     if (containerRef.current && mappedLine > 0) {
@@ -13211,6 +13756,25 @@ function SectionCode({
               {k} = {String(v)}
             </span>
           ))}
+          {/* Practice Mode Toggle Button */}
+          <button
+            onClick={() => setIsPractice(p => !p)}
+            style={{
+              border: isPractice ? 'none' : '1px solid #D8D2E2',
+              borderRadius: '999px',
+              padding: '4px 12px',
+              fontSize: '10.5px',
+              fontWeight: 800,
+              cursor: 'pointer',
+              background: isPractice ? accent : '#FFFFFF',
+              color: isPractice ? '#FFFFFF' : '#1B1630',
+              transition: 'all 0.15s ease'
+            }}
+          >
+            {isPractice ? '← View Code' : 'Practice'}
+          </button>
+
+          {!isPractice && (
           <span style={{
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: '10.5px',
@@ -13224,10 +13788,173 @@ function SectionCode({
           }}>
             Line {mappedLine}
           </span>
+          )}
         </div>
       </div>
 
-      {/* Code Lines Body */}
+      {/* Code Lines Body OR Practice Editor */}
+      {isPractice ? (
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' }}>
+          {showKeyBox && (
+            <div style={{
+              padding: '8px 14px',
+              background: '#FAF8F5',
+              borderBottom: '1px solid #E2DDE8',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              flexShrink: 0
+            }}>
+              <input
+                type="password"
+                value={aiKey}
+                onChange={(e) => {
+                  setAiKey(e.target.value);
+                  try { localStorage.setItem('vdsa_ai_key', e.target.value); } catch {}
+                }}
+                placeholder="Optional Gemini API key for AI review..."
+                style={{
+                  flex: 1,
+                  padding: '5px 10px',
+                  borderRadius: '8px',
+                  border: '1px solid #D8D2E2',
+                  fontSize: '11px',
+                  color: '#1B1630'
+                }}
+              />
+            </div>
+          )}
+
+          <textarea
+            ref={textareaRef}
+            value={practiceCode}
+            onChange={(e) => updatePracticeCode(e.target.value)}
+            onKeyDown={handlePracticeKeyDown}
+            spellCheck={false}
+            style={{
+              flex: 1,
+              width: '100%',
+              minHeight: '140px',
+              resize: 'none',
+              border: 'none',
+              outline: 'none',
+              padding: '14px 16px',
+              background: '#FFFFFF',
+              color: '#1B1630',
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: '12.5px',
+              lineHeight: '22px',
+              boxSizing: 'border-box'
+            }}
+          />
+
+          <div style={{
+            padding: '8px 14px',
+            background: '#F6F4F1',
+            borderTop: '1px solid #E2DDE8',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            flexWrap: 'wrap',
+            flexShrink: 0
+          }}>
+            <button
+              onClick={handleCheckPractice}
+              disabled={isCheckingAI}
+              style={{
+                background: accent,
+                color: '#FFFFFF',
+                border: 'none',
+                borderRadius: '8px',
+                padding: '6px 12px',
+                fontSize: '11px',
+                fontWeight: 700,
+                cursor: 'pointer'
+              }}
+            >
+              {isCheckingAI ? 'Checking...' : '▶ Check Code'}
+            </button>
+            <button
+              onClick={() => {
+                updatePracticeCode(buildPracticeStarter(algorithm, language, dataArray, customTarget));
+                setCheckResult(null);
+              }}
+              style={{
+                background: '#FFFFFF',
+                color: '#1B1630',
+                border: '1px solid #D8D2E2',
+                borderRadius: '8px',
+                padding: '6px 10px',
+                fontSize: '11px',
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              ↺ Starter
+            </button>
+            <button
+              onClick={() => {
+                updatePracticeCode('');
+                setCheckResult(null);
+              }}
+              style={{
+                background: '#FFFFFF',
+                color: '#5C566E',
+                border: '1px solid #D8D2E2',
+                borderRadius: '8px',
+                padding: '6px 10px',
+                fontSize: '11px',
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              Clear
+            </button>
+            <button
+              onClick={() => setShowKeyBox(v => !v)}
+              style={{
+                marginLeft: 'auto',
+                background: aiKey.trim() ? '#ECFDF5' : '#FFFFFF',
+                color: aiKey.trim() ? '#059669' : '#5C566E',
+                border: '1px solid #D8D2E2',
+                borderRadius: '8px',
+                padding: '6px 10px',
+                fontSize: '10.5px',
+                fontWeight: 700,
+                cursor: 'pointer'
+              }}
+            >
+              {aiKey.trim() ? 'AI Key ✓' : 'AI Key'}
+            </button>
+          </div>
+
+          {checkResult && (
+            <div style={{
+              maxHeight: '150px',
+              overflowY: 'auto',
+              padding: '10px 14px',
+              background: '#FAF8F5',
+              borderTop: '1px solid #E2DDE8',
+              flexShrink: 0
+            }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                <span style={{ fontSize: '11px', fontWeight: 800, color: checkResult.ok ? '#059669' : '#D97706' }}>
+                  {checkResult.title}
+                </span>
+                <button
+                  onClick={() => setCheckResult(null)}
+                  style={{ background: 'transparent', border: 'none', cursor: 'pointer', fontSize: '11px', color: '#5C566E', fontWeight: 700 }}
+                >
+                  ✕
+                </button>
+              </div>
+              <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: "'JetBrains Mono', monospace", fontSize: '11px', lineHeight: 1.45, color: '#1B1630' }}>
+                {checkResult.body}
+              </pre>
+            </div>
+          )}
+        </div>
+      ) : (
       <div
         ref={containerRef}
         className="custom-scrollbar"
@@ -13287,6 +14014,38 @@ function SectionCode({
           );
         })}
       </div>
+      )}
+
+      {/* Live Input Strip */}
+      {Array.isArray(dataArray) && dataArray.length > 0 && (
+        <div
+          style={{
+            padding: '7px 14px',
+            background: darkMode ? '#131926' : '#F6F4F1',
+            borderTop: darkMode ? '1px solid #1E293B' : '1px solid #E2DDE8',
+            fontFamily: "'JetBrains Mono', monospace",
+            fontSize: '11px',
+            color: darkMode ? '#94A3B8' : '#5C566E',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+            flexWrap: 'wrap',
+            flexShrink: 0
+          }}
+        >
+          <span style={{ color: darkMode ? '#38BDF8' : accent, fontWeight: 700 }}>
+            {isJava ? '// Input:' : '# Input:'}
+          </span>
+          <span style={{ color: darkMode ? '#E2E8F0' : '#1B1630' }}>
+            {isJava ? `int[] arr = {${dataArray.join(', ')}};` : `arr = [${dataArray.join(', ')}]`}
+          </span>
+          {customTarget !== null && customTarget !== undefined && (
+            <span style={{ color: darkMode ? '#FACC15' : '#9A3324', fontWeight: 700 }}>
+              {isJava ? `int target = ${customTarget};` : `target = ${customTarget}`}
+            </span>
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -13703,20 +14462,6 @@ function SectionInputModal({
 // =========================================================================
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 const DEFAULT_ARRAY = [45, 12, 85, 32, 89, 39, 69, 22];
 
 function AlgorithmPage({
@@ -13738,6 +14483,7 @@ function AlgorithmPage({
 
   // Optional Study Notes drawer (non-blocking)
   const [showNotes, setShowNotes] = useState(false);
+  const [showLeetCode, setShowLeetCode] = useState(false);
   const [codeLang, setCodeLang] = useState('python');
 
   const engineRef = useRef(null);
@@ -13980,6 +14726,28 @@ function AlgorithmPage({
           >
             Input Data{category.id === 'searching' && customTarget !== null ? ` (${customTarget})` : ''}
           </button>
+
+          {/* Subtopic LeetCode Problems Button */}
+          <button
+            onClick={() => {
+              SoundEngine.instance.playClick();
+              setShowLeetCode(true);
+            }}
+            title={`Practice ${algorithm.name} on LeetCode`}
+            style={{
+              background: showLeetCode ? '#1B1630' : '#FFFFFF',
+              border: '1px solid #E2DDE8',
+              color: showLeetCode ? '#FFFFFF' : '#1B1630',
+              padding: '5px 12px',
+              borderRadius: '999px',
+              fontSize: '11.5px',
+              fontWeight: 600,
+              fontFamily: "'DM Sans', sans-serif",
+              cursor: 'pointer'
+            }}
+          >
+            LeetCode
+          </button>
         </div>
 
         {/* Sibling Algorithm Switcher */}
@@ -14201,12 +14969,15 @@ function AlgorithmPage({
             javaLineMap={javaSnippet?.lineMap || null}
             activeLine={currentStep?.activeLine || 1}
             accent={category.accentColor}
-            darkMode={category.id === 'sorting'}
+            darkMode={false}
             filename={category.id === 'sorting' ? `${algorithm.id.replace(/-/g, '_')}.py` : 'Python Code'}
             javaFilename={`${algorithm.id.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('')}.java`}
             language={codeLang}
             onChangeLanguage={setCodeLang}
             variables={currentStep?.variables}
+            dataArray={dataArray}
+            customTarget={customTarget}
+            algorithm={algorithm}
           />
         </div>
       </div>
@@ -14216,15 +14987,27 @@ function AlgorithmPage({
         isOpen={showInputModal}
         onClose={() => setShowInputModal(false)}
         onApply={(newArr, newTarget) => {
+          engineRef.current?.pause();
           setDataArray(newArr);
           if (newTarget !== null && newTarget !== undefined) {
             setCustomTarget(newTarget);
+          } else {
+            setCustomTarget(null);
           }
         }}
         currentArray={dataArray}
         currentTarget={customTarget}
         categoryId={category.id}
         algorithmId={algorithm.id}
+        accent={category.accentColor}
+      />
+
+      {/* SUBTOPIC LEETCODE PROBLEMS MODAL */}
+      <LeetCodeModal
+        isOpen={showLeetCode}
+        onClose={() => setShowLeetCode(false)}
+        algorithmId={algorithm.id}
+        algorithmName={algorithm.name}
         accent={category.accentColor}
       />
     </div>

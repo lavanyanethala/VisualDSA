@@ -4,7 +4,50 @@
 // Complete Python Implementation with Active-Line Highlight Synchronization
 // Compact Panel designed to sit beside the 3D Interactive Visualization
 // =========================================================================
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+
+function buildPracticeStarter(algorithm, language, dataArray, customTarget) {
+  const fnName = (algorithm?.id || 'solve').replace(/-/g, '_');
+  const className = (algorithm?.id || 'Solution')
+    .split('-')
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+    .join('');
+  const targetArg = customTarget !== null && customTarget !== undefined;
+
+  if (language === 'java') {
+    return `// Write your own ${algorithm?.name || 'algorithm'} approach\nimport java.util.*;\n\npublic class ${className} {\n    public static int[] solve(int[] arr${targetArg ? ', int target' : ''}) {\n        // Your implementation here\n        \n        return arr;\n    }\n}`;
+  }
+  return `# Write your own ${algorithm?.name || 'algorithm'} approach\ndef ${fnName}(arr${targetArg ? ', target' : ''}):\n    # Your implementation here\n    \n    return arr\n`;
+}
+
+function evaluatePracticeLocal({ code, language, algorithm, dataArray, customTarget }) {
+  const trimmed = (code || '').trim();
+  const lines = trimmed.split('\n').filter(l => l.trim() && !l.trim().startsWith('#') && !l.trim().startsWith('//'));
+  const hasFunc = language === 'java'
+    ? /\b(public|private|static)\b[\s\S]*?\(/.test(trimmed)
+    : /\bdef\s+\w+\s*\(/.test(trimmed);
+  const hasLoop = /\b(for|while)\b/.test(trimmed);
+  const hasReturn = /\breturn\b/.test(trimmed);
+  const hasIf = /\bif\b/.test(trimmed);
+
+  const notes = [];
+  if (!hasFunc) notes.push(`• Add a function/method (${language === 'java' ? 'public static ...' : 'def ...'}).`);
+  if (lines.length <= 2) notes.push('• Add your logic inside the function body.');
+  if (!hasLoop && !hasIf) notes.push('• Consider adding a loop or conditional/recursive base case.');
+  if (!hasReturn) notes.push('• Add a `return` statement if your approach returns a value.');
+
+  return {
+    ok: notes.length === 0,
+    title: notes.length === 0
+      ? `Structure looks good for ${algorithm?.name || 'your approach'}!`
+      : `Quick Check · ${algorithm?.name || 'Practice'}`,
+    body: [
+      `Test Input: arr = ${JSON.stringify(dataArray || [])}${customTarget !== null && customTarget !== undefined ? `, target = ${customTarget}` : ''}`,
+      `Lines written: ${lines.length} (${language.toUpperCase()})`,
+      notes.length ? `Suggestions:\n${notes.join('\n')}` : '• Valid function, control flow, and return detected. Any valid approach (iterative, recursive, two-pointer, etc.) works!'
+    ].join('\n')
+  };
+}
 
 export function SectionCode({
   code = '',
@@ -17,15 +60,94 @@ export function SectionCode({
   javaFilename = 'Solution.java',
   language = 'python',
   onChangeLanguage,
-  variables = null
+  variables = null,
+  dataArray = null,
+  customTarget = null,
+  algorithm = null
 }) {
   const containerRef = useRef(null);
+  const textareaRef = useRef(null);
   const isJava = language === 'java' && Boolean(javaCode);
   const displayedCode = isJava ? javaCode : code;
   const lines = displayedCode.split('\n');
   const mappedLine = isJava
     ? (javaLineMap?.[activeLine] ?? Math.min(Math.max(1, activeLine), lines.length))
     : activeLine;
+
+  const [isPractice, setIsPractice] = useState(false);
+  const storageKey = `vdsa_practice_${algorithm?.id || 'algo'}_${language}`;
+  const [practiceCode, setPracticeCode] = useState(() => {
+    try {
+      return localStorage.getItem(storageKey) || buildPracticeStarter(algorithm, language, dataArray, customTarget);
+    } catch {
+      return buildPracticeStarter(algorithm, language, dataArray, customTarget);
+    }
+  });
+  const [checkResult, setCheckResult] = useState(null);
+  const [isCheckingAI, setIsCheckingAI] = useState(false);
+  const [showKeyBox, setShowKeyBox] = useState(false);
+  const [aiKey, setAiKey] = useState(() => {
+    try { return localStorage.getItem('vdsa_ai_key') || ''; } catch { return ''; }
+  });
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      setPracticeCode(saved || buildPracticeStarter(algorithm, language, dataArray, customTarget));
+    } catch {
+      setPracticeCode(buildPracticeStarter(algorithm, language, dataArray, customTarget));
+    }
+    setCheckResult(null);
+  }, [storageKey]);
+
+  const updatePracticeCode = (val) => {
+    setPracticeCode(val);
+    try { localStorage.setItem(storageKey, val); } catch {}
+  };
+
+  const handlePracticeKeyDown = (e) => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const el = e.target;
+      const s = el.selectionStart;
+      const end = el.selectionEnd;
+      const next = practiceCode.substring(0, s) + '    ' + practiceCode.substring(end);
+      updatePracticeCode(next);
+      requestAnimationFrame(() => {
+        if (textareaRef.current) {
+          textareaRef.current.selectionStart = textareaRef.current.selectionEnd = s + 4;
+        }
+      });
+    }
+  };
+
+  const handleCheckPractice = async () => {
+    if (!aiKey.trim()) {
+      setCheckResult(evaluatePracticeLocal({ code: practiceCode, language, algorithm, dataArray, customTarget }));
+      return;
+    }
+    setIsCheckingAI(true);
+    try {
+      const prompt = `Review this ${language} solution for ${algorithm?.name || 'DSA problem'}. Note that any valid approach is welcome. Test input: ${JSON.stringify(dataArray)}${customTarget !== null && customTarget !== undefined ? `, target=${customTarget}` : ''}. Point out correctness, bugs, and time/space complexity concisely.\n\n\`\`\`${language}\n${practiceCode}\n\`\`\``;
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(aiKey.trim())}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3, maxOutputTokens: 400 } })
+        }
+      );
+      if (!res.ok) throw new Error(`API ${res.status}`);
+      const data = await res.json();
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No feedback returned.';
+      setCheckResult({ ok: true, title: `AI Review · ${algorithm?.name || 'Practice'}`, body: text });
+    } catch (err) {
+      const local = evaluatePracticeLocal({ code: practiceCode, language, algorithm, dataArray, customTarget });
+      setCheckResult({ ...local, body: `AI fallback (${err.message}):\n${local.body}` });
+    } finally {
+      setIsCheckingAI(false);
+    }
+  };
 
   useEffect(() => {
     if (containerRef.current && mappedLine > 0) {
@@ -186,6 +308,25 @@ export function SectionCode({
               {k} = {String(v)}
             </span>
           ))}
+          {/* Practice Mode Toggle Button */}
+          <button
+            onClick={() => setIsPractice(p => !p)}
+            style={{
+              border: isPractice ? 'none' : '1px solid #D8D2E2',
+              borderRadius: '999px',
+              padding: '4px 12px',
+              fontSize: '10.5px',
+              fontWeight: 800,
+              cursor: 'pointer',
+              background: isPractice ? accent : '#FFFFFF',
+              color: isPractice ? '#FFFFFF' : '#1B1630',
+              transition: 'all 0.15s ease'
+            }}
+          >
+            {isPractice ? '← View Code' : 'Practice'}
+          </button>
+
+          {!isPractice && (
           <span style={{
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: '10.5px',
@@ -199,10 +340,173 @@ export function SectionCode({
           }}>
             Line {mappedLine}
           </span>
+          )}
         </div>
       </div>
 
-      {/* Code Lines Body */}
+      {/* Code Lines Body OR Practice Editor */}
+      {isPractice ? (
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' }}>
+          {showKeyBox && (
+            <div style={{
+              padding: '8px 14px',
+              background: '#FAF8F5',
+              borderBottom: '1px solid #E2DDE8',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              flexShrink: 0
+            }}>
+              <input
+                type="password"
+                value={aiKey}
+                onChange={(e) => {
+                  setAiKey(e.target.value);
+                  try { localStorage.setItem('vdsa_ai_key', e.target.value); } catch {}
+                }}
+                placeholder="Optional Gemini API key for AI review..."
+                style={{
+                  flex: 1,
+                  padding: '5px 10px',
+                  borderRadius: '8px',
+                  border: '1px solid #D8D2E2',
+                  fontSize: '11px',
+                  color: '#1B1630'
+                }}
+              />
+            </div>
+          )}
+
+          <textarea
+            ref={textareaRef}
+            value={practiceCode}
+            onChange={(e) => updatePracticeCode(e.target.value)}
+            onKeyDown={handlePracticeKeyDown}
+            spellCheck={false}
+            style={{
+              flex: 1,
+              width: '100%',
+              minHeight: '140px',
+              resize: 'none',
+              border: 'none',
+              outline: 'none',
+              padding: '14px 16px',
+              background: '#FFFFFF',
+              color: '#1B1630',
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: '12.5px',
+              lineHeight: '22px',
+              boxSizing: 'border-box'
+            }}
+          />
+
+          <div style={{
+            padding: '8px 14px',
+            background: '#F6F4F1',
+            borderTop: '1px solid #E2DDE8',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            flexWrap: 'wrap',
+            flexShrink: 0
+          }}>
+            <button
+              onClick={handleCheckPractice}
+              disabled={isCheckingAI}
+              style={{
+                background: accent,
+                color: '#FFFFFF',
+                border: 'none',
+                borderRadius: '8px',
+                padding: '6px 12px',
+                fontSize: '11px',
+                fontWeight: 700,
+                cursor: 'pointer'
+              }}
+            >
+              {isCheckingAI ? 'Checking...' : '▶ Check Code'}
+            </button>
+            <button
+              onClick={() => {
+                updatePracticeCode(buildPracticeStarter(algorithm, language, dataArray, customTarget));
+                setCheckResult(null);
+              }}
+              style={{
+                background: '#FFFFFF',
+                color: '#1B1630',
+                border: '1px solid #D8D2E2',
+                borderRadius: '8px',
+                padding: '6px 10px',
+                fontSize: '11px',
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              ↺ Starter
+            </button>
+            <button
+              onClick={() => {
+                updatePracticeCode('');
+                setCheckResult(null);
+              }}
+              style={{
+                background: '#FFFFFF',
+                color: '#5C566E',
+                border: '1px solid #D8D2E2',
+                borderRadius: '8px',
+                padding: '6px 10px',
+                fontSize: '11px',
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              Clear
+            </button>
+            <button
+              onClick={() => setShowKeyBox(v => !v)}
+              style={{
+                marginLeft: 'auto',
+                background: aiKey.trim() ? '#ECFDF5' : '#FFFFFF',
+                color: aiKey.trim() ? '#059669' : '#5C566E',
+                border: '1px solid #D8D2E2',
+                borderRadius: '8px',
+                padding: '6px 10px',
+                fontSize: '10.5px',
+                fontWeight: 700,
+                cursor: 'pointer'
+              }}
+            >
+              {aiKey.trim() ? 'AI Key ✓' : 'AI Key'}
+            </button>
+          </div>
+
+          {checkResult && (
+            <div style={{
+              maxHeight: '150px',
+              overflowY: 'auto',
+              padding: '10px 14px',
+              background: '#FAF8F5',
+              borderTop: '1px solid #E2DDE8',
+              flexShrink: 0
+            }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                <span style={{ fontSize: '11px', fontWeight: 800, color: checkResult.ok ? '#059669' : '#D97706' }}>
+                  {checkResult.title}
+                </span>
+                <button
+                  onClick={() => setCheckResult(null)}
+                  style={{ background: 'transparent', border: 'none', cursor: 'pointer', fontSize: '11px', color: '#5C566E', fontWeight: 700 }}
+                >
+                  ✕
+                </button>
+              </div>
+              <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontFamily: "'JetBrains Mono', monospace", fontSize: '11px', lineHeight: 1.45, color: '#1B1630' }}>
+                {checkResult.body}
+              </pre>
+            </div>
+          )}
+        </div>
+      ) : (
       <div
         ref={containerRef}
         className="custom-scrollbar"
@@ -262,6 +566,38 @@ export function SectionCode({
           );
         })}
       </div>
+      )}
+
+      {/* Live Input Strip */}
+      {Array.isArray(dataArray) && dataArray.length > 0 && (
+        <div
+          style={{
+            padding: '7px 14px',
+            background: darkMode ? '#131926' : '#F6F4F1',
+            borderTop: darkMode ? '1px solid #1E293B' : '1px solid #E2DDE8',
+            fontFamily: "'JetBrains Mono', monospace",
+            fontSize: '11px',
+            color: darkMode ? '#94A3B8' : '#5C566E',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+            flexWrap: 'wrap',
+            flexShrink: 0
+          }}
+        >
+          <span style={{ color: darkMode ? '#38BDF8' : accent, fontWeight: 700 }}>
+            {isJava ? '// Input:' : '# Input:'}
+          </span>
+          <span style={{ color: darkMode ? '#E2E8F0' : '#1B1630' }}>
+            {isJava ? `int[] arr = {${dataArray.join(', ')}};` : `arr = [${dataArray.join(', ')}]`}
+          </span>
+          {customTarget !== null && customTarget !== undefined && (
+            <span style={{ color: darkMode ? '#FACC15' : '#9A3324', fontWeight: 700 }}>
+              {isJava ? `int target = ${customTarget};` : `target = ${customTarget}`}
+            </span>
+          )}
+        </div>
+      )}
     </div>
   );
 }

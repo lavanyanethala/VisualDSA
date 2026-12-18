@@ -35,6 +35,7 @@ export function HeroSection({ onExploreDSA, onSelectCategory }) {
     const aliasMap = {
       arrays: 'searching',
       'stacks-queues': 'stack-and-queue',
+      greedy: 'graphs',
       dp: 'dynamic-programming'
     };
     const resolved = aliasMap[catId] || catId;
@@ -165,6 +166,80 @@ export function HeroSection({ onExploreDSA, onSelectCategory }) {
         </div>
       </section>
 
+      {/* 3. GIANT TERRACOTTA BRAND WORDMARK WITH SMOOTH TYPE/DELETE "DSA" */}
+      <section data-aos="fade-up" style={{ maxWidth: '1200px', margin: '0 auto', padding: '56px 36px 24px 36px', textAlign: 'center', overflow: 'hidden' }}>
+        <div
+          style={{
+            fontFamily: "'Fira Sans', sans-serif",
+            fontWeight: 800,
+            fontSize: 'clamp(64px, 15vw, 190px)',
+            lineHeight: 0.9,
+            letterSpacing: '-0.05em',
+            color: '#FFFFFF',
+            WebkitTextStroke: '2.5px #111111',
+            textShadow: '0 8px 24px rgba(17, 17, 17, 0.22)',
+            userSelect: 'none',
+            display: 'inline-flex',
+            alignItems: 'baseline'
+          }}
+        >
+          <span>Visual</span>
+          <span style={{ color: '#A44842', WebkitTextStroke: '0px', textShadow: 'none' }}>{'DSA'.slice(0, dsaCount)}</span>
+          <span
+            style={{
+              display: 'inline-block',
+              width: '0.025em',
+              height: '0.72em',
+              backgroundColor: '#111111',
+              marginLeft: '0.04em'
+            }}
+          />
+        </div>
+      </section>
+
+      {/* 3B. DSA LEARNING ROADMAP SECTION */}
+      <section data-aos="fade-up" style={{ width: '100%', backgroundColor: 'transparent', padding: '108px 0 36px 0' }}>
+        <div style={{ maxWidth: '1140px', margin: '0 auto', padding: '0 36px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '12px' }}>
+          <h2 style={{ fontWeight: 800, fontSize: 'clamp(40px, 4.8vw, 60px)', lineHeight: 0.95, letterSpacing: '-0.03em', color: '#111111', margin: 0 }}>
+            ROADMAP
+          </h2>
+          <p style={{ fontSize: '14.5px', color: '#52525B', lineHeight: 1.5, margin: 0, maxWidth: '460px' }}>
+            A step-by-step path for learning Python &amp; Java data structures and algorithms.
+          </p>
+        </div>
+
+        <div style={{ position: 'relative', width: '100%', height: '340px', marginTop: '44px' }}>
+          <div style={{ position: 'absolute', top: '52%', left: '2%', right: '2%', height: '1.5px', background: 'linear-gradient(90deg, transparent 0%, #111111 12%, #111111 88%, transparent 100%)' }} />
+          {[
+            { phase: 'PHASE 01', id: 'arrays', title: 'ARRAYS & LISTS', desc: 'Indexing, two pointers & sliding window.', left: '5%', above: true, dim: false },
+            { phase: 'PHASE 02', id: 'linked-lists', title: 'LINKED LISTS', desc: 'Singly, doubly & pointer reversal.', left: '18.5%', above: false, dim: false },
+            { phase: 'PHASE 03', id: 'stacks-queues', title: 'STACKS & QUEUES', desc: 'LIFO stacks, FIFO queues & deques.', left: '32%', above: true, dim: false },
+            { phase: 'PHASE 04', id: 'trees', title: 'TREES & BST', desc: 'Traversals, height & balanced search.', left: '45.5%', above: false, dim: false },
+            { phase: 'PHASE 05', id: 'graphs', title: 'GRAPHS', desc: 'BFS, DFS, Dijkstra & topological sort.', left: '59%', above: true, dim: false },
+            { phase: 'PHASE 06', id: 'greedy', title: 'GREEDY ALGORITHMS', desc: 'Local optimal choices, intervals & MST.', left: '72.5%', above: false, dim: false },
+            { phase: 'PHASE 07', id: 'dp', title: 'DYNAMIC PROG.', desc: 'Memoization & optimal substructure.', left: '86%', above: true, dim: true }
+          ].map((item) => (
+            <React.Fragment key={item.phase}>
+              <div style={{ position: 'absolute', top: '52%', left: item.left, transform: 'translate(-50%, -50%)', width: '9px', height: '9px', backgroundColor: '#A44842' }} />
+              <div
+                onClick={() => handleCategory(item.id)}
+                style={{ position: 'absolute', left: item.left, top: item.above ? '8%' : '62%', transform: 'translateX(-15%)', cursor: 'pointer', maxWidth: '165px' }}
+              >
+                <span style={{ display: 'inline-block', backgroundColor: 'transparent', border: `1px solid ${item.dim ? '#71717A' : '#111111'}`, color: item.dim ? '#71717A' : '#111111', fontSize: '10px', fontWeight: 700, letterSpacing: '0.08em', padding: '3px 8px', marginBottom: '8px' }}>
+                  {item.phase}
+                </span>
+                <div style={{ fontSize: '15.5px', fontWeight: 800, color: item.dim ? '#71717A' : '#111111', letterSpacing: '-0.02em', marginBottom: '4px', whiteSpace: 'nowrap' }}>
+                  {item.title}
+                </div>
+                <div style={{ fontSize: '12px', color: item.dim ? '#A1A1AA' : '#52525B', lineHeight: 1.35 }}>
+                  {item.desc}
+                </div>
+              </div>
+            </React.Fragment>
+          ))}
+        </div>
+      </section>
+
       {/* 2. STRATEGIC INSIGHTS SPLIT SECTION */}
       <section data-aos="fade-up" style={{ background: 'transparent', padding: '72px 36px', maxWidth: '1200px', margin: '0 auto' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px', marginBottom: '40px' }}>
@@ -202,7 +277,7 @@ export function HeroSection({ onExploreDSA, onSelectCategory }) {
             }}
           >
             <span style={{ alignSelf: 'flex-start', backgroundColor: '#FACC15', color: '#111111', fontSize: '11.5px', fontWeight: 700, padding: '5px 12px', borderRadius: '999px' }}>
-              45+ Algorithms &middot; Python &amp; Java DSA
+              Algorithms &middot; Python &amp; Java DSA
             </span>
             <div style={{ marginTop: '16px' }}>
               <div style={{ fontSize: '24px', fontWeight: 700, letterSpacing: '-0.02em', color: '#111111', marginBottom: '6px', lineHeight: 1.2 }}>
@@ -254,37 +329,6 @@ export function HeroSection({ onExploreDSA, onSelectCategory }) {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* 3. GIANT TERRACOTTA BRAND WORDMARK WITH SMOOTH TYPE/DELETE "DSA" */}
-      <section data-aos="fade-up" style={{ maxWidth: '1200px', margin: '0 auto', padding: '56px 36px 24px 36px', textAlign: 'center', overflow: 'hidden' }}>
-        <div
-          style={{
-            fontFamily: "'Fira Sans', sans-serif",
-            fontWeight: 800,
-            fontSize: 'clamp(64px, 15vw, 190px)',
-            lineHeight: 0.9,
-            letterSpacing: '-0.05em',
-            color: '#FFFFFF',
-            WebkitTextStroke: '2.5px #111111',
-            textShadow: '0 8px 24px rgba(17, 17, 17, 0.22)',
-            userSelect: 'none',
-            display: 'inline-flex',
-            alignItems: 'baseline'
-          }}
-        >
-          <span>Visual</span>
-          <span style={{ color: '#A44842', WebkitTextStroke: '0px', textShadow: 'none' }}>{'DSA'.slice(0, dsaCount)}</span>
-          <span
-            style={{
-              display: 'inline-block',
-              width: '0.025em',
-              height: '0.72em',
-              backgroundColor: '#111111',
-              marginLeft: '0.04em'
-            }}
-          />
         </div>
       </section>
 
@@ -367,7 +411,7 @@ export function HeroSection({ onExploreDSA, onSelectCategory }) {
                 <span style={{ fontSize: '10.5px', color: '#6B7280' }}>Visualized</span>
                 <span style={{ fontSize: '10.5px', color: '#A44842', fontWeight: 600 }}>+10 topics</span>
               </div>
-              <div style={{ fontSize: '19px', fontWeight: 700, color: '#111111', marginBottom: '10px' }}>45+ Algos</div>
+              <div style={{ fontSize: '19px', fontWeight: 700, color: '#111111', marginBottom: '10px' }}>Algorithms</div>
               <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', height: '50px', gap: '7px' }}>
                 {[28, 46, 38, 52, 34, 48, 30].map((h, i) => (
                   <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '2px', alignItems: 'center' }}>
@@ -379,48 +423,6 @@ export function HeroSection({ onExploreDSA, onSelectCategory }) {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* 3B. DSA LEARNING ROADMAP SECTION */}
-      <section data-aos="fade-up" style={{ width: '100%', backgroundColor: 'transparent', padding: '108px 0 36px 0' }}>
-        <div style={{ maxWidth: '1140px', margin: '0 auto', padding: '0 36px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '12px' }}>
-          <h2 style={{ fontWeight: 800, fontSize: 'clamp(40px, 4.8vw, 60px)', lineHeight: 0.95, letterSpacing: '-0.03em', color: '#111111', margin: 0 }}>
-            ROADMAP
-          </h2>
-          <p style={{ fontSize: '14.5px', color: '#52525B', lineHeight: 1.5, margin: 0, maxWidth: '460px' }}>
-            A step-by-step path for learning Python &amp; Java data structures and algorithms.
-          </p>
-        </div>
-
-        <div style={{ position: 'relative', width: '100%', height: '340px', marginTop: '44px' }}>
-          <div style={{ position: 'absolute', top: '52%', left: '2%', right: '2%', height: '1.5px', background: 'linear-gradient(90deg, transparent 0%, #111111 12%, #111111 88%, transparent 100%)' }} />
-          {[
-            { phase: 'PHASE 01', id: 'arrays', title: 'ARRAYS & LISTS', desc: 'Indexing, two pointers & sliding window.', left: '6%', above: true, dim: false },
-            { phase: 'PHASE 02', id: 'linked-lists', title: 'LINKED LISTS', desc: 'Singly, doubly & pointer reversal.', left: '22%', above: false, dim: false },
-            { phase: 'PHASE 03', id: 'stacks-queues', title: 'STACKS & QUEUES', desc: 'LIFO stacks, FIFO queues & deques.', left: '38%', above: true, dim: false },
-            { phase: 'PHASE 04', id: 'trees', title: 'TREES & BST', desc: 'Traversals, height & balanced search.', left: '54%', above: false, dim: false },
-            { phase: 'PHASE 05', id: 'graphs', title: 'GRAPHS', desc: 'BFS, DFS, Dijkstra & topological sort.', left: '70%', above: true, dim: false },
-            { phase: 'PHASE 06', id: 'dp', title: 'DYNAMIC PROG.', desc: 'Memoization & optimal substructure.', left: '86%', above: false, dim: true }
-          ].map((item) => (
-            <React.Fragment key={item.phase}>
-              <div style={{ position: 'absolute', top: '52%', left: item.left, transform: 'translate(-50%, -50%)', width: '9px', height: '9px', backgroundColor: '#A44842' }} />
-              <div
-                onClick={() => handleCategory(item.id)}
-                style={{ position: 'absolute', left: item.left, top: item.above ? '8%' : '62%', transform: 'translateX(-15%)', cursor: 'pointer', maxWidth: '165px' }}
-              >
-                <span style={{ display: 'inline-block', backgroundColor: 'transparent', border: `1px solid ${item.dim ? '#71717A' : '#111111'}`, color: item.dim ? '#71717A' : '#111111', fontSize: '10px', fontWeight: 700, letterSpacing: '0.08em', padding: '3px 8px', marginBottom: '8px' }}>
-                  {item.phase}
-                </span>
-                <div style={{ fontSize: '15.5px', fontWeight: 800, color: item.dim ? '#71717A' : '#111111', letterSpacing: '-0.02em', marginBottom: '4px', whiteSpace: 'nowrap' }}>
-                  {item.title}
-                </div>
-                <div style={{ fontSize: '12px', color: item.dim ? '#A1A1AA' : '#52525B', lineHeight: 1.35 }}>
-                  {item.desc}
-                </div>
-              </div>
-            </React.Fragment>
-          ))}
         </div>
       </section>
 

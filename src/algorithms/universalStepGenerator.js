@@ -159,7 +159,7 @@ function genBubbleSort(arr) {
         highlights: { comparing: [j, j + 1], sorted: [...sortedIndices] },
         pointers: { i, j, 'j+1': j + 1 },
         variables: { n, i, j, 'arr[j]': a[j], 'arr[j+1]': a[j+1], swapped: String(swapped) },
-        activeLine: 5,
+        activeLine: 6,
         description: `Comparing [${j}] (${a[j]}) and [${j + 1}] (${a[j + 1]})`,
         subDescription: a[j] > a[j + 1] ? `${a[j]} > ${a[j + 1]} — swap required.` : `${a[j]} ≤ ${a[j + 1]} — order preserved.`,
         metrics: { comparisons, swaps, sortedPercent: Math.round((sortedIndices.length / n) * 100) },
@@ -181,7 +181,7 @@ function genBubbleSort(arr) {
           highlights: { swapping: [j, j + 1], sorted: [...sortedIndices] },
           pointers: { i, j, 'j+1': j + 1 },
           variables: { n, i, j, 'arr[j]': a[j], 'arr[j+1]': a[j+1], swapped: 'True' },
-          activeLine: 6,
+          activeLine: 7,
           description: `Swapped: [${a[j]}] ⇄ [${a[j + 1]}]`,
           subDescription: `Adjacent exchange completed. Heavier value bubbles rightward.`,
           metrics: { comparisons, swaps, sortedPercent: Math.round((sortedIndices.length / n) * 100) },
@@ -224,6 +224,20 @@ function genBubbleSort(arr) {
       break;
     }
   }
+
+  log.push(`> return [${a.join(', ')}]`);
+  steps.push({
+    state: [...a],
+    highlights: { sorted: Array.from({ length: n }, (_, k) => k) },
+    pointers: {},
+    variables: { sorted: 'True' },
+    activeLine: 11,
+    description: 'Bubble Sort Complete',
+    subDescription: `All ${n} elements sorted in ascending order.`,
+    metrics: { comparisons, swaps, sortedPercent: 100 },
+    consoleOutput: [...log],
+    outputLine: `> return [${a.join(', ')}]`
+  });
 
   return steps;
 }

@@ -1295,20 +1295,9 @@ function InsertionSortVisual({ step }) {
 
   return (
     <div style={{
-      width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
-      alignItems: 'center', justifyContent: 'center',
-      background: '#0F766E', borderRadius: '14px', padding: '10px 14px', boxSizing: 'border-box', gap: '8px'
+      width: '100%', flex: 1, background: '#FFFFFF',
+      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '10px', padding: '18px 10px 10px 10px'
     }}>
-      <div style={{
-        background: '#BAE6FD', color: '#1E3A8A', padding: '2px 12px',
-        fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', fontWeight: 800
-      }}>
-        Insertion Sort
-      </div>
-      <div style={{
-        width: '100%', flex: 1, background: '#000000', borderRadius: '6px',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '10px', padding: '10px'
-      }}>
         {/* Upper Lift Track */}
         <div style={{ display: 'flex', gap: '8px', height: `${tileSize + 4}px`, alignItems: 'center', justifyContent: 'center' }}>
           {items.map((_, idx) => {
@@ -1359,7 +1348,6 @@ function InsertionSortVisual({ step }) {
           })}
         </div>
       </div>
-    </div>
   );
 }
 
@@ -1371,26 +1359,15 @@ function MergeSortVisual({ step }) {
 
   return (
     <div style={{
-      width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
-      alignItems: 'center', justifyContent: 'center',
-      background: '#0F766E', borderRadius: '14px', padding: '10px 14px', boxSizing: 'border-box', gap: '6px'
+      width: '100%', flex: 1, background: '#FFFFFF',
+      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '5px', padding: '18px 8px 8px 8px'
     }}>
-      <div style={{
-        background: '#BAE6FD', color: '#1E3A8A', padding: '2px 12px',
-        fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', fontWeight: 800
-      }}>
-        Merge Sort
-      </div>
-      <div style={{
-        width: '100%', flex: 1, background: '#000000', borderRadius: '6px',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '5px', padding: '8px'
-      }}>
         {rows.map((row, rIdx) => (
           <div key={rIdx} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: row.groups.length > 4 ? '7px' : '14px' }}>
             {row.groups.map((grp, gIdx) => (
               <React.Fragment key={gIdx}>
                 {gIdx > 0 && row.slash && (
-                  <span style={{ color: '#67E8F9', fontWeight: 900, fontSize: '15px', textShadow: '0 0 10px #22D3EE', margin: '0 -3px' }}>⚡</span>
+                  <span style={{ color: '#0284C7', fontWeight: 900, fontSize: '15px', margin: '0 -3px' }}>⚡</span>
                 )}
                 <div style={{ display: 'flex', gap: '2px' }}>
                   {grp.map((val, vIdx) => (
@@ -1410,7 +1387,6 @@ function MergeSortVisual({ step }) {
           </div>
         ))}
       </div>
-    </div>
   );
 }
 
@@ -1425,27 +1401,16 @@ function QuickSortVisual({ step }) {
 
   return (
     <div style={{
-      width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
-      alignItems: 'center', justifyContent: 'center',
-      background: '#0F766E', borderRadius: '14px', padding: '10px 14px', boxSizing: 'border-box', gap: '8px'
+      width: '100%', flex: 1, background: '#FFFFFF',
+      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '18px 10px 10px 10px'
     }}>
-      <div style={{
-        background: '#BAE6FD', color: '#1E3A8A', padding: '2px 12px',
-        fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', fontWeight: 800
-      }}>
-        Quick Sort
-      </div>
-      <div style={{
-        width: '100%', flex: 1, background: '#000000', borderRadius: '6px',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '10px'
-      }}>
         {/* Lifted Pivot Track */}
         <div style={{ display: 'flex', gap: '8px', height: `${tileSize + 18}px`, alignItems: 'flex-end', justifyContent: 'center' }}>
           {items.map((val, idx) => (
             <div key={idx} style={{ width: `${tileSize}px`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px' }}>
               {pivotIdx === idx && (
                 <>
-                  <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: '#F8FAFC', fontWeight: 700 }}>pivot</span>
+                  <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: '#1B1630', fontWeight: 700 }}>pivot</span>
                   <div style={{
                     width: `${tileSize}px`, height: `${tileSize}px`, borderRadius: '2px',
                     background: '#D4A55B', color: '#111827',
@@ -1484,7 +1449,6 @@ function QuickSortVisual({ step }) {
           })}
         </div>
       </div>
-    </div>
   );
 }
 
@@ -1519,11 +1483,8 @@ function HeapSortVisual({ step }) {
   return (
     <div style={{
       width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
-      alignItems: 'center', justifyContent: 'space-between', paddingTop: '6px', paddingBottom: '4px', gap: '4px'
+      alignItems: 'center', justifyContent: 'space-between', paddingTop: '22px', paddingBottom: '4px', gap: '4px'
     }}>
-      <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', color: '#E5E7EB', fontWeight: 700 }}>
-        Heap Sort
-      </div>
 
       {/* Top Array Squares + Extracted Red Circles Directly Underneath */}
       <div style={{ display: 'flex', gap: '6px', justifyContent: 'center' }}>
@@ -1559,8 +1520,9 @@ function HeapSortVisual({ step }) {
       {/* Phase / Action Banner */}
       {(phaseBanner || actionBanner) && (
         <div style={{
-          background: actionBanner ? '#EF4444' : '#FFFFFF',
-          color: actionBanner ? '#FFFFFF' : '#000000',
+          background: actionBanner ? '#EF4444' : '#F6F4F1',
+          border: actionBanner ? 'none' : '1px solid #E2DDE8',
+          color: actionBanner ? '#FFFFFF' : '#1B1630',
           borderRadius: actionBanner ? '3px' : '999px',
           padding: '2px 12px',
           fontFamily: "'JetBrains Mono', monospace",
@@ -1576,8 +1538,8 @@ function HeapSortVisual({ step }) {
         {box && (
           <rect
             x={box.x} y={box.y} width={box.w} height={box.h} rx="10"
-            fill="none" stroke="#FFFFFF" strokeWidth="1.5"
-            style={{ filter: 'drop-shadow(0 0 6px rgba(255,255,255,0.65))' }}
+            fill="none" stroke="#5B3FD6" strokeWidth="1.5"
+            style={{ filter: 'drop-shadow(0 0 6px rgba(91,63,214,0.25))' }}
           />
         )}
         {treeNodes.map((_, idx) => {
@@ -1627,11 +1589,8 @@ function CountingSortVisual({ step }) {
   return (
     <div style={{
       width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
-      alignItems: 'center', justifyContent: 'space-between', paddingTop: '6px', paddingBottom: '6px'
+      alignItems: 'center', justifyContent: 'space-between', paddingTop: '22px', paddingBottom: '6px'
     }}>
-      <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', color: '#E5E7EB', fontWeight: 700 }}>
-        Counting Sort
-      </div>
 
       {/* Upper Row: Output (green) or Remaining Input (blue) */}
       <div style={{ display: 'flex', gap: '6px', justifyContent: 'center', minHeight: '34px', alignItems: 'center' }}>
@@ -1687,7 +1646,7 @@ function CountingSortVisual({ step }) {
                   </div>
                 ))}
               </div>
-              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10.5px', color: '#E2E8F0', fontWeight: 700 }}>{bk}</span>
+              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10.5px', color: '#1B1630', fontWeight: 700 }}>{bk}</span>
             </div>
           );
         })}
@@ -1709,11 +1668,8 @@ function RadixSortVisual({ step }) {
   return (
     <div style={{
       width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
-      alignItems: 'center', justifyContent: 'center', paddingTop: '4px', gap: '6px'
+      alignItems: 'center', justifyContent: 'center', paddingTop: '18px', gap: '6px'
     }}>
-      <div style={{ fontFamily: 'Georgia, serif', fontSize: '14px', color: '#22C55E', fontWeight: 700 }}>
-        Radix Sort
-      </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5px', alignItems: 'flex-end' }}>
         {items.map((num, rowIdx) => {
           const str = String(num);
@@ -1751,7 +1707,7 @@ function RadixSortVisual({ step }) {
         })}
       </div>
       {done && (
-        <div style={{ fontFamily: 'Georgia, serif', fontSize: '12px', color: '#FFFFFF', fontWeight: 700 }}>
+        <div style={{ fontFamily: 'Georgia, serif', fontSize: '12px', color: '#1B1630', fontWeight: 700 }}>
           O(k · n)
         </div>
       )}
@@ -1772,11 +1728,8 @@ function BucketSortVisual({ step }) {
   return (
     <div style={{
       width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
-      alignItems: 'center', justifyContent: 'space-between', paddingTop: '6px', paddingBottom: '4px'
+      alignItems: 'center', justifyContent: 'space-between', paddingTop: '22px', paddingBottom: '4px'
     }}>
-      <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', color: '#9CA3AF', fontWeight: 700 }}>
-        Bucket Sort
-      </div>
 
       {/* Top Array under thin light-blue line */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
@@ -1842,7 +1795,7 @@ function BucketSortVisual({ step }) {
                 ))}
               </div>
             </div>
-            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: '#9CA3AF', fontWeight: 700 }}>
+            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: '#4A4460', fontWeight: 700 }}>
               {bucketRanges[bIdx]}
             </span>
           </div>
@@ -2173,7 +2126,7 @@ function SortingVisualizer({ step, algorithmId = 'bubble-sort', accent }) {
               fontFamily: "'Bricolage Grotesque', sans-serif",
               fontSize: '18px',
               fontWeight: 800,
-              color: '#F8FAFC',
+              color: '#1B1630',
               letterSpacing: '0.8px'
             }}>
               {algoTitle}
@@ -2181,7 +2134,7 @@ function SortingVisualizer({ step, algorithmId = 'bubble-sort', accent }) {
             <div style={{
               fontFamily: "'DM Sans', sans-serif",
               fontSize: '12px',
-              color: '#94A3B8',
+              color: '#5C566E',
               marginTop: '2px'
             }}>
               Watch the code work.
@@ -2598,27 +2551,21 @@ export function SectionVisualizer({
       style={{
         position: 'relative',
         width: '100%',
-        minHeight: isPureBlackStage ? '260px' : '165px',
-        flex: isPureBlackStage ? '1 1 260px' : '1 1 180px',
+        minHeight: '165px',
+        flex: '1 1 180px',
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-end',
-        padding: isPureBlackStage ? '10px 12px 10px 12px' : '12px 16px 20px 16px',
-        background: isPureBlackStage
-          ? '#000000'
-          : isSorting
-          ? 'radial-gradient(circle at 82% 78%, rgba(30, 58, 138, 0.22), transparent 55%), linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px), #0B0E17'
-          : '#FFFFFF',
-        backgroundSize: isSorting && !isPureBlackStage ? '100% 100%, 28px 28px, 28px 28px, 100% 100%' : undefined,
-        border: isSorting ? '1px solid #1E293B' : '1px solid #E2DDE8',
+        padding: '12px 16px 20px 16px',
+        background: '#FFFFFF',
+        border: '1px solid #E2DDE8',
         borderRadius: '20px',
         boxSizing: 'border-box',
         overflow: 'hidden'
       }}
     >
-      {/* Top State Banner (hidden on pure-black video stages which render their own video-matched title) */}
-      {!isPureBlackStage && (
+      {/* Top State Banner */}
       <div
         style={{
           position: 'absolute',
@@ -2634,27 +2581,26 @@ export function SectionVisualizer({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: isSorting ? '#F43F5E' : '#5B3FD6' }} />
-          <span style={{ color: isSorting ? '#F8FAFC' : '#1B1630', fontWeight: 700 }}>
+          <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#5B3FD6' }} />
+          <span style={{ color: '#1B1630', fontWeight: 700 }}>
             {title}
           </span>
         </div>
 
         {step.pointers?.i !== undefined && (
           <div style={{
-            background: isSorting ? '#151B2B' : '#F6F4F1',
-            border: isSorting ? '1px solid #2A334D' : '1px solid #E2DDE8',
+            background: '#F6F4F1',
+            border: '1px solid #E2DDE8',
             padding: '2px 10px',
             borderRadius: '999px',
-            color: isSorting ? '#94A3B8' : '#5C566E',
+            color: '#5C566E',
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: '10.5px'
           }}>
-            Pass <strong style={{ color: isSorting ? '#60A5FA' : '#5B3FD6' }}>#{step.pointers.i + 1}</strong>
+            Pass <strong style={{ color: '#5B3FD6' }}>#{step.pointers.i + 1}</strong>
           </div>
         )}
       </div>
-      )}
 
       {/* RENDER THE EXACT APPROPRIATE DATA STRUCTURE */}
       {isLinkedList ? (
