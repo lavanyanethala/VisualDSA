@@ -6,6 +6,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { DSA_CATEGORIES } from '../../data/categories.js';
 import { ALGORITHM_CATALOG } from '../../data/algorithms.js';
 import { PYTHON_SNIPPETS } from '../../data/pythonSnippets.js';
+import { JAVA_SNIPPETS } from '../../data/javaSnippets.js';
 import { generateStepsForAlgorithm } from '../../algorithms/universalStepGenerator.js';
 import { AnimationEngine } from '../../engine/AnimationEngine.js';
 import { SoundEngine } from '../../engine/SoundEngine.js';
@@ -38,6 +39,7 @@ export function AlgorithmPage({
 
   // Optional Study Notes drawer (non-blocking)
   const [showNotes, setShowNotes] = useState(false);
+  const [codeLang, setCodeLang] = useState('python');
 
   const engineRef = useRef(null);
   const studioContainerRef = useRef(null);
@@ -54,10 +56,13 @@ export function AlgorithmPage({
     || categoryAlgos[0]
     || ALGORITHM_CATALOG['sorting'][0];
 
-  // Dynamically resolve Python snippet
+  // Dynamically resolve Python & Java snippets
   const pythonSnippet = PYTHON_SNIPPETS[algorithm.id]
     || PYTHON_SNIPPETS[algorithmId]
     || PYTHON_SNIPPETS['bubble-sort'];
+  const javaSnippet = JAVA_SNIPPETS[algorithm.id]
+    || JAVA_SNIPPETS[algorithmId]
+    || JAVA_SNIPPETS['bubble-sort'];
 
   // Reset notes toggle and custom target whenever algorithm changes
   useEffect(() => {
@@ -402,7 +407,8 @@ export function AlgorithmPage({
           gap: '6px',
           height: '100%',
           minHeight: 0,
-          overflow: 'hidden',
+          overflowY: 'auto',
+          overflowX: 'hidden',
           paddingRight: '6px',
           boxSizing: 'border-box'
         }}>
@@ -492,8 +498,16 @@ export function AlgorithmPage({
         }}>
           <SectionCode
             code={pythonSnippet.code}
+            javaCode={javaSnippet?.code || ''}
+            javaLineMap={javaSnippet?.lineMap || null}
             activeLine={currentStep?.activeLine || 1}
             accent={category.accentColor}
+            darkMode={category.id === 'sorting'}
+            filename={category.id === 'sorting' ? `${algorithm.id.replace(/-/g, '_')}.py` : 'Python Code'}
+            javaFilename={`${algorithm.id.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('')}.java`}
+            language={codeLang}
+            onChangeLanguage={setCodeLang}
+            variables={currentStep?.variables}
           />
         </div>
       </div>

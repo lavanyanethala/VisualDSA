@@ -43,6 +43,7 @@ def main():
         "data/categories.js",
         "data/algorithms.js",
         "data/pythonSnippets.js",
+        "data/javaSnippets.js",
         "engine/SoundEngine.js",
         "engine/AnimationEngine.js",
         "algorithms/sorting/bubbleSort.js",
